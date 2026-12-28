@@ -3,7 +3,7 @@ function createButton({ label, page, active = false, disabled = false, ariaLabel
         <button
             type="button"
             class="page-btn h-12 min-w-12 rounded-lg px-3 transition
-                   ${active ? "bg-[#8A6A1F] font-semibold text-white" : "bg-[#F9F1E7] hover:bg-[#F0E2CC]"}
+                   ${active ? "bg-brand-fill-dark font-semibold text-white" : "bg-sand hover:bg-sand-hover"}
                    ${disabled ? "cursor-not-allowed opacity-50" : "cursor-pointer"}"
             data-page="${page}"
             aria-label="${ariaLabel}"

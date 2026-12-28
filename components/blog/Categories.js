@@ -7,7 +7,7 @@ gap-9
 const TITLE_CLASS = `
 text-[24px]
 font-medium
-text-[#000000]
+text-ink-strong
 `;
 
 const LIST_CLASS = `
@@ -26,14 +26,14 @@ leading-none
 
 const NAME_CLASS = `
 py-2
-text-[#3A3A3A]
+text-ink
 transition-colors
 duration-300
-hover:text-[#B88E2F]
+hover:text-brand
 `;
 
 const COUNT_CLASS = `
-text-[#666666]
+text-muted
 `;
 
 function CategoryItem(category) {

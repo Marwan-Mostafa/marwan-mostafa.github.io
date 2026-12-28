@@ -8,10 +8,10 @@ const THUMBNAIL_CLASS = `
   border
   transition-all
   duration-300
-  hover:border-[#B88E2F]
+  hover:border-brand
   focus:outline-none
   focus:ring-2
-  focus:ring-[#B88E2F]
+  focus:ring-brand
 `;
 
 export function ProductGallery(product) {
@@ -29,7 +29,7 @@ export function ProductGallery(product) {
       (image, index) => `
         <button
           type="button"
-          class="${THUMBNAIL_CLASS} ${index === 0 ? "border-[#B88E2F]" : "border-transparent"}"
+          class="${THUMBNAIL_CLASS} ${index === 0 ? "border-brand" : "border-transparent"}"
           data-image="${image}"
           aria-label="View ${product.name} image ${index + 1}"
           ${index === 0 ? 'aria-current="true"' : ""}>
@@ -70,7 +70,7 @@ export function ProductGallery(product) {
 
       <figure
         class="
-          bg-[#F9F1E7]
+          bg-sand
           rounded-2xl
           overflow-hidden
           flex

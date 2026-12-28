@@ -9,7 +9,7 @@ const LABEL_CLASS = `
 text-[15px] 
 font-semibold
 tracking-[0.2px]
-text-[#3A3A3A]
+text-ink
 select-none
 `;
 
@@ -19,27 +19,27 @@ h-[52px]
 sm:h-[60px]
 px-5
 text-[15px]
-text-[#3A3A3A]
-placeholder:text-[#9F9F9F]
-bg-white
+text-ink
+placeholder:text-faint
+bg-surface
 border
-border-[#D7D7D7]
+border-line-strong
 rounded-xl
 outline-none
 transition-all
 duration-300
 shadow-[0_1px_3px_rgba(0,0,0,.04)]
 
-hover:border-[#B88E2F]
+hover:border-brand
 
-focus:border-[#B88E2F]
+focus:border-brand
 focus:ring-4
-focus:ring-[#B88E2F]/10
+focus:ring-brand/10
 
 disabled:opacity-60
 disabled:cursor-not-allowed
-disabled:bg-[#F5F5F5]
-disabled:hover:border-[#D7D7D7]
+disabled:bg-subtle
+disabled:hover:border-line-strong
 `;
 
 const TEXTAREA_CLASS = `
@@ -48,11 +48,11 @@ min-h-[140px]
 px-5
 py-4
 text-[15px]
-text-[#3A3A3A]
-placeholder:text-[#9F9F9F]
-bg-white
+text-ink
+placeholder:text-faint
+bg-surface
 border
-border-[#D7D7D7]
+border-line-strong
 rounded-xl
 resize-none
 outline-none
@@ -60,23 +60,23 @@ transition-all
 duration-300
 shadow-[0_1px_3px_rgba(0,0,0,.04)]
 
-hover:border-[#B88E2F]
+hover:border-brand
 
-focus:border-[#B88E2F]
+focus:border-brand
 focus:ring-4
-focus:ring-[#B88E2F]/10
+focus:ring-brand/10
 
 disabled:opacity-60
 disabled:cursor-not-allowed
-disabled:bg-[#F5F5F5]
-disabled:hover:border-[#D7D7D7]
+disabled:bg-subtle
+disabled:hover:border-line-strong
 `;
 
 const SELECT_CLASS = `
 ${INPUT_CLASS}
 appearance-none
 cursor-pointer
-pr-11
+pe-11
 `;
 
 const FILE_CLASS = `
@@ -87,10 +87,10 @@ items-center
 overflow-hidden
 whitespace-nowrap
 text-[15px]
-text-[#3A3A3A]
-bg-white
+text-ink
+bg-surface
 border
-border-[#D7D7D7]
+border-line-strong
 rounded-xl
 outline-none
 cursor-pointer
@@ -98,29 +98,29 @@ transition-all
 duration-300
 shadow-[0_1px_3px_rgba(0,0,0,.04)]
 
-hover:border-[#B88E2F]
+hover:border-brand
 
-focus:border-[#B88E2F]
+focus:border-brand
 focus:ring-4
-focus:ring-[#B88E2F]/10
+focus:ring-brand/10
 
 file:h-full
-file:mr-4
+file:me-4
 file:px-5
 file:border-0
-file:bg-[#B88E2F]
+file:bg-brand-fill
 file:text-white
 file:text-[15px]
 file:font-semibold
 file:cursor-pointer
 file:transition-colors
 file:duration-300
-file:hover:bg-[#a17d29]
+file:hover:bg-brand-fill-hover
 
 disabled:opacity-60
 disabled:cursor-not-allowed
-disabled:bg-[#F5F5F5]
-disabled:hover:border-[#D7D7D7]
+disabled:bg-subtle
+disabled:hover:border-line-strong
 `;
 
 const CHECKABLE_WRAPPER_CLASS = `
@@ -135,22 +135,22 @@ w-5
 h-5
 shrink-0
 border
-border-[#D7D7D7]
-bg-white
-accent-[#B88E2F]
+border-line-strong
+bg-surface
+accent-brand-dark
 cursor-pointer
 outline-none
 transition-all
 duration-200
 focus:ring-4
-focus:ring-[#B88E2F]/10
+focus:ring-brand/10
 disabled:opacity-60
 disabled:cursor-not-allowed
 `;
 
 const CHECKABLE_LABEL_CLASS = `
 text-[15px]
-text-[#3A3A3A]
+text-ink
 select-none
 cursor-pointer
 `;
@@ -159,8 +159,8 @@ const ERROR_CLASS = `
 hidden
 text-[13px]
 font-medium
-text-red-500
-pl-1
+text-danger
+ps-1
 `;
 
 const SENSITIVE_TYPES = new Set(["password"]);
@@ -328,7 +328,7 @@ function renderSelect({ commonAttributes, value, options, placeholder }) {
             </select>
 
             <svg
-                class="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-[#3A3A3A]"
+                class="pointer-events-none absolute end-4 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-ink"
                 viewBox="0 0 20 20"
                 fill="none"
                 stroke="currentColor"
@@ -378,7 +378,7 @@ function renderLabel({ id, label, required, className = LABEL_CLASS }) {
 
             ${escapeHtml(label)}
 
-            ${required ? `<span class="text-red-500" aria-hidden="true">*</span>` : ""}
+            ${required ? `<span class="text-danger" aria-hidden="true">*</span>` : ""}
 
         </label>
     `;
@@ -571,6 +571,17 @@ export function clearGroupError(root, groupName) {
     }
 }
 
+/** Our own words, because the browser writes its messages in its own language. */
+function getErrorMessage({ validity, type, inputMode, minLength }) {
+    if (validity.valueMissing) return type === "select-one" ? "Choose an option." : "Fill in this field.";
+    if (validity.typeMismatch) return "Enter a valid email, such as name@example.com.";
+    if (validity.tooShort) return `Use at least ${minLength} characters.`;
+    if (!validity.patternMismatch) return "Enter a valid value.";
+    if (type === "tel") return "Enter a valid phone number.";
+
+    return inputMode === "numeric" ? "Use numbers only." : "Use letters only.";
+}
+
 export function reportFieldValidity(root, control) {
     const isValid = control.checkValidity();
     const isGroupedRadio = control.type === "radio";
@@ -579,7 +590,7 @@ export function reportFieldValidity(root, control) {
         if (isValid) {
             clearGroupError(root, control.name);
         } else {
-            setGroupError(root, control.name, control.validationMessage);
+            setGroupError(root, control.name, getErrorMessage(control));
         }
     } else {
         if (!control.id) {
@@ -588,7 +599,7 @@ export function reportFieldValidity(root, control) {
         if (isValid) {
             clearFieldError(root, control.id);
         } else {
-            setFieldError(root, control.id, control.validationMessage);
+            setFieldError(root, control.id, getErrorMessage(control));
         }
     }
 

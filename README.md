@@ -31,7 +31,8 @@ Furniro covers the whole shopping journey: browse, compare, add to cart, check o
 ## Features
 
 **Shop**
-- Search by name, category or tag, and filter by room
+- Quick search on every page (Ctrl+K), with photos, prices, recent searches and full keyboard support
+- Filter by room, price, colour, rating and sale. Each active filter has a chip that removes it
 - Sort by price, name or newest, with grid and list views
 - Filters and page number are kept in the URL, so refresh, Back and shared links work
 
@@ -53,6 +54,8 @@ Furniro covers the whole shopping journey: browse, compare, add to cart, check o
 - A name, country and city that stay in the browser. Email, phone and street address are never saved
 
 **On every page**
+- Light and dark themes. The choice is remembered and applied before the page is drawn
+- English and Arabic, with a right-to-left layout and search that understands Arabic words
 - Layouts for phone, tablet and desktop
 - Live cart and wishlist counters
 - Keyboard support in the menu and cart drawer, and support for reduced motion
@@ -66,6 +69,10 @@ Furniro covers the whole shopping journey: browse, compare, add to cart, check o
 | Comparison | Account |
 | --- | --- |
 | ![Two products compared side by side](docs/screenshots/comparison.jpg) | ![Account overview with the latest order](docs/screenshots/account.jpg) |
+
+| Arabic | Dark theme |
+| --- | --- |
+| ![Account page in Arabic, laid out right to left](docs/screenshots/arabic.jpg) | ![Shop page in the dark theme, in Arabic](docs/screenshots/dark.jpg) |
 
 ## Run it locally
 
@@ -156,6 +163,9 @@ flowchart LR
 | Orders | `state/orderState.js` | `furniro_orders` |
 | Profile | `state/profileState.js` | `furniro_profile` |
 | Shop filters | `state/shopState.js` | The page URL |
+| Recent searches | `state/searchHistory.js` | `furniro_searches` |
+| Theme | `state/themeState.js` | `furniro_theme` |
+| Language | `state/languageState.js` | `furniro_language` |
 
 Billing details are never saved.
 

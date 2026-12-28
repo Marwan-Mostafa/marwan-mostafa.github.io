@@ -4,7 +4,8 @@ w-8
 h-8
 rounded-full
 border-2
-border-white
+border-surface
+dark:border-line-strong
 shadow-sm
 cursor-pointer
 transition-all
@@ -27,7 +28,7 @@ export function ProductColorSelector(product) {
       .map(({ hex, name }, index) => `
       <button
         type="button"
-        class="${COLOR_CLASS} ${index === 0 ? "ring-2 ring-[#B88E2F] ring-offset-1 scale-110" : ""}"
+        class="${COLOR_CLASS} ${index === 0 ? "ring-2 ring-brand ring-offset-1 scale-110" : ""}"
         data-color="${hex}"
         data-index="${index}"
         aria-label="${name}"

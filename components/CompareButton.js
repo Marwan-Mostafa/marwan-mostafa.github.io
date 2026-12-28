@@ -16,11 +16,11 @@ function updateButton(button) {
   button.textContent = "+ Compare";
 
   button.classList.remove(
-    "bg-white",
-    "text-black"
+    "bg-surface",
+    "text-ink-strong"
   );
 
   button.classList.add(
-    "border-gray-300"
+    "border-line-strong"
   );
 }

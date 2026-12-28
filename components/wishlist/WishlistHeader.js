@@ -16,12 +16,12 @@ gap-2
 const TITLE_CLASS = `
 text-[32px]
 font-semibold
-text-[#3A3A3A]
+text-ink
 leading-none
 `;
 
 const DESCRIPTION_CLASS = `
-text-[#666666]
+text-muted
 text-[16px]
 leading-7
 `;
@@ -36,7 +36,7 @@ min-w-[52px]
 h-12
 px-6
 rounded-full
-bg-[#B88E2F]
+bg-brand-fill
 text-white
 font-semibold
 text-[16px]

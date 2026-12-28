@@ -10,9 +10,9 @@ justify-center
 
 rounded-[5px]
 
-bg-[#B88E2F]
+bg-brand-fill
 border
-border-[#B88E2F]
+border-brand
 
 text-white
 text-[16px]
@@ -22,17 +22,17 @@ tracking-[0.2px]
 transition-all
 duration-300
 
-hover:bg-[#a37c27]
-hover:border-[#a37c27]
+hover:bg-brand-fill-hover
+hover:border-brand-fill-hover
 
 focus:outline-none
 focus:ring-4
-focus:ring-[#B88E2F]/40
+focus:ring-brand/40
 
 disabled:opacity-40
 disabled:cursor-not-allowed
-disabled:hover:bg-[#B88E2F]
-disabled:hover:border-[#B88E2F]
+disabled:hover:bg-brand-fill
+disabled:hover:border-brand
 `
 
 export function ContactSubmitButton({

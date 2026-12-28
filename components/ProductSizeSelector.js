@@ -11,22 +11,22 @@ duration-300
 cursor-pointer
 focus:outline-none
 focus:ring-2
-focus:ring-[#B88E2F]
+focus:ring-brand
 focus:ring-offset-2
 `;
 
 const ACTIVE_CLASS = `
-bg-[#B88E2F]
-border-[#B88E2F]
+bg-brand-fill
+border-brand
 text-white
 `;
 
 const INACTIVE_CLASS = `
-bg-white
-border-[#D9D9D9]
-text-[#3A3A3A]
-hover:border-[#B88E2F]
-hover:bg-[#B88E2F]
+bg-surface
+border-line-strong
+text-ink
+hover:border-brand
+hover:bg-brand-fill
 hover:text-white
 `;
 

@@ -28,7 +28,7 @@ export function RelatedProducts(currentProduct, products) {
       <div class="w-full max-w-[1236px]">
 
         <h2
-          class="text-center text-3xl md:text-[40px] font-bold text-[#3A3A3A] mb-10">
+          class="text-center text-3xl md:text-[40px] font-bold text-ink mb-10">
 
           Related Products
 
@@ -42,8 +42,8 @@ export function RelatedProducts(currentProduct, products) {
             href="/pages/shop/shop.html"
             class="
               border
-              border-(--primary)
-              text-(--primary)
+              border-brand
+              text-brand
               w-[245px]
               max-w-full
               text-center
@@ -51,7 +51,7 @@ export function RelatedProducts(currentProduct, products) {
               font-semibold
               transition-all
               duration-300
-              hover:bg-(--primary)
+              hover:bg-brand-fill
               hover:text-white
               hover:-translate-y-1
               active:scale-95">

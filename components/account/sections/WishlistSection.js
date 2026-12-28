@@ -14,9 +14,9 @@ function renderProduct(product) {
             <div class="min-w-0 flex-1 sm:flex sm:items-center sm:justify-between sm:gap-4">
                 <div>
                     <a href="/pages/singleProduct/singleProduct.html?id=${encodeURIComponent(product.id)}"
-                        class="inline-block py-0.5 text-lg font-medium text-[#3A3A3A] hover:underline">${name}</a>
-                    <p class="text-sm text-[#666666]">${escapeHtml(product.category)}</p>
-                    <p class="mt-1 whitespace-nowrap font-semibold text-[#3A3A3A]">${formatPrice(product.price)}</p>
+                        class="inline-block py-0.5 text-lg font-medium text-ink hover:underline">${name}</a>
+                    <p class="text-sm text-muted">${escapeHtml(product.category)}</p>
+                    <p class="mt-1 whitespace-nowrap font-semibold text-ink">${formatPrice(product.price)}</p>
                 </div>
 
                 <button type="button" data-add-to-cart="${id}" aria-label="Add ${name} to cart"
@@ -27,7 +27,7 @@ function renderProduct(product) {
 
             <button type="button" data-remove-saved="${id}" aria-label="Remove ${name} from wishlist"
                 class="flex size-11 shrink-0 cursor-pointer items-center justify-center self-start rounded-full
-                       text-[#666666] transition-colors hover:bg-red-50 hover:text-red-700 sm:self-center">
+                       text-muted transition-colors hover:bg-danger-soft hover:text-danger sm:self-center">
                 <i class="fa-solid fa-trash" aria-hidden="true"></i>
             </button>
         </li>
@@ -40,7 +40,7 @@ export function WishlistSection({ wishlist }) {
             <h2 id="section-title" tabindex="-1" class="${HEADING}">My wishlist</h2>
 
             ${wishlist.length ? `
-                <ul class="mt-4 divide-y divide-[#F0F0F0]">${wishlist.map(renderProduct).join("")}</ul>
+                <ul class="mt-4 divide-y divide-line">${wishlist.map(renderProduct).join("")}</ul>
             ` : AccountEmpty({
                 icon: "fa-regular fa-heart",
                 title: "Your wishlist is empty",

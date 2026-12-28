@@ -7,3 +7,75 @@
 @source "../modules/**/*.js";
 @source "../handlers/**/*.js";
 @source "../utils/**/*.js";
+
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+/* Every colour of the site. Use these names, such as bg-surface or text-ink,
+   and both themes work without extra classes. */
+@theme {
+    --color-page: #ffffff;
+    --color-surface: #ffffff;
+    --color-subtle: #f4f5f7;
+    --color-cream: #fcf8f3;
+    --color-sand: #f9f1e7;
+    --color-sand-strong: #fff3e3;
+    --color-sand-hover: #f0e2cc;
+
+    --color-ink-strong: #000000;
+    --color-ink: #3a3a3a;
+    --color-muted: #666666;
+    --color-faint: #898989;
+
+    --color-line: #ededed;
+    --color-line-strong: #d9d9d9;
+    --color-sand-line: #e5d5bd;
+    --color-field: #8c8c8c;
+
+    --color-brand: #b88e2f;
+    --color-brand-dark: #8a6a1f;
+
+    --color-danger: #c10007;
+    --color-danger-soft: #fef2f2;
+    --color-success: #008236;
+    --color-warning: #a65f00;
+
+    /* Buttons with white text. They are the same in both themes. */
+    --color-brand-fill: #b88e2f;
+    --color-brand-fill-hover: #a07828;
+    --color-brand-fill-dark: #8a6a1f;
+}
+
+@layer base {
+    :root {
+        color-scheme: light;
+    }
+
+    :root[data-theme="dark"] {
+        color-scheme: dark;
+
+        --color-page: #151311;
+        --color-surface: #1f1c19;
+        --color-subtle: #2a2622;
+        --color-cream: #1c1916;
+        --color-sand: #26211a;
+        --color-sand-strong: #332a1c;
+        --color-sand-hover: #40341f;
+
+        --color-ink-strong: #faf7f2;
+        --color-ink: #e9e4dc;
+        --color-muted: #b5aea4;
+        --color-faint: #9a9388;
+
+        --color-line: #37322c;
+        --color-line-strong: #4a443c;
+        --color-sand-line: #4a3f2d;
+
+        --color-brand: #d4ad56;
+        --color-brand-dark: #ddb968;
+
+        --color-danger: #ff8f86;
+        --color-danger-soft: #3a1f1c;
+        --color-success: #7bd49a;
+        --color-warning: #f0c75e;
+    }
+}

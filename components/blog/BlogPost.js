@@ -12,9 +12,9 @@ export function BlogPost(post) {
 
             ${BlogMeta(post)}
 
-            <h2 class="text-[32px] font-medium leading-tight text-[#3A3A3A]">${post.title}</h2>
+            <h2 class="text-[32px] font-medium leading-tight text-ink">${post.title}</h2>
 
-            <p class="leading-8 text-[#666666]">${post.excerpt}</p>
+            <p class="leading-8 text-muted">${post.excerpt}</p>
         </article>
     `;
 }

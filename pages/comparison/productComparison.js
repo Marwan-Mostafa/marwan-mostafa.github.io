@@ -51,13 +51,13 @@ function renderEmptyState() {
         No products selected
       </h2>
 
-      <p class="mt-3 text-[#666666]">
+      <p class="mt-3 text-muted">
         Add products from the Shop page to compare them.
       </p>
 
       <a href="/pages/shop/shop.html"
-        class="mt-8 inline-flex rounded-[15px] border border-[#3A3A3A] px-8 py-4 font-medium transition-colors
-               hover:border-[#B88E2F] hover:bg-[#B88E2F] hover:text-white">
+        class="mt-8 inline-flex rounded-[15px] border border-ink px-8 py-4 font-medium transition-colors
+               hover:border-brand hover:bg-brand-fill hover:text-white">
         Go to shop
       </a>
 

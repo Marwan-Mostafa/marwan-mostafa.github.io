@@ -1,24 +1,25 @@
-@import url('https://fonts.googleapis.com/css2?family=Montserrat+Alternates:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Montserrat+Alternates:wght@400;500;600;700&family=Cairo:wght@400..700&display=swap');
 
 :root {
-    --main-font: "Montserrat Alternates", sans-serif;
-    --primary: #b88e2f;
-    --primary-dark: #8a6a1f;
-    --cream: #fcf8f3;
+    --main-font: "Montserrat Alternates", "Cairo", sans-serif;
 }
 
 body {
     margin: 0;
+    background: var(--color-page);
+    color: var(--color-ink-strong);
     font-family: var(--main-font);
 }
 
 :where(a, button, input, select, textarea):focus-visible {
-    outline: 2px solid var(--primary-dark);
+    outline: 2px solid var(--color-brand-dark);
     outline-offset: 2px;
 }
 
 /* Page banner */
+/* The banner photo is light in both themes, so its text stays dark. */
 .page-hero {
+    color: #000;
     position: relative;
     text-align: center;
 }
@@ -46,8 +47,8 @@ body {
 
 /* Shop */
 .view-btn[aria-pressed="true"] {
-    background: #fff;
-    color: var(--primary-dark);
+    background: var(--color-surface);
+    color: var(--color-brand-dark);
 }
 
 .product-list .product-card {
@@ -69,7 +70,7 @@ body {
 }
 
 .product-card:has(.product-link:focus-visible) {
-    outline: 2px solid var(--primary-dark);
+    outline: 2px solid var(--color-brand-dark);
     outline-offset: 2px;
 }
 
@@ -89,7 +90,8 @@ body {
     }
 
     .product-card .quick-actions {
-        inset: auto 0.5rem 0.5rem auto;
+        inset: auto auto 0.5rem;
+        inset-inline-end: 0.5rem;
         flex-direction: row;
         gap: 0.5rem;
         background: none;
@@ -112,8 +114,8 @@ body {
         max-width: none;
         height: 2.75rem;
         border-radius: 50%;
-        background: #fff;
-        color: var(--primary);
+        background: var(--color-surface);
+        color: var(--color-brand);
         pointer-events: auto;
     }
 
@@ -123,19 +125,27 @@ body {
     }
 
     .product-list .product-card .quick-actions {
-        inset: 0 0.5rem 0 auto;
+        inset: 0 auto;
+        inset-inline-end: 0.5rem;
         flex-direction: column;
     }
 
     .product-list .product-card > :last-child {
-        padding-right: 3.75rem;
+        padding-inline-end: 3.75rem;
     }
 }
 
 /* Product tabs */
 .tab-btn.active {
-    color: #000;
-    box-shadow: 0 2px 0 var(--primary-dark);
+    color: var(--color-ink-strong);
+}
+
+.tab-btn.active::after {
+    content: "";
+    position: absolute;
+    inset: 100% 0 auto;
+    height: 2px;
+    background: var(--color-brand-dark);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -145,4 +155,28 @@ body {
         transition-duration: 0.01ms !important;
         animation-duration: 0.01ms !important;
     }
+}
+
+/* Arabic */
+[data-translating] body {
+    visibility: hidden;
+}
+
+:root[lang="ar"] .page-hero h1 {
+    line-height: 1.6;
+}
+
+/* Arabic letters are joined, so space between them breaks the words. */
+:root[lang="ar"] * {
+    letter-spacing: 0 !important;
+}
+
+[dir="rtl"] :is(.fa-angle-right, .fa-chevron-right, .fa-arrow-left):not([dir="ltr"] *) {
+    transform: scaleX(-1);
+}
+
+/* Email addresses and phone numbers are always written left to right. */
+[dir="rtl"] input:is([type="email"], [type="tel"]):not(:placeholder-shown) {
+    direction: ltr;
+    text-align: right;
 }

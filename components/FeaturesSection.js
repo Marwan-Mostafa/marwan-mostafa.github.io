@@ -36,18 +36,19 @@ function renderFeatureCard(feature) {
                 loading="lazy"
                 width="60"
                 height="60"
+                class="dark:invert"
             />
 
             <div>
 
                 <h3
-                    class="font-semibold text-xl lg:text-2xl text-gray-900"
+                    class="font-semibold text-xl lg:text-2xl text-ink-strong"
                 >
                     ${feature.title}
                 </h3>
 
                 <p
-                    class="text-gray-500 font-medium mt-1"
+                    class="text-muted font-medium mt-1"
                 >
                     ${feature.description}
                 </p>
@@ -62,7 +63,7 @@ export function renderFeaturesSection() {
     return `
         <section
             aria-labelledby="features-heading"
-            class="bg-[#FAF3EA]"
+            class="bg-sand"
         >
 
             <div

@@ -11,17 +11,17 @@ sm:flex-none
 text-sm
 sm:text-lg
 font-medium
-text-[#666666]
+text-muted
 transition-all
 duration-300
-hover:text-black
+hover:text-ink-strong
 `;
 
 export function ProductTabs(product) {
   return `
     <section class="max-w-[1440px] mx-auto px-4 py-10 lg:py-16">
 
-      <hr class="border-[#E8E8E8] mb-8 lg:mb-12">
+      <hr class="border-line mb-8 lg:mb-12">
 
       <div
         id="tabs"

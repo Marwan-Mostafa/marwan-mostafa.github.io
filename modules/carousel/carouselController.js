@@ -25,8 +25,8 @@ export function initCarousel(carouselId) {
         dots.forEach((dot, i) => {
             const isActive = i === currentIndex;
             dot.setAttribute('aria-current', String(isActive));
-            dot.classList.toggle('bg-(--primary)', isActive);
-            dot.classList.toggle('bg-gray-300', !isActive);
+            dot.classList.toggle('bg-brand-fill', isActive);
+            dot.classList.toggle('bg-line-strong', !isActive);
         });
 
         root.dataset.currentIndex = String(currentIndex);

@@ -1,3 +1,5 @@
+import { isArabic } from "../state/languageState.js";
+
 const NAV_LINKS = Object.freeze([
   { id: "home", label: "Home", href: "../../pages/home/home.html" },
   { id: "shop", label: "Shop", href: "../../pages/shop/shop.html" },
@@ -11,6 +13,14 @@ const ICON_LINKS = Object.freeze([
     label: "Account",
     icon: "fa-solid fa-user",
     href: "../../pages/account/account.html",
+    itemClass: "hidden sm:block",
+  },
+  {
+    id: "search",
+    label: "Search",
+    title: "Search (Ctrl K)",
+    icon: "fa-solid fa-magnifying-glass",
+    action: true,
   },
   {
     id: "wishlist",
@@ -27,6 +37,13 @@ const ICON_LINKS = Object.freeze([
     badgeId: "cart-badge",
   },
 ]);
+
+/** Phones have no room for the account icon, so the menu has this link instead. */
+const ACCOUNT_LINK = Object.freeze({
+  id: "account",
+  label: "My account",
+  href: "../../pages/account/account.html",
+});
 
 function trimClassList(classList) {
   return classList
@@ -45,14 +62,14 @@ motion-reduce:transition-none
 const FOCUS_RING_CLASS = `
 focus-visible:outline-none
 focus-visible:ring-2
-focus-visible:ring-(--primary)
+focus-visible:ring-brand
 focus-visible:ring-offset-2
 `;
 
 const activeTextClass = (isActive) =>
   isActive
-    ? "text-(--primary)"
-    : "text-gray-700 hover:text-(--primary)";
+    ? "text-brand"
+    : "text-ink hover:text-brand";
 
 const navLinkClass = (isActive) => `
 relative
@@ -77,14 +94,17 @@ justify-center
 size-10
 rounded-full
 text-[18px]
-hover:bg-gray-100
-hover:text-(--primary)
+hover:bg-subtle
+hover:text-brand
 hover:scale-105
 active:scale-95
 select-none
 ${TRANSITION_CLASS}
 ${FOCUS_RING_CLASS}
 `;
+
+const MENU_BUTTON_CLASS = `flex min-h-12 cursor-pointer items-center justify-center gap-3
+  rounded-xl border border-line-strong font-medium text-ink`;
 
 function renderBadge(badgeId) {
   if (!badgeId) return "";
@@ -95,7 +115,7 @@ function renderBadge(badgeId) {
       class="${trimClassList(`
         absolute
         -top-1
-        -right-1
+        -end-1
         hidden
         min-w-5
         h-5
@@ -124,13 +144,15 @@ function renderIconLink(
     href = "#",
     action,
     badgeId,
+    title = label,
+    itemClass = "",
   },
   activePage
 ) {
   const isActive = id === activePage;
 
   const stateClass = isActive
-    ? "text-(--primary) bg-gray-100"
+    ? "text-brand bg-subtle"
     : "";
 
   const linkClass = trimClassList(`
@@ -144,10 +166,9 @@ function renderIconLink(
         type="button"
         id="${id}-trigger"
         aria-label="${label}"
-        aria-haspopup="true"
-        aria-expanded="false"
-        title="${label}"
-        class="${linkClass}"
+        aria-haspopup="dialog"
+        title="${title}"
+        class="${linkClass} cursor-pointer"
       >
         <i
           class="${icon}"
@@ -175,9 +196,33 @@ function renderIconLink(
     `;
 
   return `
-    <li>
+    <li class="${itemClass}">
       ${content}
     </li>
+  `;
+}
+
+function renderThemeToggle(className, label = "") {
+  return `
+    <button type="button" data-theme-toggle aria-label="Dark mode" title="Dark mode" class="${className}">
+      <i class="fa-solid fa-moon dark:hidden!" aria-hidden="true"></i>
+      <i class="fa-solid fa-sun hidden! dark:inline-block!" aria-hidden="true"></i>
+      ${label}
+    </button>
+  `;
+}
+
+/** Each language is written in its own words, so it is never translated. */
+function renderLanguageToggle(className, short = false) {
+  const next = isArabic()
+    ? { lang: "en", name: "English", short: "EN" }
+    : { lang: "ar", name: "العربية", short: "ع" };
+
+  return `
+    <button type="button" data-language-toggle translate="no" lang="${next.lang}"
+      ${short ? `aria-label="${next.name}" title="${next.name}"` : ""} class="${className}">
+      ${short ? next.short : `<i class="fa-solid fa-globe" aria-hidden="true"></i> ${next.name}`}
+    </button>
   `;
 }
 
@@ -201,11 +246,12 @@ export function renderNavbar(activePage = "home") {
             aria-hidden="true"
             class="${trimClassList(`
               absolute
-              left-0
+              start-0
               bottom-0
               h-0.5
               w-full
               origin-left
+              rtl:origin-right
               bg-current
               transform
               ${TRANSITION_CLASS}
@@ -246,8 +292,8 @@ export function renderNavbar(activePage = "home") {
             ${FOCUS_RING_CLASS}
             ${activeTextClass(isActive)}
             ${isActive
-        ? "bg-gray-50"
-        : "hover:bg-gray-50"
+        ? "bg-subtle"
+        : "hover:bg-subtle"
       }
           `)}"
 
@@ -271,10 +317,10 @@ export function renderNavbar(activePage = "home") {
         h-[72px]
         lg:h-[100px]
         border-b
-        border-gray-100
-        bg-white/95
+        border-line
+        bg-surface/95
         backdrop-blur-md
-        supports-[backdrop-filter]:bg-white/80
+        supports-[backdrop-filter]:bg-surface/80
       "
     >
       <div
@@ -357,6 +403,9 @@ export function renderNavbar(activePage = "home") {
             ${ICON_LINKS.map(item => renderIconLink(item, activePage)).join("")}
           </ul>
 
+          ${renderLanguageToggle(trimClassList(`${iconLinkClasses} hidden cursor-pointer font-semibold lg:flex`), true)}
+          ${renderThemeToggle(trimClassList(`${iconLinkClasses} hidden cursor-pointer lg:flex`))}
+
           <button
             id="mobile-menu-toggle"
             type="button"
@@ -372,12 +421,12 @@ export function renderNavbar(activePage = "home") {
               rounded-full
               transition-all
               duration-300
-              hover:bg-gray-100
-              hover:text-(--primary)
+              hover:bg-subtle
+              hover:text-brand
               active:scale-95
               focus-visible:outline-none
               focus-visible:ring-2
-              focus-visible:ring-(--primary)
+              focus-visible:ring-brand
               lg:hidden">
             <i class="fa-solid fa-bars"
               aria-hidden="true"></i>
@@ -398,7 +447,7 @@ export function renderNavbar(activePage = "home") {
           top-full
           z-40
           h-[calc(100dvh-72px)]
-          bg-white
+          bg-surface
           transition-opacity
           inert:invisible
           inert:opacity-0
@@ -422,11 +471,16 @@ export function renderNavbar(activePage = "home") {
           <ul
             class="
               divide-y
-              divide-gray-100
+              divide-line
             "
           >
-            ${NAV_LINKS.map(renderMobileLinkItem).join("")}
+            ${[...NAV_LINKS, ACCOUNT_LINK].map(renderMobileLinkItem).join("")}
           </ul>
+
+          <div class="mt-6 grid grid-cols-2 gap-3">
+            ${renderLanguageToggle(MENU_BUTTON_CLASS)}
+            ${renderThemeToggle(MENU_BUTTON_CLASS, "Dark mode")}
+          </div>
 
         </nav>
 

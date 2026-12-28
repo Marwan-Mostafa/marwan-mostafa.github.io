@@ -1,5 +1,5 @@
 import { products } from "../../data/products.js";
-import { readStateFromUrl, state, writeStateToUrl } from "../../state/shopState.js";
+import { NO_FILTERS, readStateFromUrl, state, writeStateToUrl } from "../../state/shopState.js";
 import { getShopData } from "../../services/shopService.js";
 import { renderProductGrid } from "../../components/ProductGrid.js";
 import { renderPagination } from "../../components/Pagination.js";
@@ -51,7 +51,7 @@ export function createShopController(container) {
     }
 
     function clearFilters() {
-        update({ category: "all", search: "" });
+        update(NO_FILTERS);
     }
 
     function goToPage(page) {
@@ -74,6 +74,7 @@ export function createShopController(container) {
 
         if (event.target.closest("[data-clear-filters]")) {
             clearFilters();
+            container.focus({ preventScroll: true });
             return;
         }
 
@@ -92,7 +93,7 @@ export function createShopController(container) {
         window.addEventListener("popstate", loadFromUrl);
 
         loadFromUrl();
-        setFilterPanelOpen(state.category !== "all" || state.search !== "");
+        setFilterPanelOpen(false);
     }
 
     return { init };

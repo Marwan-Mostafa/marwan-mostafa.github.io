@@ -2,7 +2,6 @@ import { TAX_LABEL } from "../../state/cartState.js";
 import { escapeHtml } from "../../utils/escapeHtml.js";
 
 const WRAPPER_CLASS = `
-bg-white
 flex
 flex-col
 `;
@@ -10,7 +9,7 @@ flex-col
 const TITLE_CLASS = `
 text-[24px]
 font-semibold
-text-[#3A3A3A]
+text-ink
 mb-10
 `;
 
@@ -20,9 +19,9 @@ grid-cols-[1fr_auto]
 gap-10
 pb-5
 border-b
-border-[#E8E8E8]
+border-line
 font-medium
-text-[#3A3A3A]
+text-ink
 `;
 
 const ITEM_CLASS = `
@@ -49,7 +48,7 @@ font-medium
 `;
 
 const TOTAL_VALUE_CLASS = `
-text-[#B88E2F]
+text-brand
 text-[24px]
 font-bold
 `;
@@ -57,14 +56,14 @@ font-bold
 const EMPTY_CLASS = `
 py-12
 text-center
-text-[#666666]
+text-muted
 `;
 
 const LIST_CLASS = `
 flex
 flex-col
 divide-y
-divide-[#F3F3F3]
+divide-line
 `;
 
 const SUMMARY_ROWS = Object.freeze([
@@ -73,14 +72,14 @@ const SUMMARY_ROWS = Object.freeze([
         label: "Subtotal",
         valueKey: "subtotal",
         labelClass: TOTAL_LABEL_CLASS,
-        valueClass: "text-[#666666]",
+        valueClass: "text-muted",
     },
     {
         id: "checkout-tax",
         label: TAX_LABEL,
         valueKey: "tax",
         labelClass: TOTAL_LABEL_CLASS,
-        valueClass: "text-[#666666]",
+        valueClass: "text-muted",
     },
     {
         id: "checkout-total",
@@ -110,7 +109,7 @@ function renderItemQuantity(quantity) {
     }
 
     return `
-        <span class="text-[#666666]">
+        <span class="text-muted">
             × ${escapeHtml(quantity)}
         </span>
     `;
@@ -133,7 +132,7 @@ function renderItem(item) {
 
             <div class="${trimClassList(ITEM_NAME_WRAPPER_CLASS)}">
 
-                <p class="text-[#3A3A3A] break-words">
+                <p class="text-ink break-words">
 
                     ${escapeHtml(name)}${size ? ` (${escapeHtml(size)})` : ""}
                     ${renderItemQuantity(quantity)}

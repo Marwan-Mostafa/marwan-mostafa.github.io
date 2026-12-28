@@ -4,7 +4,7 @@ const SELECT_CLASS = `
 comparison-product-selector
 w-full
 border
-border-[#D9D9D9]
+border-line-strong
 rounded-md
 px-2
 sm:px-4
@@ -13,8 +13,8 @@ cursor-pointer
 outline-none
 transition-all
 duration-300
-focus:border-[#B88E2F]
-hover:border-[#B88E2F]
+focus:border-brand
+hover:border-brand
 `;
 
 /**
@@ -32,7 +32,7 @@ export function ProductSelector({
     return `
     <div class="mt-5">
 
-      <label for="${selectId}" class="block text-sm text-[#666666] mb-2">
+      <label for="${selectId}" class="block text-sm text-muted mb-2">
         ${currentProductId ? "Choose Product" : "Add A Product"}
       </label>
 

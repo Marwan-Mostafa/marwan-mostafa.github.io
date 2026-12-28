@@ -7,6 +7,12 @@ export function sortProducts(products, sortBy = "default") {
         case "price":
             return sorted.sort((a, b) => a.price - b.price);
 
+        case "price-desc":
+            return sorted.sort((a, b) => b.price - a.price);
+
+        case "rating":
+            return sorted.sort((a, b) => b.rating - a.rating);
+
         case "name":
             return sorted.sort((a, b) =>
                 a.name.localeCompare(b.name)

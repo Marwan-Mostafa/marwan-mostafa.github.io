@@ -1,5 +1,5 @@
 const WRAPPER_CLASS = `
-bg-[#F9F1E7]
+bg-sand
 rounded-sm
 p-8
 h-fit
@@ -16,16 +16,16 @@ block
 w-full
 mt-8
 border
-border-black
+border-ink-strong
 rounded-[15px]
 py-4
 text-center
-text-black
+text-ink-strong
 font-medium
 transition-all
 duration-300
-hover:bg-[#B88E2F]
-hover:border-[#B88E2F]
+hover:bg-brand-fill
+hover:border-brand
 hover:text-white
 `
 
@@ -50,12 +50,12 @@ export function CartSummary({
 
             <div class="${ROW_CLASS} mb-6">
 
-                <span class="font-medium text-[#3A3A3A]">
+                <span class="font-medium text-ink">
                     Subtotal
                 </span>
 
                 <span id="summary-subtotal"
-                    class="text-[#666666]">
+                    class="text-muted">
 
                     ${subtotal}
 
@@ -64,24 +64,24 @@ export function CartSummary({
             </div>
 
             <div class="${ROW_CLASS} mb-6">
-                <span class="font-medium text-[#3A3A3A]">
+                <span class="font-medium text-ink">
                     ${TAX_LABEL}
                 </span>
 
-                <span id="summary-tax" class="text-[#666666]">
+                <span id="summary-tax" class="text-muted">
                     ${tax}
                 </span>
             </div>
 
             <div class="${ROW_CLASS}">
 
-                <span class="font-medium text-[#3A3A3A]">
+                <span class="font-medium text-ink">
                     Total
                 </span>
 
                 <span
                     id="summary-total"
-                    class="text-[#B88E2F] text-xl font-semibold">
+                    class="text-brand text-xl font-semibold">
 
                     ${total}
 

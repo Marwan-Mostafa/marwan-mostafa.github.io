@@ -18,12 +18,12 @@ text-center
 const EMPTY_TITLE_CLASS = `
 text-[26px]
 font-semibold
-text-[#3A3A3A]
+text-ink
 `;
 
 const EMPTY_DESCRIPTION_CLASS = `
 mt-3
-text-[#666666]
+text-muted
 leading-7
 max-w-md
 `;

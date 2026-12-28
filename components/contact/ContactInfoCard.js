@@ -15,7 +15,7 @@ shrink-0
 
 const ICON_CLASS = `
 text-[22px]
-text-black
+text-ink-strong
 `;
 
 const CONTENT_CLASS = `
@@ -29,14 +29,14 @@ const TITLE_CLASS = `
 text-[24px]
 font-medium
 leading-none
-text-[#000000]
+text-ink-strong
 break-words
 `;
 
 const DESCRIPTION_CLASS = `
 text-[16px]
 leading-7
-text-[#3A3A3A]
+text-ink
 `;
 
 export function ContactInfoCard({
