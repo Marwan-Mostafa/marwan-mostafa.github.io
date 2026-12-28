@@ -138,7 +138,7 @@ Furniro
 ├── index.html
 │
 └── README.md
-
+```
 
 # 🚀 Getting Started
 
@@ -151,7 +151,7 @@ git clone https://github.com/Marwan-Mostafa/marwan-mostafa.github.io.git
 Go to the project
 
 ```bash
-cd Furniro
+cd marwan-mostafa.github.io
 ```
 
 Open
@@ -160,7 +160,7 @@ Open
 index.html
 ```
 
-or run using Live Server.
+with a local server such as Live Server (the pages use absolute paths).
 
 ---
 
@@ -181,7 +181,7 @@ This project was built to strengthen practical front-end development skills incl
 
 # 📈 Performance Highlights
 
-✔ Lightweight Project
+✔ Compressed WebP images
 
 ✔ Optimized Folder Structure
 
@@ -240,7 +240,7 @@ Feel free to fork the repository and submit a pull request.
 
 # 📄 License
 
-This project is licensed under the MIT License.
+This project is licensed under the [MIT License](LICENSE).
 
 ---
 
