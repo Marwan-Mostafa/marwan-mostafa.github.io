@@ -1,109 +1,21 @@
-const DEFAULT_SECTION = "profile";
+export const DEFAULT_SECTION = "overview";
 
-const VALID_SECTIONS = Object.freeze(
-    new Set([
-        "profile",
-        "orders",
-        "wishlist",
-    ])
-);
+export const SECTIONS = Object.freeze([
+    { id: "overview", label: "Overview", icon: "fa-solid fa-house" },
+    { id: "orders", label: "Orders", icon: "fa-solid fa-box" },
+    { id: "wishlist", label: "Wishlist", icon: "fa-regular fa-heart" },
+    { id: "profile", label: "Profile", icon: "fa-regular fa-user" },
+]);
 
-let activeSection = DEFAULT_SECTION;
+/** The page URL is the only place the open section is kept. */
+export function getSectionFromUrl(search = window.location.search) {
+    const requested = new URLSearchParams(search).get("section")?.trim().toLowerCase();
 
-const listeners = new Set();
-
-export function getState() {
-    return {
-        activeSection,
-    };
+    return SECTIONS.some(({ id }) => id === requested) ? requested : DEFAULT_SECTION;
 }
 
-export function getActiveSection() {
-    return activeSection;
-}
+export function getSectionUrl(section) {
+    const path = "/pages/account/account.html";
 
-export function setActiveSection(section) {
-
-    const normalizedSection = normalizeSection(section);
-
-    if (!normalizedSection) {
-        return;
-    }
-
-    if (!VALID_SECTIONS.has(normalizedSection)) {
-        console.warn(
-            `[accountState] Unknown account section "${normalizedSection}".`
-        );
-        return;
-    }
-
-    if (normalizedSection === activeSection) {
-        return;
-    }
-
-    activeSection = normalizedSection;
-
-    notifyListeners();
-
-}
-
-export function reset() {
-
-    if (activeSection === DEFAULT_SECTION) {
-        return;
-    }
-
-    activeSection = DEFAULT_SECTION;
-
-    notifyListeners();
-
-}
-
-export function subscribe(listener) {
-
-    if (typeof listener !== "function") {
-        return () => { };
-    }
-
-    listeners.add(listener);
-
-    return () => {
-        listeners.delete(listener);
-    };
-
-}
-
-function normalizeSection(section) {
-
-    if (typeof section !== "string") {
-        return "";
-    }
-
-    return section
-        .trim()
-        .toLowerCase();
-
-}
-
-function notifyListeners() {
-
-    const state = getState();
-
-    listeners.forEach((listener) => {
-
-        try {
-
-            listener(state);
-
-        } catch (error) {
-
-            console.error(
-                "[accountState] Listener threw an error.",
-                error
-            );
-
-        }
-
-    });
-
+    return section === DEFAULT_SECTION ? path : `${path}?section=${section}`;
 }

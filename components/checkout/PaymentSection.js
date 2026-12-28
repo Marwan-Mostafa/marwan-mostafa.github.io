@@ -146,6 +146,11 @@ const PAYMENT_OPTIONS = [
     },
 ];
 
+/** The name a visitor sees for a saved payment method, or "" when it is unknown. */
+export function getPaymentLabel(value) {
+    return PAYMENT_OPTIONS.find((option) => option.value === value)?.label ?? "";
+}
+
 const DEFAULT_PAYMENT_OPTION = getDefaultChecked(
     PAYMENT_OPTIONS,
     {

@@ -4,7 +4,9 @@ export function getOrders() {
     try {
         const orders = JSON.parse(localStorage.getItem(ORDERS_KEY));
 
-        return Array.isArray(orders) ? orders : [];
+        return Array.isArray(orders)
+            ? orders.filter((order) => Array.isArray(order?.items))
+            : [];
     } catch {
         return [];
     }

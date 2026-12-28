@@ -44,7 +44,13 @@ Furniro covers the whole shopping journey: browse, compare, add to cart, check o
 - Each size and colour is its own line in the cart
 - Subtotal, tax and total are the same in the cart, at checkout and on the order
 - The billing form accepts names in any alphabet and shows errors next to each field
-- An order confirmation, with past orders listed in the account page
+- An order confirmation page
+
+**Account**
+- An overview of orders, saved products and the cart
+- Past orders with their products, totals and payment method, and a button to order again
+- Wishlist items can be removed or added to the cart
+- A name, country and city that stay in the browser. Email, phone and street address are never saved
 
 **On every page**
 - Layouts for phone, tablet and desktop
@@ -57,9 +63,9 @@ Furniro covers the whole shopping journey: browse, compare, add to cart, check o
 | --- | --- |
 | ![Shop page filtered by living room](docs/screenshots/shop.jpg) | ![Product page](docs/screenshots/product.jpg) |
 
-| Comparison |
-| --- |
-| ![Two products compared side by side](docs/screenshots/comparison.jpg) |
+| Comparison | Account |
+| --- | --- |
+| ![Two products compared side by side](docs/screenshots/comparison.jpg) | ![Account overview with the latest order](docs/screenshots/account.jpg) |
 
 ## Run it locally
 
@@ -99,7 +105,7 @@ Write class names in full. Tailwind reads the files as text, so it cannot find a
 
 ## Tests
 
-The tests cover the cart, orders, shop filters and product cards. They need Node.js 22 or later, and nothing to install.
+The tests cover the cart, orders, account, shop filters and product cards. They need Node.js 22 or later, and nothing to install.
 
 ```bash
 npm test
@@ -117,7 +123,7 @@ A check on GitHub runs them on every pull request.
 ├── modules/        Behaviour: menu, cart drawer, gallery, comparison
 ├── handlers/       Click handling for product cards
 ├── services/       Shop search, filter, sort and paging
-├── state/          Cart, wishlist, comparison, orders and shop state
+├── state/          Cart, wishlist, comparison, orders, profile and shop state
 ├── data/           Products, categories and inspiration slides
 ├── utils/          Small helpers: prices, escaping, validation
 ├── styles/         Shared CSS and the compiled Tailwind CSS
@@ -148,6 +154,7 @@ flowchart LR
 | Wishlist | `state/wishlistState.js` | `wishlistItems` |
 | Comparison | `state/compareState.js` | `compareIds` |
 | Orders | `state/orderState.js` | `furniro_orders` |
+| Profile | `state/profileState.js` | `furniro_profile` |
 | Shop filters | `state/shopState.js` | The page URL |
 
 Billing details are never saved.
@@ -155,7 +162,7 @@ Billing details are never saved.
 ## Known limits
 
 - The catalogue has 8 designs, repeated to make 100 products.
-- The profile is sample data, and there is no sign-in.
+- There is no sign-in, so the account belongs to the browser.
 - The contact and newsletter forms check the input but do not send it.
 - Tailwind CSS runs in the browser, which suits development more than production.
 
