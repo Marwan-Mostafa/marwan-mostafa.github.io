@@ -17,11 +17,11 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - run: npm install
+      - run: npm ci
       - run: npm run build:css
-      - uses: actions/upload-artifact@v4
-        with:
-          name: build
-          path: |
-            package-lock.json
-            styles/tailwind.css
+      - name: Fail if styles/tailwind.css needs a rebuild
+        run: |
+          git diff --exit-code --stat -- styles/tailwind.css || {
+            echo "::error::styles/tailwind.css is out of date. Run \"npm run build:css\" and commit the result."
+            exit 1
+          }
