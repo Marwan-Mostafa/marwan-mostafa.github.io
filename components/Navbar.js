@@ -11,6 +11,14 @@ const ICON_LINKS = Object.freeze([
     label: "Account",
     icon: "fa-solid fa-user",
     href: "../../pages/account/account.html",
+    itemClass: "hidden sm:block",
+  },
+  {
+    id: "search",
+    label: "Search",
+    title: "Search (Ctrl K)",
+    icon: "fa-solid fa-magnifying-glass",
+    action: true,
   },
   {
     id: "wishlist",
@@ -27,6 +35,13 @@ const ICON_LINKS = Object.freeze([
     badgeId: "cart-badge",
   },
 ]);
+
+/** Phones have no room for the account icon, so the menu has this link instead. */
+const ACCOUNT_LINK = Object.freeze({
+  id: "account",
+  label: "My account",
+  href: "../../pages/account/account.html",
+});
 
 function trimClassList(classList) {
   return classList
@@ -124,6 +139,8 @@ function renderIconLink(
     href = "#",
     action,
     badgeId,
+    title = label,
+    itemClass = "",
   },
   activePage
 ) {
@@ -144,10 +161,9 @@ function renderIconLink(
         type="button"
         id="${id}-trigger"
         aria-label="${label}"
-        aria-haspopup="true"
-        aria-expanded="false"
-        title="${label}"
-        class="${linkClass}"
+        aria-haspopup="dialog"
+        title="${title}"
+        class="${linkClass} cursor-pointer"
       >
         <i
           class="${icon}"
@@ -175,7 +191,7 @@ function renderIconLink(
     `;
 
   return `
-    <li>
+    <li class="${itemClass}">
       ${content}
     </li>
   `;
@@ -425,7 +441,7 @@ export function renderNavbar(activePage = "home") {
               divide-gray-100
             "
           >
-            ${NAV_LINKS.map(renderMobileLinkItem).join("")}
+            ${[...NAV_LINKS, ACCOUNT_LINK].map(renderMobileLinkItem).join("")}
           </ul>
 
         </nav>

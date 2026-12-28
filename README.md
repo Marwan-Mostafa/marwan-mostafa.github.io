@@ -31,7 +31,8 @@ Furniro covers the whole shopping journey: browse, compare, add to cart, check o
 ## Features
 
 **Shop**
-- Search by name, category or tag, and filter by room
+- Quick search on every page (Ctrl+K), with photos, prices, recent searches and full keyboard support
+- Filter by room, price, colour, rating and sale. Each active filter has a chip that removes it
 - Sort by price, name or newest, with grid and list views
 - Filters and page number are kept in the URL, so refresh, Back and shared links work
 
@@ -156,6 +157,7 @@ flowchart LR
 | Orders | `state/orderState.js` | `furniro_orders` |
 | Profile | `state/profileState.js` | `furniro_profile` |
 | Shop filters | `state/shopState.js` | The page URL |
+| Recent searches | `state/searchHistory.js` | `furniro_searches` |
 
 Billing details are never saved.
 

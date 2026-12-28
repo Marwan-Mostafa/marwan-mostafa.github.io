@@ -2,12 +2,14 @@ import { initMobileMenu } from "../navbar/mobileMenu.js";
 import { setupCartBadge } from "../navbar/cartBadge.js";
 import { setupWishlistBadge } from "../navbar/wishlistBadge.js";
 import { initNewsletterForm } from "../home/newsletterForm.js";
+import { initSearch } from "../search/initSearch.js";
 
 const FEATURES = {
     mobileMenu: initMobileMenu,
     cartBadge: setupCartBadge,
     wishlistBadge: setupWishlistBadge,
     newsletter: initNewsletterForm,
+    search: initSearch,
 };
 
 /**
