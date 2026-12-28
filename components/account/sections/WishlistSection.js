@@ -1,186 +1,51 @@
-import { getWishlist } from "../../../state/wishlistState.js";
 import { escapeHtml } from "../../../utils/escapeHtml.js";
 import { formatPrice } from "../../../utils/formatPrice.js";
+import { BUTTON, CARD, HEADING } from "../accountStyles.js";
+import { AccountEmpty } from "../AccountEmpty.js";
 
-const WRAPPER_CLASS = `
-bg-white
-rounded-[20px]
-border
-border-[#F2F2F2]
-shadow-sm
-p-6
-sm:p-10
-`;
+function renderProduct(product) {
+    const id = escapeHtml(product.id);
+    const name = escapeHtml(product.name);
 
-const HEADER_CLASS = `
-flex
-flex-col
-gap-3
-mb-10
-`;
-
-const TITLE_CLASS = `
-text-[28px]
-font-semibold
-text-[#3A3A3A]
-`;
-
-const DESCRIPTION_CLASS = `
-text-[16px]
-leading-7
-text-[#666666]
-`;
-
-const EMPTY_STATE_CLASS = `
-flex
-flex-col
-items-center
-justify-center
-text-center
-py-16
-`;
-
-const ICON_CLASS = `
-fa-regular
-fa-heart
-
-text-[70px]
-
-text-[#B88E2F]
-mb-6
-`;
-
-const EMPTY_TITLE_CLASS = `
-text-[24px]
-font-semibold
-text-[#3A3A3A]
-mb-3
-`;
-
-const EMPTY_DESCRIPTION_CLASS = `
-max-w-[460px]
-text-[16px]
-leading-7
-text-[#666666]
-mb-8
-`;
-
-const BUTTON_CLASS = `
-inline-flex
-items-center
-justify-center
-
-px-8
-py-4
-
-rounded-xl
-
-bg-[#B88E2F]
-
-text-white
-font-medium
-
-transition-colors
-duration-300
-
-hover:bg-[#A57D28]
-`;
-
-function trimClassList(classList) {
-    return classList
-        .split(/\s+/)
-        .filter(Boolean)
-        .join(" ");
-}
-
-function renderEmptyState() {
     return `
-            <div
-                class="${trimClassList(EMPTY_STATE_CLASS)}">
+        <li class="flex items-center gap-2 py-4 min-[360px]:gap-4">
+            <img src="${escapeHtml(product.image)}" alt="" class="size-16 shrink-0 rounded-lg object-cover min-[360px]:size-20 sm:size-24">
 
-                <i
-                    class="${trimClassList(ICON_CLASS)}"
-                    aria-hidden="true">
-                </i>
+            <div class="min-w-0 flex-1 sm:flex sm:items-center sm:justify-between sm:gap-4">
+                <div>
+                    <a href="/pages/singleProduct/singleProduct.html?id=${encodeURIComponent(product.id)}"
+                        class="inline-block py-0.5 text-lg font-medium text-[#3A3A3A] hover:underline">${name}</a>
+                    <p class="text-sm text-[#666666]">${escapeHtml(product.category)}</p>
+                    <p class="mt-1 whitespace-nowrap font-semibold text-[#3A3A3A]">${formatPrice(product.price)}</p>
+                </div>
 
-                <h3
-                    class="${trimClassList(EMPTY_TITLE_CLASS)}">
-
-                    Your wishlist is empty
-
-                </h3>
-
-                <p
-                    class="${trimClassList(EMPTY_DESCRIPTION_CLASS)}">
-
-                    You haven't added any products to your wishlist yet.
-                    Browse the shop and save your favorite products to find them here later.
-
-                </p>
-
-                <a
-                    href="../shop/shop.html"
-                    class="${trimClassList(BUTTON_CLASS)}">
-
-                    Explore Products
-
-                </a>
-
+                <button type="button" data-add-to-cart="${id}" aria-label="Add ${name} to cart"
+                    class="${BUTTON} mt-3 whitespace-nowrap sm:mt-0">
+                    Add to cart
+                </button>
             </div>
-    `;
-}
 
-function renderProduct({ id, name, image, price }) {
-    return `
-        <li class="border-b border-[#F0F0F0]">
-            <a href="/pages/singleProduct/singleProduct.html?id=${encodeURIComponent(id)}"
-                class="flex items-center gap-5 py-4 hover:text-[#8A6A1F]">
-                <img src="${escapeHtml(image)}" alt="" class="size-20 rounded-lg object-cover">
-                <span class="flex-1 font-medium">${escapeHtml(name)}</span>
-                <span class="whitespace-nowrap">${formatPrice(price)}</span>
-            </a>
+            <button type="button" data-remove-saved="${id}" aria-label="Remove ${name} from wishlist"
+                class="flex size-11 shrink-0 cursor-pointer items-center justify-center self-start rounded-full
+                       text-[#666666] transition-colors hover:bg-red-50 hover:text-red-700 sm:self-center">
+                <i class="fa-solid fa-trash" aria-hidden="true"></i>
+            </button>
         </li>
     `;
 }
 
-function renderProducts(products) {
-    return `<ul>${products.map(renderProduct).join("")}</ul>`;
-}
-
-export function WishlistSection() {
-    const products = getWishlist();
-
-
+export function WishlistSection({ wishlist }) {
     return `
+        <section class="${CARD}" aria-labelledby="section-title">
+            <h2 id="section-title" tabindex="-1" class="${HEADING}">My wishlist</h2>
 
-        <section
-            class="${trimClassList(WRAPPER_CLASS)}"
-            aria-labelledby="wishlist-title">
-
-            <header
-                class="${trimClassList(HEADER_CLASS)}">
-
-                <h2
-                    id="wishlist-title"
-                    class="${trimClassList(TITLE_CLASS)}">
-
-                    My Wishlist
-
-                </h2>
-
-                <p
-                    class="${trimClassList(DESCRIPTION_CLASS)}">
-
-                    Save your favorite products here and quickly access them whenever you're ready to purchase.
-
-                </p>
-
-            </header>
-
-            ${products.length ? renderProducts(products) : renderEmptyState()}
-
+            ${wishlist.length ? `
+                <ul class="mt-4 divide-y divide-[#F0F0F0]">${wishlist.map(renderProduct).join("")}</ul>
+            ` : AccountEmpty({
+                icon: "fa-regular fa-heart",
+                title: "Your wishlist is empty",
+                text: "Tap the heart on any product to save it here.",
+            })}
         </section>
-
     `;
-
 }

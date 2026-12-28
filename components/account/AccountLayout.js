@@ -1,72 +1,9 @@
-import { AccountSidebar } from "./AccountSidebar.js";
-import { AccountContent } from "./AccountContent.js";
-
-const WRAPPER_CLASS = `
-grid
-grid-cols-1
-lg:grid-cols-[320px_1fr]
-gap-10
-items-start
-`;
-
-const CONTENT_CLASS = `
-flex
-flex-col
-gap-8
-min-w-0
-`;
-
-const DASHBOARD_LABEL = "Account Dashboard";
-const CONTENT_LABEL = "Account Content";
-
-/**
- * Removes extra whitespace from class strings.
- */
-function trimClassList(classList) {
-    return classList
-        .split(/\s+/)
-        .filter(Boolean)
-        .join(" ");
-}
-
-/**
- * Renders the account dashboard layout.
- */
-export function AccountLayout({
-    activeSection = "profile",
-    profile = {},
-    account = {},
-} = {}) {
-
+/** The menu and the content are separate, so changing section keeps the focus in the menu. */
+export function AccountLayout() {
     return `
-
-        <section
-            class="${trimClassList(WRAPPER_CLASS)}"
-            aria-label="${DASHBOARD_LABEL}">
-
-            <!-- Sidebar -->
-
-            ${AccountSidebar({
-        activeSection,
-    })}
-
-            <!-- Dynamic Content -->
-
-            <section
-                class="${trimClassList(CONTENT_CLASS)}"
-                aria-label="${CONTENT_LABEL}"
-                aria-live="polite">
-
-                ${AccountContent({
-        activeSection,
-        profile,
-        account,
-    })}
-
-            </section>
-
-        </section>
-
+        <div class="grid items-start gap-6 lg:grid-cols-[280px_minmax(0,1fr)] lg:gap-8">
+            <div id="account-nav" class="lg:sticky lg:top-[124px]"></div>
+            <div id="account-content" class="min-w-0"></div>
+        </div>
     `;
-
 }
