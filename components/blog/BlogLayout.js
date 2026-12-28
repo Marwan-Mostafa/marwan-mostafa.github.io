@@ -1,11 +1,13 @@
 import { BlogList } from "./BlogList.js";
+import { BlogPost } from "./BlogPost.js";
 import { Sidebar } from "./Sidebar.js";
 
 const LAYOUT_CLASS = `
 grid
 grid-cols-1
 lg:grid-cols-[minmax(0,1fr)_380px]
-gap-20
+gap-14
+lg:gap-20
 items-start
 `;
 
@@ -20,6 +22,8 @@ w-full
 export function BlogLayout({
 
     posts = [],
+    post = null,
+    search = "",
 
     categories = [],
 
@@ -36,7 +40,7 @@ export function BlogLayout({
             <div
                 class="${CONTENT_CLASS}">
 
-                ${BlogList(posts)}
+                ${post ? BlogPost(post) : BlogList(posts)}
 
             </div>
 
@@ -48,6 +52,7 @@ export function BlogLayout({
         categories,
 
         recentPosts,
+        search,
 
     })}
 

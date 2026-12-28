@@ -7,7 +7,7 @@ export function ProductReviews(product) {
         return `
 
       <div
-        class="text-center py-12 text-[#9F9F9F]">
+        class="text-center py-12 text-[#666666]">
 
         No reviews yet.
 
@@ -38,7 +38,7 @@ export function ProductReviews(product) {
                 </h3>
 
                 <span
-                  class="text-sm text-[#9F9F9F]">
+                  class="text-sm text-[#666666]">
 
                   ${review.date}
 

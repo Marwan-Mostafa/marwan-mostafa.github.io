@@ -36,7 +36,7 @@ text-[#3A3A3A]
 const EXCERPT_CLASS = `
 text-[15px]
 leading-7
-text-[#9F9F9F]
+text-[#666666]
 `;
 
 const LINK_CLASS = `
@@ -108,7 +108,7 @@ export function BlogCard(post) {
                 </p>
 
                 <a
-                    href="#"
+                    href="?post=${encodeURIComponent(post.slug)}"
                     class="group ${LINK_CLASS}"
                     aria-label="Read more about ${post.title}">
 

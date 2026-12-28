@@ -8,7 +8,7 @@ relative
 pb-3
 text-lg
 font-medium
-text-[#9F9F9F]
+text-[#666666]
 transition-all
 duration-300
 hover:text-black

@@ -13,7 +13,9 @@
 
     <link rel="stylesheet" href="../../styles/style.css">
 
-    <title>Cart — Furniro</title>
+    <title>Cart | Furniro</title>
+    <meta name="description" content="Review the products in your cart before checkout.">
+    <link rel="icon" type="image/svg+xml" href="/assets/images/logo.svg">
 </head>
 
 <body class="bg-white">
@@ -25,7 +27,7 @@
 
         <div class="hero-bg-image relative">
 
-            <img src="../../assets/images/shop.webp" alt="Cart Hero">
+            <img src="../../assets/images/shop.webp" alt="">
 
         </div>
 
@@ -37,9 +39,9 @@
 
             <nav aria-label="breadcrumb">
                 <ol class="flex justify-center gap-4">
-                    <li class="font-medium">Home</li>
+                    <li class="font-medium"><a href="/pages/home/home.html" class="hover:underline">Home</a></li>
                     <li>
-                        <i class="fa-solid fa-angle-right"></i>
+                        <i class="fa-solid fa-angle-right" aria-hidden="true"></i>
                     </li>
                     <li>Cart</li>
                 </ol>
@@ -63,24 +65,25 @@
 
         <section id="cart-content" class="
                 grid
-                lg:grid-cols-[1fr_380px]
+                xl:grid-cols-[minmax(0,1fr)_380px]
                 gap-10
                 items-start">
 
             <section aria-label="Shopping Cart" class="min-w-0">
 
                 <div class="
-                        grid
-                        grid-cols-[110px_1fr_180px_140px_180px_60px]
+                        hidden
+                        md:grid
+                        md:grid-cols-[96px_minmax(0,1fr)_130px_80px_140px_44px]
+                        gap-x-4
                         items-center
                         bg-[#FAF3EA]
                         rounded-lg
-                        px-6
                         py-5
                         font-semibold
                         text-[#3A3A3A]">
 
-                    <span class="sr-only">Product Image</span>
+                    <span><span class="sr-only">Product Image</span></span>
                     <span>Product</span>
                     <span>Price</span>
                     <span>Quantity</span>

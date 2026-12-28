@@ -29,8 +29,11 @@ hover:border-[#B88E2F]
 hover:text-white
 `
 
+import { TAX_LABEL } from "../../state/cartState.js";
+
 export function CartSummary({
     subtotal = "",
+    tax = "",
     total = "",
     checkoutDisabled = false,
 } = {}) {
@@ -52,12 +55,22 @@ export function CartSummary({
                 </span>
 
                 <span id="summary-subtotal"
-                    class="text-[#9F9F9F]">
+                    class="text-[#666666]">
 
                     ${subtotal}
 
                 </span>
 
+            </div>
+
+            <div class="${ROW_CLASS} mb-6">
+                <span class="font-medium text-[#3A3A3A]">
+                    ${TAX_LABEL}
+                </span>
+
+                <span id="summary-tax" class="text-[#666666]">
+                    ${tax}
+                </span>
             </div>
 
             <div class="${ROW_CLASS}">

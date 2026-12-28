@@ -45,7 +45,7 @@ mb-4
 const DESCRIPTION_CLASS = `
 max-w-[520px]
 
-text-[#9F9F9F]
+text-[#666666]
 
 leading-8
 

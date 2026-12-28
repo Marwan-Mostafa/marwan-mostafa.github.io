@@ -23,7 +23,7 @@ text-[#3A3A3A]
 
 const EMPTY_DESCRIPTION_CLASS = `
 mt-3
-text-[#9F9F9F]
+text-[#666666]
 leading-7
 max-w-md
 `;
@@ -45,8 +45,8 @@ function EmptyPosts() {
             <p
                 class="${EMPTY_DESCRIPTION_CLASS}">
 
-                There are currently no articles available.
-                Please check back later.
+                Try another word, or
+                <a href="?" class="underline">see all posts</a>.
 
             </p>
 

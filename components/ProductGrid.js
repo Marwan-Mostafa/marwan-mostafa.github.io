@@ -1,13 +1,6 @@
+import { escapeHtml } from "../utils/escapeHtml.js";
 import { renderProductCard } from "./ProductCard.js";
 
-function escapeHtml(value) {
-    return String(value ?? "")
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;")
-        .replace(/'/g, "&#39;");
-}
 
 export function renderProductGrid({
     products = [],
@@ -27,8 +20,8 @@ export function renderProductGrid({
     }
 
     const layoutClasses = viewMode === "list"
-        ? "flex flex-col gap-8"
-        : "grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8";
+        ? "product-list flex flex-col gap-6"
+        : "grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8 w-full max-w-[1286px] mx-auto";
 
     return `
         <div class="${layoutClasses}">

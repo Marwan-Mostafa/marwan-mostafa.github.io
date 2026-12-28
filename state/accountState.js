@@ -5,7 +5,6 @@ const VALID_SECTIONS = Object.freeze(
         "profile",
         "orders",
         "wishlist",
-        "addresses",
     ])
 );
 

@@ -4,7 +4,8 @@ rounded-[20px]
 border
 border-[#F2F2F2]
 shadow-sm
-p-10
+p-6
+sm:p-10
 `;
 
 const CONTENT_CLASS = `
@@ -55,7 +56,7 @@ text-[#3A3A3A]
 const ROLE_CLASS = `
 mt-2
 
-text-[#9F9F9F]
+text-[#666666]
 
 text-[16px]
 `;

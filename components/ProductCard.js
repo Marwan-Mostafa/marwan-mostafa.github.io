@@ -1,11 +1,13 @@
+import { escapeHtml } from "../utils/escapeHtml.js";
 import { formatPrice } from "../utils/formatPrice.js";
 import { isInWishlist } from "../state/wishlistState.js";
 
 const SINGLE_PRODUCT_PAGE_PATH = "../singleProduct/singleProduct.html";
 
 const ACTION_BUTTON_CLASS = `
+min-h-11
 cursor-pointer
-hover:text-gray-700
+hover:text-[#F3D38A]
 transition
 duration-300
 hover:-translate-y-1
@@ -24,24 +26,6 @@ const PRODUCT_ACTIONS = {
   addToCart: "add-to-cart",
 };
 
-function escapeHtml(value) {
-  return String(value ?? "").replace(/[&<>"']/g, (char) => {
-    switch (char) {
-      case "&":
-        return "&amp;";
-      case "<":
-        return "&lt;";
-      case ">":
-        return "&gt;";
-      case '"':
-        return "&quot;";
-      case "'":
-        return "&#39;";
-      default:
-        return char;
-    }
-  });
-}
 
 
 function trimClassList(classList) {
@@ -59,7 +43,7 @@ function renderDiscountBadge(discount) {
 
   return `
         <div
-            class="absolute top-3 right-3 bg-[#E97171] text-white text-md min-w-[48px] px-1 p-3 font-semibold rounded-full"
+            class="absolute top-3 right-3 bg-[#C24141] text-white text-md min-w-[48px] px-1 p-3 font-semibold rounded-full"
             aria-label="${safeDiscount} off">
             ${safeDiscount}
         </div>
@@ -71,7 +55,7 @@ function renderOldPrice(oldPrice, price) {
   if (!oldPrice || oldPrice <= price) return "";
 
   return `
-        <span class="text-gray-400 line-through text-sm">
+        <span class="text-gray-500 line-through text-sm">
             ${formatPrice(oldPrice)}
         </span>
     `;
@@ -96,7 +80,7 @@ function renderActionButton({
             data-id="${escapeHtml(productId)}"
             ${ariaPressed}
         >
-            <i class="${icon}"></i>
+            <i class="${icon}" aria-hidden="true"></i>
            ${ACTION_LABELS[action]}
 
         </button>
@@ -137,20 +121,20 @@ function renderQuickActions({
   wishlistActive,
 }) {
   return `
-      <div class="absolute inset-0 flex flex-col items-center justify-center opacity-0 pointer-events-none group-hover:opacity-100 group-hover:pointer-events-auto group-focus-within:opacity-100 group-focus-within:pointer-events-auto transition">
+      <div class="quick-actions absolute inset-0 flex flex-col items-center justify-center opacity-0 pointer-events-none group-hover:opacity-100 group-hover:pointer-events-auto group-focus-within:opacity-100 group-focus-within:pointer-events-auto transition">
 
       <button
       type="button"
-      class="add-to-cart-btn bg-white px-10 py-2 text-sm font-semibold text-(--primary)
+      class="add-to-cart-btn bg-white px-10 py-3 text-sm font-semibold text-[#8A6A1F]
       cursor-pointer duration-300 transition hover:shadow-black/20 hover:-translate-y-1 active:scale-90"
-      aria-label="View ${safeName}"
+      aria-label="Add ${safeName} to cart"
       data-action="${PRODUCT_ACTIONS.addToCart}"
       data-id="${safeId}">
 
       Add to cart
       </button>
 
-      <div class="flex gap-4 mt-4 text-white text-sm font-semibold">
+      <div class="mt-2 flex flex-wrap justify-center gap-x-4 text-white text-sm font-semibold">
 
       ${renderActionButton({
     action: "share",

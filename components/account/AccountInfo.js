@@ -4,7 +4,8 @@ rounded-[20px]
 border
 border-[#F2F2F2]
 shadow-sm
-p-10
+p-6
+sm:p-10
 `
 
 const TITLE_CLASS = `
@@ -33,7 +34,7 @@ text-[14px]
 font-medium
 uppercase
 tracking-wide
-text-[#9F9F9F]
+text-[#666666]
 `
 
 const VALUE_CLASS = `

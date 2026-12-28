@@ -2,10 +2,10 @@ import { renderNavbar } from "../../components/Navbar.js";
 import { renderFooter } from "../../components/Footer.js";
 import { renderFeaturesSection } from "../../components/FeaturesSection.js";
 import { WishlistLayout } from "../../components/wishlist/WishlistLayout.js";
-import { setupWishlistBadge } from "../../modules/navbar/wishlistBadge.js";
+import { initPageShell } from "../../modules/shell/pageShell.js";
+import { handleCardClick } from "../../modules/product/cardActions.js";
 import {
     getWishlist,
-    removeFromWishlist,
     subscribeWishlist,
 } from "../../state/wishlistState.js";
 
@@ -32,22 +32,7 @@ function renderWishlist() {
 }
 
 function handleClick(event) {
-    const removeButton = event.target.closest('[data-action="wishlist"]');
-
-    if (!removeButton) {
-        return;
-    }
-
-    const productId = Number(removeButton.dataset.id);
-
-    if (!Number.isInteger(productId) || productId <= 0) {
-        console.warn(
-            `[wishlist] Invalid product id on remove button: "${removeButton.dataset.id}".`
-        );
-        return;
-    }
-
-    removeFromWishlist(productId);
+    handleCardClick(event, getWishlist());
 }
 
 function bindEvents() {
@@ -65,7 +50,7 @@ function bootstrap() {
     renderLayout();
     renderWishlist();
     bindEvents();
-    setupWishlistBadge();
+    initPageShell();
     subscribeWishlist(renderWishlist);
 }
 

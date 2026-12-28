@@ -1,259 +1,154 @@
-# 🛋️ Furniro — Modern Furniture E-Commerce Website
+<div align="center">
 
-<p align="center">
+# Furniro
 
-<img src="./assets/images/furniro.png" width="100%"/>
+A furniture store front end built with HTML, Tailwind CSS and vanilla JavaScript. No framework and no build step.
 
-</p>
+[![Live demo](https://img.shields.io/badge/Live_demo-B88E2F?style=for-the-badge)](https://marwan-mostafa.github.io/)
 
-<p align="center">
+![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=flat-square&logo=html5&logoColor=white)
+![Tailwind CSS 4](https://img.shields.io/badge/Tailwind_CSS_4-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white)
+![JavaScript ES modules](https://img.shields.io/badge/JavaScript-ES_modules-F7DF1E?style=flat-square&logo=javascript&logoColor=black)
 
-<img src="https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white"/>
+<img src="docs/screenshots/home.jpg" alt="Furniro home page" width="100%">
 
-<img src="https://img.shields.io/badge/TailwindCSS-38B2AC?style=for-the-badge&logo=tailwindcss&logoColor=white"/>
+</div>
 
-<img src="https://img.shields.io/badge/JavaScript-ES6+-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black"/>
+Furniro covers the whole shopping journey: browse, compare, add to cart, check out and see the order in your account. It is a demo store. There is no server, no payment is taken, and all data stays in the visitor's browser.
 
-<img src="https://img.shields.io/badge/Responsive-✔-success?style=for-the-badge"/>
+## Contents
 
-<img src="https://img.shields.io/badge/Status-Completed-blue?style=for-the-badge"/>
+- [Features](#features)
+- [Screenshots](#screenshots)
+- [Run it locally](#run-it-locally)
+- [Project structure](#project-structure)
+- [How it works](#how-it-works)
+- [Known limits](#known-limits)
+- [Roadmap](#roadmap)
+- [License](#license)
+- [Author](#author)
 
-</p>
+## Features
 
----
+**Shop**
+- Search by name, category or tag, and filter by room
+- Sort by price, name or newest, with grid and list views
+- Filters and page number are kept in the URL, so refresh, Back and shared links work
 
-# 📖 Overview
+**Product**
+- Size, colour and quantity, limited to the stock available
+- Specifications, reviews and related products
+- Side-by-side comparison of two products
 
-Furniro is a fully responsive furniture e-commerce website built using **HTML5**, **Tailwind CSS**, and **Vanilla JavaScript**.
+**Cart and checkout**
+- Each size and colour is its own line in the cart
+- Subtotal, tax and total are the same in the cart, at checkout and on the order
+- The billing form accepts names in any alphabet and shows errors next to each field
+- An order confirmation, with past orders listed in the account page
 
-The project focuses on building a scalable front-end architecture by applying reusable components, modular JavaScript, clean folder organization, and efficient state management techniques.
+**On every page**
+- Layouts for phone, tablet and desktop
+- Live cart and wishlist counters
+- Keyboard support in the menu and cart drawer, and support for reduced motion
 
-Rather than relying on frameworks, the project demonstrates how a production-ready application can be developed using modern browser APIs and ES6 modules.
+## Screenshots
 
----
+| Shop | Product |
+| --- | --- |
+| ![Shop page filtered by living room](docs/screenshots/shop.jpg) | ![Product page](docs/screenshots/product.jpg) |
 
-# ✨ Key Features
+| Comparison |
+| --- |
+| ![Two products compared side by side](docs/screenshots/comparison.jpg) |
 
-- Fully Responsive Design
-- Modern UI/UX
-- Dynamic Product Rendering
-- Product Details Page
-- Shopping Cart
-- Wishlist
-- Product Comparison
-- Quantity Management
-- Local Storage Persistence
-- Modular JavaScript Architecture
-- Reusable Components
-- Clean Folder Structure
-- Scalable Project Organization
-- Interactive User Experience
+## Run it locally
 
----
-
-# 🛠 Tech Stack
-
-| Technology | Usage |
-|------------|-------|
-| HTML5 | Semantic Structure |
-| Tailwind CSS | Styling |
-| JavaScript (ES6+) | Application Logic |
-| LocalStorage | Persistent Data |
-| Git | Version Control |
-| GitHub | Repository Hosting |
-
----
-
-# 🏗 Project Architecture
-
-The project follows a modular architecture where every feature is isolated into independent modules.
-
-```
-Pages
-│
-├── Home
-├── Shop
-├── Product Details
-├── Cart
-├── Checkout
-└── Comparison
-
-Components
-│
-├── Navbar
-├── Footer
-├── Product Card
-├── Product Grid
-├── Billing Section
-└── Gallery
-
-State
-│
-├── Cart State
-├── Wishlist State
-└── Compare State
-
-Utilities
-│
-├── Price Formatter
-├── Storage Helpers
-└── Validation Helpers
-```
-
-This architecture improves:
-
-- Maintainability
-- Scalability
-- Reusability
-- Readability
-
----
-
-# 📂 Project Structure
-
-```
-Furniro
-│
-├── assets
-│
-├── components
-│
-├── pages
-│
-│   ├── home
-│   ├── shop
-│   ├── cart
-│   ├── checkout
-│   ├── comparison
-│   └── product
-│
-├── state
-│
-├── utils
-│
-├── styles
-│
-├── images
-│
-├── index.html
-│
-└── README.md
-```
-
-# 🚀 Getting Started
-
-Clone the repository
+The site uses ES modules and paths that start at the site root, so it needs a local server. Opening `index.html` directly from disk does not work.
 
 ```bash
 git clone https://github.com/Marwan-Mostafa/marwan-mostafa.github.io.git
-```
-
-Go to the project
-
-```bash
 cd marwan-mostafa.github.io
 ```
 
-Open
+Then start any static server **from the project folder**. For example, with Node.js:
 
+```bash
+npx serve
 ```
-index.html
+
+or with Python:
+
+```bash
+python -m http.server 3000
 ```
 
-with a local server such as Live Server (the pages use absolute paths).
+Open `http://localhost:3000`. You need an internet connection, because Tailwind CSS, Font Awesome and the fonts load from a CDN.
 
----
+## Project structure
 
-# 🎯 Learning Objectives
+```text
+.
+├── index.html      Redirects to the home page
+├── pages/          One folder per page: its HTML and its entry script
+├── components/     Functions that return HTML
+├── modules/        Behaviour: menu, cart drawer, gallery, comparison
+├── handlers/       Click handling for product cards
+├── services/       Shop search, filter, sort and paging
+├── state/          Cart, wishlist, comparison, orders and shop state
+├── data/           Products, categories and inspiration slides
+├── utils/          Small helpers: prices, escaping, validation
+├── styles/         Shared CSS
+├── assets/         Images and icons
+└── docs/           README screenshots
+```
 
-This project was built to strengthen practical front-end development skills including:
+## How it works
 
-- Modular JavaScript
-- Component-Based Development
-- State Management
-- Responsive Design
-- DOM Manipulation
-- Local Storage
-- Scalable Project Structure
-- Clean Code Principles
+```mermaid
+flowchart LR
+    A[pages] -->|render| B[components]
+    A -->|start| C[modules]
+    C -->|update| D[state]
+    D <-->|save and load| E[(localStorage)]
+    D -->|notify| A
+```
 
----
+1. A page script renders its components into the HTML.
+2. `modules/shell/pageShell.js` starts what every page shares: the menu, the counters and the newsletter form.
+3. A click calls a function in `state/`, which saves the change and notifies its subscribers.
+4. The subscribers redraw the parts of the page that changed.
 
-# 📈 Performance Highlights
+| Data | Module | Storage key |
+| --- | --- | --- |
+| Cart | `state/cartState.js` | `furniro_cart` |
+| Wishlist | `state/wishlistState.js` | `wishlistItems` |
+| Comparison | `state/compareState.js` | `compareIds` |
+| Orders | `state/orderState.js` | `furniro_orders` |
+| Shop filters | `state/shopState.js` | The page URL |
 
-✔ Compressed WebP images
+Billing details are never saved.
 
-✔ Optimized Folder Structure
+## Known limits
 
-✔ Reusable UI Components
+- The catalogue has 8 designs, repeated to make 100 products.
+- The profile is sample data, and there is no sign-in.
+- The contact and newsletter forms check the input but do not send it.
+- Tailwind CSS runs in the browser, which suits development more than production.
 
-✔ ES6 Modules
+## Roadmap
 
-✔ Minimal Dependencies
+- [ ] Build Tailwind CSS ahead of time
+- [ ] Add automated tests for cart, checkout and shop filters
+- [ ] Add a product API, sign-in and real payments
 
-✔ Fast Rendering
+## License
 
-✔ Responsive Layout
+Released under the [MIT License](LICENSE).
 
----
-
-# 🚧 Future Improvements
-
-- Backend Integration
-- Authentication
-- Payment Gateway
-- Product Search API
-- Filtering & Sorting API
-- Dark Mode
-- User Dashboard
-- Order Tracking
-- Admin Panel
-- React Version
-- TypeScript Migration
-
----
-
-# 💡 What I Learned
-
-Throughout this project I gained hands-on experience in building scalable front-end applications without using frameworks.
-
-The project helped me improve:
-
-- Project Architecture
-- Code Organization
-- Component Design
-- State Management
-- JavaScript Modules
-- Debugging
-- Responsive Layout Techniques
-- Clean Code Practices
-
----
-
-# 🤝 Contributing
-
-Contributions, issues, and feature requests are welcome.
-
-Feel free to fork the repository and submit a pull request.
-
----
-
-# 📄 License
-
-This project is licensed under the [MIT License](LICENSE).
-
----
-
-# 👨‍💻 Author
+## Author
 
 **Marwan Mostafa**
 
-Mechanical Engineering Student
+Mechanical Engineering Student · Aspiring Software Engineer · Frontend Developer
 
-Aspiring Software Engineer
-
-Frontend Developer
-
----
-
-⭐ If you found this project helpful, consider giving it a **Star** on GitHub.
+[GitHub](https://github.com/Marwan-Mostafa)

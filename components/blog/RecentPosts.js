@@ -59,7 +59,7 @@ line-clamp-2
 
 const DATE_CLASS = `
 text-[12px]
-text-[#9F9F9F]
+text-[#666666]
 `;
 
 function RecentPostItem(post) {
@@ -72,13 +72,13 @@ function RecentPostItem(post) {
                 class="${ITEM_CLASS}">
 
                 <a
-                    href="#"
+                    href="?post=${encodeURIComponent(post.slug)}"
                     class="${IMAGE_WRAPPER_CLASS}"
                     aria-label="${post.title}">
 
                     <img
                         src="${post.image}"
-                        alt="${post.title}"
+                        alt=""
                         loading="lazy"
                         class="${IMAGE_CLASS}">
 
@@ -88,7 +88,7 @@ function RecentPostItem(post) {
                     class="${CONTENT_CLASS}">
 
                     <a
-                        href="#"
+                        href="?post=${encodeURIComponent(post.slug)}"
                         class="${POST_TITLE_CLASS}">
 
                         ${post.title}

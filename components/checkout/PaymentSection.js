@@ -48,7 +48,7 @@ leading-6
 const DESCRIPTION_CLASS = `
 ml-[34px]
 text-[15px]
-text-[#9F9F9F]
+text-[#666666]
 leading-7
 transition-all
 duration-300
@@ -57,7 +57,7 @@ duration-300
 const PRIVACY_CLASS = `
 mt-8
 text-[15px]
-text-[#9F9F9F]
+text-[#666666]
 leading-7
 `;
 

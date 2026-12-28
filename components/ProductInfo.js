@@ -5,7 +5,7 @@ import { ProductColorSelector } from "./ProductColorSelector.js";
 export function ProductInfo(product) {
   const rating = Number(product.rating ?? 0).toFixed(1);
 
-  const fullStars = Math.floor(product.rating ?? 0);
+  const fullStars = Math.round(product.rating ?? 0);
 
   const reviews = product.reviews ?? 0;
 

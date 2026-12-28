@@ -1,9 +1,4 @@
-const TAX_RATE = 0.1;
-
-const currencyFormatter = new Intl.NumberFormat("en-US", {
-    minimumFractionDigits: 2,
-    maximumFractionDigits: 2,
-});
+export const TAX_RATE = 0.1;
 
 
 function toSafeNumber(value, fallback = 0) {
@@ -38,13 +33,10 @@ export function getSubtotal(cart = []) {
     return roundToCents(subtotal);
 }
 
-export function getTotal(cart = []) {
-    const subtotal = getSubtotal(cart);
-    return roundToCents(subtotal + subtotal * TAX_RATE);
+export function getTax(cart = []) {
+    return roundToCents(getSubtotal(cart) * TAX_RATE);
 }
 
-
-
-export function formatCurrency(amount = 0) {
-    return `Rs. ${currencyFormatter.format(toSafeNumber(amount))}`;
+export function getTotal(cart = []) {
+    return roundToCents(getSubtotal(cart) + getTax(cart));
 }

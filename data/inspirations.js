@@ -1,7 +1,7 @@
 export const inspirationSlides = [
     {
         id: 'bed-room',
-        image: '/assets/images/bedRoom.svg',
+        image: '/assets/images/bedroom.webp',
         caption: { index: '01', room: 'Bed Room', title: 'Inner Peace' },
     },
     {

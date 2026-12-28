@@ -1,138 +1,111 @@
-import { getCart, removeFromCart } from "../../state/cartState.js";
-import { formatPrice } from "../../utils/formatPrice.js";
+import {
+    getCart,
+    getSubtotal,
+    removeFromCart,
+    subscribe,
+} from "../state/cartState.js";
+import { escapeHtml } from "../utils/escapeHtml.js";
+import { formatPrice } from "../utils/formatPrice.js";
 
-export function setupCartDrawer() {
+const byId = (id) => document.getElementById(id);
 
-  const drawer = document.getElementById("cart-drawer");
-  const overlay = document.getElementById("cart-overlay");
-  const closeBtn = document.getElementById("close-cart");
+let elementToRestoreFocus = null;
 
-  if (!drawer || !overlay) return;
+function renderItem(item, index) {
+    const variant = item.size ? `Size ${escapeHtml(item.size)} · ` : "";
 
-  closeBtn?.addEventListener("click", closeCartDrawer);
-  overlay.addEventListener("click", closeCartDrawer);
+    return `
+        <li class="mb-6 flex items-center gap-4">
+            <img src="${escapeHtml(item.image)}" alt="" class="size-20 rounded-lg object-cover">
 
-  document.addEventListener("click", (event) => {
+            <div class="min-w-0 flex-1">
+                <h3 class="font-medium">${escapeHtml(item.name)}</h3>
+                <p class="text-sm text-gray-600">
+                    ${variant}${item.quantity} × ${formatPrice(item.price)}
+                </p>
+            </div>
 
-    const removeBtn = event.target.closest(".remove-cart-item");
+            <button type="button" data-remove-line="${index}"
+                aria-label="Remove ${escapeHtml(item.name)} from cart"
+                class="flex size-11 shrink-0 cursor-pointer items-center justify-center rounded-full
+                       text-gray-600 transition-colors hover:bg-red-50 hover:text-red-600">
+                <i class="fa-solid fa-trash" aria-hidden="true"></i>
+            </button>
+        </li>
+    `;
+}
 
-    if (!removeBtn) return;
-
+function renderCartDrawer() {
     const cart = getCart();
 
-    const item = cart.find((cartItem) => {
+    byId("cart-items").innerHTML = cart.length
+        ? `<ul>${cart.map(renderItem).join("")}</ul>`
+        : `<p class="py-16 text-center text-gray-600">Your cart is empty.</p>`;
 
-      return (
-        cartItem.id === Number(removeBtn.dataset.id) &&
-        (cartItem.size ?? "") === (removeBtn.dataset.size ?? "") &&
-        (cartItem.color ?? "") === (removeBtn.dataset.color ?? "")
-      );
-
-    });
-
-    if (!item) return;
-
-    removeFromCart(item);
-
-    renderCartDrawer();
-
-  });
-
-  updateCartBadge();
+    byId("cart-subtotal").textContent = formatPrice(getSubtotal());
 }
 
 export function openCartDrawer() {
+    const drawer = byId("cart-drawer");
 
-  const drawer = document.getElementById("cart-drawer");
-  const overlay = document.getElementById("cart-overlay");
+    elementToRestoreFocus = document.activeElement;
 
-  if (!drawer || !overlay) return;
-
-  drawer.style.right = "0";
-  overlay.classList.remove("hidden");
+    drawer.removeAttribute("inert");
+    byId("cart-overlay").classList.remove("hidden");
+    document.body.classList.add("overflow-hidden");
+    byId("close-cart").focus({ preventScroll: true });
 }
 
-export function closeCartDrawer() {
+function closeCartDrawer() {
+    const drawer = byId("cart-drawer");
 
-  const drawer = document.getElementById("cart-drawer");
-  const overlay = document.getElementById("cart-overlay");
-
-  if (!drawer || !overlay) return;
-
-  drawer.style.right = "-420px";
-  overlay.classList.add("hidden");
+    drawer.setAttribute("inert", "");
+    byId("cart-overlay").classList.add("hidden");
+    document.body.classList.remove("overflow-hidden");
+    elementToRestoreFocus?.focus({ preventScroll: true });
 }
 
-export function renderCartDrawer() {
+/** Keeps Tab inside the open drawer and closes it with Escape. */
+function handleKeydown(event) {
+    if (event.key === "Escape") {
+        closeCartDrawer();
+        return;
+    }
 
-  const cartItems = document.getElementById("cart-items");
+    if (event.key !== "Tab") return;
 
-  if (!cartItems) return;
+    const focusable = [...byId("cart-drawer").querySelectorAll("a[href], button")];
+    const first = focusable[0];
+    const last = focusable.at(-1);
 
-  const cart = getCart();
-
-  cartItems.innerHTML = cart.map(item => `
-    <div class="flex gap-4 mb-6 items-center">
-
-      <img
-        src="${item.image}"
-        alt="${item.name}"
-        class="w-20 h-20 object-cover rounded-lg"
-      />
-
-      <div class="flex-1">
-
-        <h3 class="font-medium">
-          ${item.name}
-        </h3>
-
-        <p class="text-sm text-gray-500">
-          ${item.quantity} × ${formatPrice(item.price)}
-        </p>
-
-      </div>
-
-      <button
-        class="remove-cart-item text-xl hover:text-red-500 transition cursor-pointer"
-        data-id="${item.id}"
-        data-size="${item.size ?? ""}"
-        data-color="${item.color ?? ""}">
-
-        ×
-
-    </button>
-
-    </div>
-  `).join("");
-
-  renderSubtotal();
-  updateCartBadge();
+    if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+    } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+    }
 }
 
-function renderSubtotal() {
+export function setupCartDrawer() {
+    const drawer = byId("cart-drawer");
 
-  const subtotal = document.getElementById("cart-subtotal");
+    if (!drawer) return;
 
-  if (!subtotal) return;
+    byId("close-cart").addEventListener("click", closeCartDrawer);
+    byId("cart-overlay").addEventListener("click", closeCartDrawer);
+    drawer.addEventListener("keydown", handleKeydown);
 
-  const total = getCart().reduce((sum, item) => {
-    return sum + item.price * item.quantity;
-  }, 0);
+    drawer.addEventListener("click", (event) => {
+        const button = event.target.closest("[data-remove-line]");
+        const item = button && getCart()[Number(button.dataset.removeLine)];
 
-  subtotal.textContent = formatPrice(total);
-}
+        if (!item) return;
 
-export function updateCartBadge() {
+        removeFromCart(item);
+        byId("close-cart").focus();
+    });
 
-  const badge = document.getElementById("cart-badge");
-
-  if (!badge) return;
-
-  const totalItems = getCart().reduce((sum, item) => {
-    return sum + item.quantity;
-  }, 0);
-
-  badge.textContent = totalItems;
-
-  badge.classList.toggle("hidden", totalItems === 0);
+    subscribe(renderCartDrawer);
+    renderCartDrawer();
 }

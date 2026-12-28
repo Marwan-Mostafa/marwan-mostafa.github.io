@@ -1,7 +1,6 @@
 import { ProfileSection } from "./sections/ProfileSection.js";
 import { OrdersSection } from "./sections/OrdersSection.js";
 import { WishlistSection } from "./sections/WishlistSection.js";
-// import { AddressesSection } from "./sections/AddressesSection.js";
 import { NotFoundSection } from "./sections/NotFoundSection.js";
 
 const WRAPPER_CLASS = `
@@ -16,7 +15,6 @@ const SECTION_REGISTRY = {
     profile: ProfileSection,
     orders: OrdersSection,
     wishlist: WishlistSection,
-    // addresses: AddressesSection,
 };
 
 /**

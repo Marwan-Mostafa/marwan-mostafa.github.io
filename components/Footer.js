@@ -8,20 +8,18 @@ const footerLinks = [
 ]
 
 const helpLinks = [
-    { label: "Payment Options", href: "#" },
-    { label: "Returns", href: "#" },
-    { label: "Privacy Policies", href: "#" },
+    { label: "My Orders", href: "/pages/account/account.html?section=orders" },
+    { label: "Wishlist", href: "/pages/wishlist/wishlist.html" },
+    { label: "Compare Products", href: "/pages/comparison/comparison.html" },
 ]
 
 const socialLinks = [
-    { label: "Facebook", href: "#", ariaLabel: "Furniro on Facebook" },
-    { label: "Instagram", href: "#", ariaLabel: "Furniro on Instagram" },
-    { label: "Twitter", href: "#", ariaLabel: "Furniro on Twitter" },
+    { label: "GitHub", href: "https://github.com/Marwan-Mostafa", ariaLabel: "Marwan Mostafa on GitHub" },
 ]
 
 
 const SECTION_TITLE_CLASS =
-    "text-sm font-semibold tracking-wide text-gray-400 mb-7";
+    "text-sm font-semibold tracking-wide text-gray-500 mb-7";
 
 const FOOTER_LINK_CLASS =
     "group relative inline-block text-[15px] text-gray-700 hover:text-gray-900 transition-colors duration-300";
@@ -84,7 +82,7 @@ function renderNewsletter() {
                         placeholder="Enter Your Email Address"
                         class="flex-1 min-w-0 bg-transparent border-none outline-none
                                text-sm text-gray-800
-                               placeholder:text-gray-400
+                               placeholder:text-gray-500
                                placeholder:text-[13px]
                                py-1"
                         aria-describedby="newsletter-msg"/>
@@ -120,7 +118,7 @@ function renderSocialLinks() {
             ({ label, href, ariaLabel }) => `
                 <a href="${href}"
                     aria-label="${ariaLabel}"
-                    class="text-sm text-gray-400 hover:text-gray-900 transition-colors">
+                    class="text-sm text-gray-500 hover:text-gray-900 transition-colors">
                     ${label}
                 </a>`).join("")
 }
@@ -131,7 +129,7 @@ export function renderFooter() {
             <div class="max-w-[1286px] mx-auto px-6 sm:px-8 lg:px-12 py-16">
                 <div class="grid gap-12 lg:grid-cols-[1.2fr_2fr] lg:gap-20">
                     <section class="flex flex-col gap-6">
-                        <a href="/home.html"
+                        <a href="/pages/home/home.html"
                             aria-label="Furniro — go to homepage"
                             class="text-[26px] font-bold text-gray-900 w-fit
                                    hover:text-(--primary)
@@ -140,7 +138,7 @@ export function renderFooter() {
                         </a>
                         
                         <address
-                            class="not-italic text-sm text-gray-400 leading-loose">
+                            class="not-italic text-sm text-gray-500 leading-loose">
                             400 University Drive Suite 200<br />
                             Coral Gables,<br />
                             FL 33134 USA
@@ -149,7 +147,7 @@ export function renderFooter() {
                     </section>
                     <div class="flex flex-col sm:flex-row flex-wrap gap-10 sm:gap-12 justify-between">
                         ${renderLinksSection("Links", footerLinks, "Footer navigation")}
-                        ${renderLinksSection("Help", helpLinks, "Help links")}
+                        ${renderLinksSection("Shopping", helpLinks, "Shopping links")}
                         ${renderNewsletter()}
                     </div>
                 </div>

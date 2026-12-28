@@ -23,13 +23,13 @@ function renderStars(rating) {
 
 }
 
-export function ComparisonProductCard(product = {}, slot = 0) {
+export function ComparisonProductCard(product = {}, slot = 0, comparedIds = []) {
 
   if (!product.id) return "";
 
   return `
     <article
-      class="w-[400px] flex flex-col">
+      class="w-[400px] max-w-full flex flex-col">
 
       <div
         class="
@@ -92,12 +92,12 @@ export function ComparisonProductCard(product = {}, slot = 0) {
 
         </div>
 
-        <span class="text-[#9F9F9F]">|</span>
+        <span class="text-[#666666]">|</span>
 
         <span
           class="
             text-sm
-            text-[#9F9F9F]
+            text-[#666666]
           ">
 
           ${product.reviews} Reviews
@@ -106,11 +106,20 @@ export function ComparisonProductCard(product = {}, slot = 0) {
 
       </div>
 
-      ${ProductSelector(
-    product.id,
+      ${ProductSelector({
+    currentProductId: product.id,
     products,
-    slot
-  )}
+    slot,
+    unavailableIds: comparedIds.filter((id) => id !== product.id),
+  })}
+
+      <button
+        type="button"
+        class="mt-3 min-h-11 w-fit cursor-pointer text-sm underline hover:text-red-600"
+        data-remove-compare="${product.id}"
+        aria-label="Remove ${product.name} from comparison">
+        Remove
+      </button>
 
     </article>
   `;

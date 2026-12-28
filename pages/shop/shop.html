@@ -9,7 +9,9 @@
         integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
         crossorigin="anonymous" referrerpolicy="no-referrer" />
     <link rel="stylesheet" href="../../styles/style.css">
-    <title>Shop</title>
+    <title>Shop | Furniro</title>
+    <meta name="description" content="Browse, search and filter furniture for the dining room, living room and bedroom.">
+    <link rel="icon" type="image/svg+xml" href="/assets/images/logo.svg">
 </head>
 
 <body class="w-full min-h-screen">
@@ -19,84 +21,95 @@
 
     <section class="page-hero flex justify-center items-center">
         <div class="hero-bg-image relative">
-            <img src="/assets/images/shop.webp" alt="shop-image">
+            <img src="/assets/images/shop.webp" alt="">
         </div>
         <div class="hero-content absolute">
             <h1 class="text-[48px] font-medium">Shop</h1>
             <nav aria-label="breadcrumb" class="">
                 <ol class="flex justify-between">
-                    <li class="font-medium">Home</li>
-                    <li><i class="fa-solid fa-angle-right"></i></li>
+                    <li class="font-medium"><a href="/pages/home/home.html" class="hover:underline">Home</a></li>
+                    <li><i class="fa-solid fa-angle-right" aria-hidden="true"></i></li>
                     <li>Shop</li>
                 </ol>
             </nav>
         </div>
     </section>
 
-    <section class="shop-toolbar bg-[#F9F1E7] px-8 py-6">
+    <section id="shopToolbar" class="scroll-mt-[100px] bg-[#F9F1E7]" aria-label="Shop options">
 
-        <div class="container mx-auto flex items-center justify-between flex-wrap gap-6">
+        <div class="mx-auto flex max-w-[1440px] flex-wrap items-center justify-between gap-x-6 gap-y-4 px-4 py-5 sm:px-6 lg:px-8">
 
-            <div class="flex flex-wrap items-center gap-6">
-                <button id="filterBtn"
-                    class="flex items-center gap-2 text-sm font-medium hover:opacity-70 transition cursor-pointer">
-                    <i class="fa-solid fa-sliders"></i>
+            <div class="flex flex-wrap items-center gap-x-6 gap-y-2">
+                <button id="filterBtn" type="button" aria-expanded="false" aria-controls="filterPanel"
+                    class="flex min-h-11 cursor-pointer items-center gap-2 font-medium hover:opacity-70">
+                    <i class="fa-solid fa-sliders" aria-hidden="true"></i>
                     <span>Filter</span>
                 </button>
 
-                <div class="flex items-center gap-4 text-lg">
-                    <button id="gridView" aria-label="Grid view" class="hover:opacity-70 transition cursor-pointer">
-                        <i class="fa-solid fa-grip"></i>
+                <div class="flex items-center text-lg" role="group" aria-label="Layout">
+                    <button id="gridView" type="button" aria-label="Grid view" aria-pressed="true"
+                        class="view-btn size-11 cursor-pointer rounded-lg">
+                        <i class="fa-solid fa-grip" aria-hidden="true"></i>
                     </button>
-                    <button id="listView" aria-label="List view" class="hover:opacity-70 transition cursor-pointer">
-                        <i class="fa-solid fa-bars"></i>
+                    <button id="listView" type="button" aria-label="List view" aria-pressed="false"
+                        class="view-btn size-11 cursor-pointer rounded-lg">
+                        <i class="fa-solid fa-bars" aria-hidden="true"></i>
                     </button>
                 </div>
 
-                <div class="pl-6 border-l border-gray-400">
-                    <p class="text-sm text-gray-700">
-                        Showing 1-16 of 32 results
-                    </p>
-                </div>
-
+                <p id="resultCount" role="status" class="text-sm text-gray-700 sm:border-l sm:border-gray-400 sm:pl-6"></p>
             </div>
 
-            <div class="flex flex-wrap items-center gap-6 lg:gap-8">
-                <div class="flex items-center gap-4">
+            <div class="flex flex-wrap items-center gap-x-6 gap-y-3">
+                <div class="flex items-center gap-3">
                     <label for="showItems" class="text-sm font-medium">Show</label>
-
-                    <select id="showItems"
-                        class="w-16 h-12 bg-white text-center outline-none border border-gray-200 appearance-none">
-                        <option>16</option>
-                        <option>32</option>
-                        <option>All</option>
+                    <select id="showItems" class="h-11 rounded-md border border-gray-300 bg-white px-3">
+                        <option value="16">16</option>
+                        <option value="32">32</option>
+                        <option value="all">All</option>
                     </select>
                 </div>
 
-
-                <div class="flex items-center gap-4">
+                <div class="flex items-center gap-3">
                     <label for="sortItems" class="text-sm font-medium">Sort by</label>
-
-                    <select id="sortItems"
-                        class="w-44 h-12 bg-white px-3 outline-none border border-gray-200 appearance-none">
-                        <option>Default</option>
-                        <option>Price</option>
-                        <option>Name</option>
-                        <option>Newest</option>
+                    <select id="sortItems" class="h-11 rounded-md border border-gray-300 bg-white px-3">
+                        <option value="default">Default</option>
+                        <option value="price">Price: low to high</option>
+                        <option value="name">Name: A to Z</option>
+                        <option value="newest">Newest</option>
                     </select>
                 </div>
-
             </div>
         </div>
+
+        <form id="filterPanel" role="search" class="hidden border-t border-[#E5D5BD]">
+            <div class="mx-auto flex max-w-[1440px] flex-wrap items-end gap-4 px-4 py-5 sm:px-6 lg:px-8">
+                <div class="min-w-[220px] flex-1">
+                    <label for="shopSearch" class="mb-2 block text-sm font-medium">Search products</label>
+                    <input id="shopSearch" type="search" autocomplete="off" placeholder="Sofa, lamp, Syltherine…"
+                        class="h-11 w-full rounded-md border border-gray-300 bg-white px-3">
+                </div>
+
+                <div class="min-w-[160px]">
+                    <label for="categoryFilter" class="mb-2 block text-sm font-medium">Room</label>
+                    <select id="categoryFilter" class="h-11 w-full rounded-md border border-gray-300 bg-white px-3">
+                        <option value="all">All rooms</option>
+                        <option value="dining">Dining</option>
+                        <option value="living">Living</option>
+                        <option value="bedroom">Bedroom</option>
+                    </select>
+                </div>
+
+                <button id="clearFilters" type="button" class="min-h-11 cursor-pointer px-2 font-medium underline">
+                    Clear filters
+                </button>
+            </div>
+        </form>
     </section>
 
-    <section class="container mx-auto py-16">
-        <div id="shopContainer"></div>
-    </section>
-
-    <nav class="pagination mt-16" aria-label="Shop pages">
-        <ul id="paginationList" class="flex items-center gap-6"></ul>
-    </nav>
+    <main class="mx-auto max-w-[1440px] px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
+        <div id="shopContainer" tabindex="-1" class="outline-none"></div>
+    </main>
 
     <div id="featuresSection"></div>
 

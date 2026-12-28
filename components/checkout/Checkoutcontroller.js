@@ -11,6 +11,8 @@ import {
     setPlaceOrderState,
 } from "./PaymentSection.js";
 
+import { hideToast, showToast } from "../Toast.js";
+
 export function initCheckout({
     formContainer,
     sidebarRoot,
@@ -74,6 +76,8 @@ export function initCheckout({
 
             }
 
+            hideToast();
+
             setPlaceOrderState(
                 sidebarRoot,
                 "processing"
@@ -82,9 +86,8 @@ export function initCheckout({
             try {
 
                 const order = {
-                    billing: billingData,
+                    billing: Object.fromEntries(billingData),
                     paymentMethod,
-                    formElement,
                 };
 
                 await onPlaceOrder(order);
@@ -106,6 +109,13 @@ export function initCheckout({
                     sidebarRoot,
                     "idle"
                 );
+
+                showToast({
+                    type: "error",
+                    title: "Order not placed",
+                    message: "Something went wrong. Your cart is unchanged, please try again.",
+                    duration: 6000,
+                });
 
             }
 

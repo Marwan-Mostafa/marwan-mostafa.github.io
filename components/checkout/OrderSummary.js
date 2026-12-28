@@ -1,3 +1,6 @@
+import { TAX_LABEL } from "../../state/cartState.js";
+import { escapeHtml } from "../../utils/escapeHtml.js";
+
 const WRAPPER_CLASS = `
 bg-white
 flex
@@ -54,7 +57,7 @@ font-bold
 const EMPTY_CLASS = `
 py-12
 text-center
-text-[#9F9F9F]
+text-[#666666]
 `;
 
 const LIST_CLASS = `
@@ -70,7 +73,14 @@ const SUMMARY_ROWS = Object.freeze([
         label: "Subtotal",
         valueKey: "subtotal",
         labelClass: TOTAL_LABEL_CLASS,
-        valueClass: "text-[#9F9F9F]",
+        valueClass: "text-[#666666]",
+    },
+    {
+        id: "checkout-tax",
+        label: TAX_LABEL,
+        valueKey: "tax",
+        labelClass: TOTAL_LABEL_CLASS,
+        valueClass: "text-[#666666]",
     },
     {
         id: "checkout-total",
@@ -81,14 +91,6 @@ const SUMMARY_ROWS = Object.freeze([
     },
 ]);
 
-function escapeHtml(value) {
-    return String(value ?? "")
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;")
-        .replace(/'/g, "&#39;");
-}
 
 function trimClassList(classList) {
     return classList
@@ -108,7 +110,7 @@ function renderItemQuantity(quantity) {
     }
 
     return `
-        <span class="text-[#9F9F9F]">
+        <span class="text-[#666666]">
             × ${escapeHtml(quantity)}
         </span>
     `;
@@ -119,6 +121,7 @@ function renderItem(item) {
     const {
         id,
         name,
+        size,
         quantity,
         formattedSubtotal,
     } = item;
@@ -132,7 +135,7 @@ function renderItem(item) {
 
                 <p class="text-[#3A3A3A] break-words">
 
-                    ${escapeHtml(name)}
+                    ${escapeHtml(name)}${size ? ` (${escapeHtml(size)})` : ""}
                     ${renderItemQuantity(quantity)}
 
                 </p>
@@ -195,11 +198,13 @@ function renderSummaryRow(row, values) {
 export function OrderSummary({
     items = [],
     subtotal = "",
+    tax = "",
     total = "",
 } = {}) {
 
     const summaryValues = {
         subtotal,
+        tax,
         total,
     };
 

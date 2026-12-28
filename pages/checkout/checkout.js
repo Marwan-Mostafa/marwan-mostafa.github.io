@@ -2,22 +2,25 @@ import { renderNavbar } from "../../components/Navbar.js";
 import { renderFooter } from "../../components/Footer.js";
 import { renderFeaturesSection } from "../../components/FeaturesSection.js";
 
-import { setupWishlistBadge } from "../../modules/navbar/wishlistBadge.js";
+import { initPageShell } from "../../modules/shell/pageShell.js";
 
 import { BillingForm } from "../../components/checkout/BillingForm.js";
 import { CheckoutSidebar } from "../../components/checkout/CheckoutSidebar.js";
 import { initCheckout } from "../../components/checkout/Checkoutcontroller.js";
 
+import { OrderConfirmation } from "../../components/checkout/OrderConfirmation.js";
 import { EmptyCart } from "../../components/cart/EmptyCart.js";
 
 import {
     getCart,
     getSubtotal,
+    getTax,
     getTotal,
     formatCurrency,
-    removeFromCart,
+    clearCart,
     subscribe,
 } from "../../state/cartState.js";
+import { createOrder } from "../../state/orderState.js";
 
 const navbarRoot = document.getElementById("navbar-root");
 const footerRoot = document.getElementById("footer-root");
@@ -45,7 +48,7 @@ function renderLayout() {
 
     featuresRoot.innerHTML = renderFeaturesSection();
 
-    setupWishlistBadge();
+    initPageShell();
 }
 
 function renderBillingForm() {
@@ -64,6 +67,7 @@ function renderSidebar(items) {
     const sidebarData = {
         items: buildSummaryItems(items),
         subtotal: formatCurrency(getSubtotal()),
+        tax: formatCurrency(getTax()),
         total: formatCurrency(getTotal()),
         checkoutDisabled: items.length === 0,
     };
@@ -117,47 +121,46 @@ function renderPage() {
 }
 
 /**
- * Creates an order from the current cart
- * then clears the checkout state.
+ * Saves the order first, then empties the cart. If saving fails the error
+ * reaches the checkout controller and the cart stays as it was.
  */
-async function placeOrder({
-    billing,
-    paymentMethod,
-    formElement,
-}) {
-    const currentItems = getCart();
+async function placeOrder({ paymentMethod }) {
+    const items = getCart();
 
-    if (currentItems.length === 0) {
+    if (items.length === 0) {
         return;
     }
 
-    const order = {
-        billing,
-        paymentMethod,
-        items: currentItems,
+    const order = createOrder({
+        items,
         subtotal: getSubtotal(),
+        tax: getTax(),
         total: getTotal(),
-        createdAt: new Date().toISOString(),
-    };
-
-    console.log("Order Created:", order);
-
-    currentItems.forEach((item) => {
-        removeFromCart(item.id);
+        paymentMethod,
     });
 
-    formElement.reset();
-
-    window.scrollTo({
-        top: 0,
-        behavior: "smooth",
-    });
-
-    alert("Order placed successfully.");
+    // Stop re-rendering before the cart changes, or the empty-cart
+    // message would replace the confirmation.
+    unsubscribeFromCart();
+    clearCart();
+    renderConfirmation(order);
 }
 
+function renderConfirmation(order) {
+    checkoutContentRoot.classList.add("hidden");
+    emptyStateRoot.classList.remove("hidden");
+    emptyStateRoot.innerHTML = OrderConfirmation(order);
+
+    const title = document.getElementById("order-confirmation-title");
+
+    title.focus({ preventScroll: true });
+    title.scrollIntoView({ block: "center" });
+}
+
+let unsubscribeFromCart = () => { };
+
 function subscribeToCartUpdates() {
-    subscribe(renderPage);
+    unsubscribeFromCart = subscribe(renderPage);
 }
 
 function bootstrap() {

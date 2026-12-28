@@ -63,13 +63,11 @@ export function handleProductCardAction(
 
     }
 
-    event.preventDefault();
-
     const { action, product } = resolvedAction;
 
     const actionMap = {
 
-        "view-product": handlers.onViewProduct,
+        "view-product": handlers.onView,
 
         "add-to-cart": handlers.onAddToCart,
 
@@ -88,6 +86,15 @@ export function handleProductCardAction(
         return false;
 
     }
+
+    // Ctrl/Cmd/Shift + click on a real link must keep opening a new tab.
+    if (event.target.closest("a[href]") && (event.ctrlKey || event.metaKey || event.shiftKey)) {
+
+        return true;
+
+    }
+
+    event.preventDefault();
 
     handler(product);
 

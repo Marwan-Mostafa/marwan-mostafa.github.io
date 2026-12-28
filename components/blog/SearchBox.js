@@ -1,3 +1,5 @@
+import { escapeHtml } from "../../utils/escapeHtml.js";
+
 const WRAPPER_CLASS = `
 relative
 `;
@@ -38,7 +40,7 @@ duration-300
 hover:text-[#B88E2F]
 `;
 
-export function SearchBox() {
+export function SearchBox(search = "") {
 
     return `
 
@@ -61,6 +63,7 @@ export function SearchBox() {
                     id="blog-search"
                     name="search"
                     type="search"
+                    value="${escapeHtml(search)}"
                     placeholder="Search..."
                     class="${INPUT_CLASS}">
 

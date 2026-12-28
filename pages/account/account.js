@@ -4,7 +4,7 @@ import { renderFeaturesSection } from "../../components/FeaturesSection.js";
 
 import { AccountLayout } from "../../components/account/AccountLayout.js";
 
-import { setupWishlistBadge } from "../../modules/navbar/wishlistBadge.js";
+import { initPageShell } from "../../modules/shell/pageShell.js";
 
 import {
     getActiveSection,
@@ -65,11 +65,11 @@ function renderLayout() {
 
     ROOTS.navbar.innerHTML = renderNavbar("account");
 
-    setupWishlistBadge();
-
     ROOTS.features.innerHTML = renderFeaturesSection();
 
     ROOTS.footer.innerHTML = renderFooter();
+
+    initPageShell();
 
 }
 
@@ -148,6 +148,11 @@ function bootstrap() {
     bindEvents();
 
     subscribeToAccountState();
+
+    // Links such as account.html?section=orders open that section directly.
+    const section = new URLSearchParams(window.location.search).get("section");
+
+    if (section) setActiveSection(section);
 
     renderAccount();
 

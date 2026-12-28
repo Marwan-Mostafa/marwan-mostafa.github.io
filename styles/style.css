@@ -1,14 +1,100 @@
-@import url('https://fonts.googleapis.com/css2?family=Montserrat+Alternates:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Quicksand:wght@300..700&display=swap');
-
+@import url('https://fonts.googleapis.com/css2?family=Montserrat+Alternates:wght@400;500;600;700&display=swap');
 
 :root {
     --main-font: "Montserrat Alternates", sans-serif;
     --primary: #ab8b3a;
-  }
+    --primary-dark: #8a6a1f;
+    --cream: #fcf8f3;
+}
 
 body {
-    padding: 0;
     margin: 0;
-    box-sizing: border-box;
     font-family: var(--main-font);
+}
+
+:where(a, button, input, select, textarea):focus-visible {
+    outline: 2px solid var(--primary-dark);
+    outline-offset: 2px;
+}
+
+/* Page banner */
+.page-hero {
+    position: relative;
+    text-align: center;
+}
+
+.hero-bg-image,
+.hero-bg-image img {
+    width: 100%;
+}
+
+.hero-bg-image img {
+    min-height: 200px;
+    max-height: 316px;
+    object-fit: cover;
+}
+
+.page-hero h1 {
+    font-size: clamp(2rem, 6vw, 3rem);
+    line-height: 1.2;
+}
+
+.page-hero ol {
+    justify-content: center;
+    gap: 0.75rem;
+}
+
+/* Shop */
+.view-btn[aria-pressed="true"] {
+    background: #fff;
+    color: var(--primary-dark);
+}
+
+.product-list .product-card {
+    display: flex;
+}
+
+.product-list .product-card > :first-child {
+    width: clamp(120px, 30%, 240px);
+    flex-shrink: 0;
+}
+
+.product-list .product-card > :last-child {
+    flex: 1;
+    align-content: center;
+}
+
+/* Without a mouse there is no hover, so card actions sit below the photo. */
+@media (hover: none), (max-width: 767px) {
+    .product-card .quick-actions {
+        position: static;
+        padding: 0.75rem 0.5rem;
+        background: #3a3a3a;
+        opacity: 1;
+        pointer-events: auto;
+    }
+
+    .product-list .product-card .quick-actions > :last-child {
+        flex-direction: column;
+        gap: 0;
+    }
+
+    .product-list .product-card .add-to-cart-btn {
+        padding-inline: 0.75rem;
+    }
+}
+
+/* Product tabs */
+.tab-btn.active {
+    color: #000;
+    box-shadow: 0 2px 0 var(--primary-dark);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    ::before,
+    ::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+    }
 }

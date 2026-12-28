@@ -1,186 +1,99 @@
 import { products } from "../../data/products.js";
-import { state } from "../../state/shopState.js";
+import { readStateFromUrl, state, writeStateToUrl } from "../../state/shopState.js";
 import { getShopData } from "../../services/shopService.js";
 import { renderProductGrid } from "../../components/ProductGrid.js";
 import { renderPagination } from "../../components/Pagination.js";
-import { setupFilters } from "../../components/FilterBar.js";
-import { addCompareId } from "../../state/compareState.js";
-import { toggleWishlist } from "../../state/wishlistState.js";
-import {
-    copyProductLink,
-    handleProductCardAction,
-} from "../../handlers/productCardActions.js";
-import { updateToolbar } from "../../components/ShopToolbar.js";
 import { renderEmptyState } from "../../components/EmptyState.js";
+import { updateToolbar } from "../../components/ShopToolbar.js";
+import {
+    setFilterPanelOpen,
+    setupFilters,
+    syncFilters,
+} from "../../components/FilterBar.js";
+import { handleCardClick } from "../../modules/product/cardActions.js";
 
 export function createShopController(container) {
     if (!container) {
         throw new Error("Shop container was not found.");
     }
 
-    function getData() {
-        return getShopData(products, state);
-    }
-
     function render() {
-        const { visibleProducts, totalProducts, totalPages } = getData();
+        const { visibleProducts, totalProducts, totalPages, currentPage } =
+            getShopData(products, state);
 
-        updateToolbar(totalProducts);
+        updateToolbar({ totalProducts, currentPage });
 
-        if (!visibleProducts.length) {
-            container.innerHTML = renderEmptyState();
-            return;
+        container.innerHTML = visibleProducts.length
+            ? renderProductGrid({ products: visibleProducts, viewMode: state.viewMode }) +
+              renderPagination(currentPage, totalPages)
+            : renderEmptyState();
+    }
+
+    function update(changes) {
+        // Changing only the layout keeps the page; anything else starts from page 1.
+        const keepsPage = Object.keys(changes).every((key) => key === "viewMode");
+
+        Object.assign(state, changes, keepsPage ? {} : { currentPage: 1 });
+        writeStateToUrl();
+        syncFilterButtons();
+        render();
+    }
+
+    // The search box is left alone here, so typing a space is not undone.
+    function syncFilterButtons() {
+        const typed = document.getElementById("shopSearch").value;
+
+        syncFilters();
+
+        if (typed.trim() === state.search) {
+            document.getElementById("shopSearch").value = typed;
         }
-
-        container.innerHTML = `
-    ${renderProductGrid({
-            products: visibleProducts,
-            viewMode: state.viewMode,
-        })}
-
-    ${renderPagination(state.currentPage, totalPages)}
-`;
     }
 
-    function goToProduct(id) {
-        window.location.href = `../singleProduct/singleProduct.html?id=${id}`;
+    function clearFilters() {
+        update({ category: "all", search: "" });
     }
 
-    function goToCompare() {
-        window.location.href = "../comparisonPage/productComparison.html";
-    }
-
-    function changePage(page) {
+    function goToPage(page) {
         if (page === state.currentPage) return;
 
         state.currentPage = page;
-
+        writeStateToUrl({ newEntry: true });
         render();
-
-        window.scrollTo({
-            top: 0,
-            behavior: "smooth",
-        });
-    }
-
-    function handlePagination(event) {
-        const button = event.target.closest(".page-btn");
-
-        if (!button) return false;
-
-        changePage(Number(button.dataset.page));
-
-        return true;
-    }
-
-
-    function updateWishlistButton(event, isWishlisted) {
-        const button = event.target.closest('[data-action="wishlist"]');
-
-        if (!button) {
-            return;
-        }
-
-        button.setAttribute("aria-pressed", String(isWishlisted));
-
-        const icon = button.querySelector("i");
-
-        if (!icon) {
-            return;
-        }
-
-        icon.classList.remove("fa-solid", "fa-regular");
-        icon.classList.add(isWishlisted ? "fa-solid" : "fa-regular", "fa-heart");
-    }
-
-    function handleProductActions(event) {
-        try {
-            const handled = handleProductCardAction(event, products, {
-                onView(product) {
-                    goToProduct(product.id);
-                },
-
-                onAddToCart(product) {
-                    goToProduct(product.id);
-                },
-
-                onWishlist(product) {
-                    const added = toggleWishlist(product);
-                    updateWishlistButton(event, added);
-                },
-
-                onCompare(product) {
-                    const result = addCompareId(product.id);
-
-                    if (result.status === "ready" || result.status === "open") {
-                        goToCompare();
-                    }
-                },
-
-                onShare(product) {
-                    copyProductLink(product);
-                },
-            });
-
-            return handled;
-        } catch (error) {
-            console.error(
-                "[shopController] Failed to handle product card action.",
-                error
-            );
-            return false;
-        }
-    }
-
-    function handleCardNavigation(event) {
-        const card = event.target.closest(".product-card");
-
-        if (!card) return;
-
-        goToProduct(card.dataset.id);
+        document.getElementById("shopToolbar").scrollIntoView();
+        container.focus({ preventScroll: true });
     }
 
     function handleClick(event) {
-        if (handlePagination(event)) return;
+        const pageButton = event.target.closest(".page-btn");
 
-        if (handleProductActions(event)) return;
+        if (pageButton) {
+            goToPage(Number(pageButton.dataset.page));
+            return;
+        }
 
-        handleCardNavigation(event);
+        if (event.target.closest("[data-clear-filters]")) {
+            clearFilters();
+            return;
+        }
+
+        handleCardClick(event, products);
     }
 
-    function bindFilters() {
-        setupFilters({
-            onSortChange(sortBy) {
-                state.sortBy = sortBy;
-                state.currentPage = 1;
-                render();
-            },
-
-            onPerPageChange(value) {
-                state.perPage = value === "All" ? products.length : value;
-
-                state.currentPage = 1;
-
-                render();
-            },
-
-            onViewChange(viewMode) {
-                state.viewMode = viewMode;
-                render();
-            },
-        });
-    }
-
-    function init() {
-        bindFilters();
-
-        container.addEventListener("click", handleClick);
-
+    function loadFromUrl() {
+        readStateFromUrl();
+        syncFilters();
         render();
     }
 
-    return {
-        init,
-        render,
-    };
+    function init() {
+        setupFilters({ onChange: update, onClear: clearFilters });
+        container.addEventListener("click", handleClick);
+        window.addEventListener("popstate", loadFromUrl);
+
+        loadFromUrl();
+        setFilterPanelOpen(state.category !== "all" || state.search !== "");
+    }
+
+    return { init };
 }
