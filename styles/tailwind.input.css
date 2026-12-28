@@ -1,0 +1,9 @@
+/* Source for styles/tailwind.css. Run "npm run build:css" after changing it
+   or after using a new Tailwind class in any of the folders below. */
+@import "tailwindcss" source(none);
+
+@source "../pages/**/*.{html,js}";
+@source "../components/**/*.js";
+@source "../modules/**/*.js";
+@source "../handlers/**/*.js";
+@source "../utils/**/*.js";
