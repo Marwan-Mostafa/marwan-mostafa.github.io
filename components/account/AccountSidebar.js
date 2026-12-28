@@ -12,24 +12,32 @@ const TITLE_CLASS = `
 text-[24px]
 font-semibold
 text-[#3A3A3A]
-mb-8
+mb-5
+lg:mb-8
 `
 
 const NAV_CLASS = `
-flex
-flex-col
+grid
+grid-cols-3
+lg:grid-cols-1
 gap-3
 `
 
 const ITEM_CLASS = `
 group
 flex
+flex-col
+lg:flex-row
 items-center
-gap-4
+gap-2
+lg:gap-4
+text-sm
+lg:text-base
 
 rounded-xl
 cursor-pointer
-px-4
+px-2
+lg:px-4
 py-4
 
 text-[#6F6F6F]

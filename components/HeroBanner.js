@@ -18,8 +18,8 @@ export function renderHeroBanner() {
             </p>
             
               <a href="../../pages/shop/shop.html"
-              class="text-center capitalize text-white font-bold w-full sm:w-[220px] rounded-full
-                     h-[55px] md:h-[65px] flex items-center justify-center bg-(--primary)
+              class="text-center text-white font-bold w-full sm:w-[222px]
+                     h-[55px] md:h-[74px] flex items-center justify-center bg-(--primary)
                      transition-all duration-300 hover:shadow-lg hover:-translate-y-1 active:scale-95
                      focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--primary) focus-visible:ring-offset-2"
             >

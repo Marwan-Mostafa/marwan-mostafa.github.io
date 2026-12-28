@@ -28,6 +28,8 @@ leading-7
 
 const COUNT_BADGE_CLASS = `
 inline-flex
+self-start
+md:self-auto
 items-center
 justify-center
 min-w-[52px]

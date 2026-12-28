@@ -7,6 +7,7 @@ export function initCarousel(carouselId) {
     const dots = [...root.querySelectorAll('.carousel-dot')];
     const prevBtn = root.querySelector('.carousel-prev');
     const nextBtn = root.querySelector('.carousel-next');
+    const status = document.getElementById(`${carouselId}-status`);
 
     const slideCount = slides.length;
     let currentIndex = 0;
@@ -23,12 +24,14 @@ export function initCarousel(carouselId) {
 
         dots.forEach((dot, i) => {
             const isActive = i === currentIndex;
-            dot.setAttribute('aria-selected', String(isActive));
+            dot.setAttribute('aria-current', String(isActive));
             dot.classList.toggle('bg-(--primary)', isActive);
             dot.classList.toggle('bg-gray-300', !isActive);
         });
 
         root.dataset.currentIndex = String(currentIndex);
+
+        if (status) status.textContent = `Slide ${currentIndex + 1} of ${slideCount}`;
     }
 
     prevBtn.addEventListener('click', () => goToSlide(currentIndex - 1));

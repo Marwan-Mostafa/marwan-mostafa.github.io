@@ -13,7 +13,7 @@ text-[#000000]
 const LIST_CLASS = `
 flex
 flex-col
-gap-10
+gap-6
 `;
 
 const ITEM_CLASS = `
@@ -25,6 +25,7 @@ leading-none
 `;
 
 const NAME_CLASS = `
+py-2
 text-[#3A3A3A]
 transition-colors
 duration-300

@@ -6,7 +6,8 @@ w-full
 border
 border-[#D9D9D9]
 rounded-md
-px-4
+px-2
+sm:px-4
 py-3
 cursor-pointer
 outline-none

@@ -29,7 +29,7 @@ export function ComparisonProductCard(product = {}, slot = 0, comparedIds = []) 
 
   return `
     <article
-      class="w-[400px] max-w-full flex flex-col">
+      class="w-full min-w-0 max-w-[400px] flex flex-col">
 
       <div
         class="
@@ -40,7 +40,8 @@ export function ComparisonProductCard(product = {}, slot = 0, comparedIds = []) 
           flex
           items-center
           justify-center
-          p-5
+          p-2
+          sm:p-5
         ">
 
         <img
@@ -57,7 +58,8 @@ export function ComparisonProductCard(product = {}, slot = 0, comparedIds = []) 
       <h3
         class="
           mt-4
-          text-2xl
+          text-lg
+          sm:text-2xl
           font-semibold
         ">
 
@@ -68,7 +70,8 @@ export function ComparisonProductCard(product = {}, slot = 0, comparedIds = []) 
       <p
         class="
           mt-2
-          text-lg
+          text-base
+          sm:text-lg
           font-medium
         ">
 
@@ -79,9 +82,12 @@ export function ComparisonProductCard(product = {}, slot = 0, comparedIds = []) 
       <div
         class="
           flex
+          flex-wrap
           items-center
           gap-2
           mt-2
+          text-sm
+          sm:text-base
         ">
 
         <span>${product.rating}</span>
@@ -92,7 +98,7 @@ export function ComparisonProductCard(product = {}, slot = 0, comparedIds = []) 
 
         </div>
 
-        <span class="text-[#666666]">|</span>
+        <span class="hidden sm:inline text-[#666666]">|</span>
 
         <span
           class="

@@ -25,10 +25,10 @@ export function RelatedProducts(currentProduct, products) {
   return `
     <section class="w-full flex justify-center py-16 px-4">
 
-      <div class="w-full max-w-6xl">
+      <div class="w-full max-w-[1236px]">
 
         <h2
-          class="text-center text-3xl font-bold mb-10">
+          class="text-center text-3xl md:text-[40px] font-bold text-[#3A3A3A] mb-10">
 
           Related Products
 
@@ -42,14 +42,16 @@ export function RelatedProducts(currentProduct, products) {
             href="/pages/shop/shop.html"
             class="
               border
-              border-yellow-700
-              text-yellow-700
-              px-10
+              border-(--primary)
+              text-(--primary)
+              w-[245px]
+              max-w-full
+              text-center
               py-3
               font-semibold
               transition-all
               duration-300
-              hover:bg-yellow-700
+              hover:bg-(--primary)
               hover:text-white
               hover:-translate-y-1
               active:scale-95">

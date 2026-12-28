@@ -5,7 +5,7 @@ import { ProductSelector } from "./ProductSelector.js";
 
 function renderEmptySlot(comparedIds) {
   return `
-    <div class="w-[400px] max-w-full">
+    <div class="w-full max-w-[400px]">
       ${ProductSelector({
         products: allProducts,
         slot: comparedIds.length,
@@ -21,10 +21,10 @@ export function ComparisonCards(products = []) {
   return `
     <div
       class="
-      flex
-      justify-evenly
-      gap-8
-        flex-wrap
+      grid
+      grid-cols-2
+      gap-4
+      sm:gap-8
       ">
 
       ${products

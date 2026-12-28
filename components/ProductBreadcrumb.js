@@ -1,12 +1,12 @@
 export function ProductBreadcrumb(product) {
   return `
-    <section class="bg-[#F9F1E7] py-6">
+    <section class="bg-[#F9F1E7] py-5">
 
       <div class="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-16 flex items-center gap-6 text-sm">
 
         <a
           href="../../pages/home/home.html"
-          class="text-gray-500 hover:text-[#B88E2F] transition">
+          class="py-1 text-gray-500 hover:text-[#B88E2F] transition">
 
           Home
 
@@ -16,7 +16,7 @@ export function ProductBreadcrumb(product) {
 
         <a
           href="../../pages/shop/shop.html"
-          class="text-gray-500 hover:text-[#B88E2F] transition">
+          class="py-1 text-gray-500 hover:text-[#B88E2F] transition">
 
           Shop
 

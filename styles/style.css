@@ -2,7 +2,7 @@
 
 :root {
     --main-font: "Montserrat Alternates", sans-serif;
-    --primary: #ab8b3a;
+    --primary: #b88e2f;
     --primary-dark: #8a6a1f;
     --cream: #fcf8f3;
 }
@@ -51,7 +51,7 @@ body {
 }
 
 .product-list .product-card {
-    display: flex;
+    flex-direction: row;
 }
 
 .product-list .product-card > :first-child {
@@ -64,23 +64,71 @@ body {
     align-content: center;
 }
 
-/* Without a mouse there is no hover, so card actions sit below the photo. */
+.product-card .touch-icon {
+    display: none;
+}
+
+.product-card:has(.product-link:focus-visible) {
+    outline: 2px solid var(--primary-dark);
+    outline-offset: 2px;
+}
+
+.product-card .product-link:focus-visible {
+    outline: none;
+}
+
+.product-card:is(:hover, :has(:focus-visible)) .quick-actions button {
+    pointer-events: auto;
+}
+
+/* Without a mouse there is no hover, so the photo carries two small buttons.
+   Share and compare stay on the product page. */
 @media (hover: none), (max-width: 767px) {
+    .product-card .product-media {
+        position: relative;
+    }
+
     .product-card .quick-actions {
-        position: static;
-        padding: 0.75rem 0.5rem;
-        background: #3a3a3a;
+        inset: auto 0.5rem 0.5rem auto;
+        flex-direction: row;
+        gap: 0.5rem;
+        background: none;
         opacity: 1;
+    }
+
+    .product-card .touch-icon {
+        display: inline;
+    }
+
+    .product-card .action-label,
+    .product-card .quick-action:not([data-action="wishlist"]) {
+        display: none;
+    }
+
+    .product-card .quick-actions button {
+        display: grid;
+        place-items: center;
+        width: 2.75rem;
+        max-width: none;
+        height: 2.75rem;
+        border-radius: 50%;
+        background: #fff;
+        color: var(--primary);
         pointer-events: auto;
     }
 
-    .product-list .product-card .quick-actions > :last-child {
-        flex-direction: column;
-        gap: 0;
+    /* In list view the photo is too small for them, so they move to the end of the row. */
+    .product-list .product-media {
+        position: static;
     }
 
-    .product-list .product-card .add-to-cart-btn {
-        padding-inline: 0.75rem;
+    .product-list .product-card .quick-actions {
+        inset: 0 0.5rem 0 auto;
+        flex-direction: column;
+    }
+
+    .product-list .product-card > :last-child {
+        padding-right: 3.75rem;
     }
 }
 

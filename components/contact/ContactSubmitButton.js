@@ -1,6 +1,6 @@
 const BUTTON_CLASS = `
 w-full
-max-w-[237px]
+sm:max-w-[237px]
 h-[55px]
 
 cursor-pointer

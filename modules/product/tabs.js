@@ -1,30 +1,44 @@
+const KEY_STEPS = { ArrowRight: 1, ArrowLeft: -1 };
+
+/** Clicks and the arrow keys both move between the product tabs. */
 export function setupTabs() {
-    const tabsContainer = document.getElementById("tabs");
+    const tabList = document.getElementById("tabs");
 
-    if (!tabsContainer) return;
+    if (!tabList) return;
 
-    const tabs = tabsContainer.querySelectorAll(".tab-btn");
-    const contents = document.querySelectorAll(".tab-content");
+    const tabs = [...tabList.querySelectorAll(".tab-btn")];
 
-    tabsContainer.addEventListener("click", (e) => {
-        const button = e.target.closest(".tab-btn");
-
-        if (!button) return;
-
-        const target = button.dataset.tab;
-
+    function select(selected) {
         tabs.forEach((tab) => {
-            tab.classList.remove("active");
+            const isSelected = tab === selected;
+
+            tab.classList.toggle("active", isSelected);
+            tab.setAttribute("aria-selected", String(isSelected));
+            tab.tabIndex = isSelected ? 0 : -1;
+
+            document
+                .getElementById(`tab-${tab.dataset.tab}`)
+                ?.classList.toggle("hidden", !isSelected);
         });
+    }
 
-        contents.forEach((content) => {
-            content.classList.add("hidden");
-        });
+    tabList.addEventListener("click", (event) => {
+        const tab = event.target.closest(".tab-btn");
 
-        button.classList.add("active");
+        if (tab) select(tab);
+    });
 
-        document
-            .getElementById(`tab-${target}`)
-            ?.classList.remove("hidden");
+    tabList.addEventListener("keydown", (event) => {
+        const step = KEY_STEPS[event.key];
+
+        if (!step) return;
+
+        event.preventDefault();
+
+        const current = tabs.indexOf(document.activeElement);
+        const next = tabs[(current + step + tabs.length) % tabs.length];
+
+        select(next);
+        next.focus();
     });
 }

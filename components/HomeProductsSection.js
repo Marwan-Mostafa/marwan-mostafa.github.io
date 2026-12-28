@@ -15,7 +15,7 @@ export function renderHomeProducts({
 
             <h2
                 id="products-heading"
-                class="text-4xl font-bold text-gray-800 mb-12">
+                class="text-3xl md:text-[40px] text-center font-bold text-[#3A3A3A] mb-8">
 
                 ${title}
 
@@ -27,9 +27,9 @@ export function renderHomeProducts({
 
             <a
                 href="${SHOP_ROUTE}"
-                class="mt-12 border-2 border-(--primary)
+                class="mt-12 border border-(--primary)
                        text-(--primary)
-                       px-10 py-3
+                       w-[245px] max-w-full py-3 text-center
                        font-semibold
                        hover:bg-(--primary)
                        hover:text-white

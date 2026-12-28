@@ -268,7 +268,8 @@ export function renderNavbar(activePage = "home") {
         top-0
         z-50
         w-full
-        h-[100px]
+        h-[72px]
+        lg:h-[100px]
         border-b
         border-gray-100
         bg-white/95
@@ -285,7 +286,8 @@ export function renderNavbar(activePage = "home") {
           max-w-[1286px]
           items-center
           justify-between
-          px-5
+          px-4
+          sm:px-5
           lg:px-8
         "
       >
@@ -297,7 +299,8 @@ export function renderNavbar(activePage = "home") {
           class="
             flex
             items-center
-            gap-2
+            gap-1
+            min-[360px]:gap-2
             select-none
             transition-transform
             duration-300
@@ -309,13 +312,15 @@ export function renderNavbar(activePage = "home") {
             alt="Furniro Logo"
             width="34"
             height="34"
+            class="size-7 min-[360px]:size-[34px]"
             loading="eager"
             decoding="async"
           />
 
           <span
             class="
-              text-2xl
+              text-xl
+              min-[360px]:text-2xl
               sm:text-[32px]
               font-bold
               tracking-tight
@@ -392,7 +397,7 @@ export function renderNavbar(activePage = "home") {
           inset-x-0
           top-full
           z-40
-          h-[calc(100dvh-100px)]
+          h-[calc(100dvh-72px)]
           bg-white
           transition-opacity
           inert:invisible
