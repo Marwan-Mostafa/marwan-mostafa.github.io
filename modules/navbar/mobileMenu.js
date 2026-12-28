@@ -7,7 +7,6 @@ export function initMobileMenu() {
 
     if (!toggle || !panel) return;
 
-    const icon = toggle.querySelector("i");
     const isOpen = () => toggle.getAttribute("aria-expanded") === "true";
 
     function setOpen(open) {
@@ -16,9 +15,6 @@ export function initMobileMenu() {
 
         toggle.setAttribute("aria-expanded", String(open));
         toggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
-
-        icon?.classList.toggle("fa-bars", !open);
-        icon?.classList.toggle("fa-xmark", open);
 
         document.body.classList.toggle("overflow-hidden", open);
     }

@@ -1,4 +1,5 @@
 import { isArabic } from "../state/languageState.js";
+import { renderIcon } from "./icons.js";
 
 const NAV_LINKS = Object.freeze([
   { id: "home", label: "Home", href: "../../pages/home/home.html" },
@@ -7,32 +8,25 @@ const NAV_LINKS = Object.freeze([
   { id: "contact", label: "Contact", href: "../../pages/contact/contact.html" },
 ]);
 
-const ICON_LINKS = Object.freeze([
+const SHOPPING_LINKS = Object.freeze([
   {
     id: "account",
     label: "Account",
-    icon: "fa-solid fa-user",
+    icon: "user",
     href: "../../pages/account/account.html",
     itemClass: "hidden sm:block",
   },
   {
-    id: "search",
-    label: "Search",
-    title: "Search (Ctrl K)",
-    icon: "fa-solid fa-magnifying-glass",
-    action: true,
-  },
-  {
     id: "wishlist",
     label: "Wishlist",
-    icon: "fa-regular fa-heart",
+    icon: "heart",
     href: "../../pages/wishlist/wishlist.html",
     badgeId: "wishlist-count",
   },
   {
     id: "cart",
     label: "Cart",
-    icon: "fa-solid fa-cart-shopping",
+    icon: "cart",
     href: "../../pages/cart/cart.html",
     badgeId: "cart-badge",
   },
@@ -45,159 +39,54 @@ const ACCOUNT_LINK = Object.freeze({
   href: "../../pages/account/account.html",
 });
 
-function trimClassList(classList) {
-  return classList
-    .split(/\s+/)
-    .filter(Boolean)
-    .join(" ");
-}
+const INTERACTIVE = `cursor-pointer select-none transition-colors duration-200 motion-reduce:transition-none
+  focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand`;
 
-const TRANSITION_CLASS = `
-transition-all
-duration-300
-ease-in-out
-motion-reduce:transition-none
-`;
+/** Every action has the same 44px target, so the icons keep an even rhythm. */
+const ACTION = `relative flex h-10 min-w-10 items-center justify-center rounded-full
+  min-[360px]:h-11 min-[360px]:min-w-11 ${INTERACTIVE}`;
 
-const FOCUS_RING_CLASS = `
-focus-visible:outline-none
-focus-visible:ring-2
-focus-visible:ring-brand
-focus-visible:ring-offset-2
-`;
+const IDLE = "text-ink hover:bg-sand hover:text-brand-dark";
+const ACTIVE = "bg-sand-strong text-brand-dark";
 
-const activeTextClass = (isActive) =>
-  isActive
-    ? "text-brand"
-    : "text-ink hover:text-brand";
+const MENU_BUTTON = `flex min-h-12 items-center justify-center gap-3 rounded-xl border border-line-strong
+  font-medium text-ink hover:bg-sand ${INTERACTIVE}`;
 
-const navLinkClass = (isActive) => `
-relative
-group
-inline-flex
-items-center
-text-[16px]
-font-medium
-capitalize
-select-none
-${TRANSITION_CLASS}
-${FOCUS_RING_CLASS}
-focus-visible:rounded-md
-${activeTextClass(isActive)}
-`;
+const currentPage = (isActive) => (isActive ? 'aria-current="page"' : "");
 
-const iconLinkClasses = `
-relative
-flex
-items-center
-justify-center
-size-10
-rounded-full
-text-[18px]
-hover:bg-subtle
-hover:text-brand
-hover:scale-105
-active:scale-95
-select-none
-${TRANSITION_CLASS}
-${FOCUS_RING_CLASS}
-`;
-
-const MENU_BUTTON_CLASS = `flex min-h-12 cursor-pointer items-center justify-center gap-3
-  rounded-xl border border-line-strong font-medium text-ink`;
-
-function renderBadge(badgeId) {
-  if (!badgeId) return "";
+function renderBadge(id) {
+  if (!id) return "";
 
   return `
-    <span
-      id="${badgeId}"
-      class="${trimClassList(`
-        absolute
-        -top-1
-        -end-1
-        hidden
-        min-w-5
-        h-5
-        px-1
-        items-center
-        justify-center
-        rounded-full
-        bg-red-500
-        text-[10px]
-        font-semibold
-        leading-none
-        text-white
-        shadow-sm
-      `)}"
-    >
+    <span id="${id}"
+      class="absolute end-0.5 top-0.5 hidden h-[18px] min-w-[18px] items-center justify-center rounded-full
+             bg-red-600 px-1 text-[10px] font-semibold leading-none text-white ring-2 ring-surface">
       0
     </span>
   `;
 }
 
-function renderIconLink(
-  {
-    id,
-    label,
-    icon,
-    href = "#",
-    action,
-    badgeId,
-    title = label,
-    itemClass = "",
-  },
-  activePage
-) {
+function renderShoppingLink({ id, label, icon, href, badgeId, itemClass = "" }, activePage) {
   const isActive = id === activePage;
-
-  const stateClass = isActive
-    ? "text-brand bg-subtle"
-    : "";
-
-  const linkClass = trimClassList(`
-    ${iconLinkClasses}
-    ${stateClass}
-  `);
-
-  const content = action
-    ? `
-      <button
-        type="button"
-        id="${id}-trigger"
-        aria-label="${label}"
-        aria-haspopup="dialog"
-        title="${title}"
-        class="${linkClass} cursor-pointer"
-      >
-        <i
-          class="${icon}"
-          aria-hidden="true"
-        ></i>
-
-        ${renderBadge(badgeId)}
-      </button>
-    `
-    : `
-      <a
-        href="${href}"
-        aria-label="${label}"
-        title="${label}"
-        ${isActive ? 'aria-current="page"' : ""}
-        class="${linkClass}"
-      >
-        <i
-          class="${icon}"
-          aria-hidden="true"
-        ></i>
-
-        ${renderBadge(badgeId)}
-      </a>
-    `;
 
   return `
     <li class="${itemClass}">
-      ${content}
+      <a href="${href}" aria-label="${label}" title="${label}" ${currentPage(isActive)}
+        class="${ACTION} ${isActive ? ACTIVE : IDLE}">
+        ${renderIcon(icon)}
+        ${renderBadge(badgeId)}
+      </a>
+    </li>
+  `;
+}
+
+function renderSearchButton() {
+  return `
+    <li>
+      <button type="button" id="search-trigger" aria-label="Search" aria-haspopup="dialog" title="Search (Ctrl K)"
+        class="${ACTION} ${IDLE}">
+        ${renderIcon("search")}
+      </button>
     </li>
   `;
 }
@@ -205,8 +94,8 @@ function renderIconLink(
 function renderThemeToggle(className, label = "") {
   return `
     <button type="button" data-theme-toggle aria-label="Dark mode" title="Dark mode" class="${className}">
-      <i class="fa-solid fa-moon dark:hidden!" aria-hidden="true"></i>
-      <i class="fa-solid fa-sun hidden! dark:inline-block!" aria-hidden="true"></i>
+      ${renderIcon("moon", "dark:hidden")}
+      ${renderIcon("sun", "hidden dark:block")}
       ${label}
     </button>
   `;
@@ -216,277 +105,105 @@ function renderThemeToggle(className, label = "") {
 function renderLanguageToggle(className, short = false) {
   const next = isArabic()
     ? { lang: "en", name: "English", short: "EN" }
-    : { lang: "ar", name: "العربية", short: "ع" };
+    : { lang: "ar", name: "العربية", short: "عربي" };
 
   return `
     <button type="button" data-language-toggle translate="no" lang="${next.lang}"
-      ${short ? `aria-label="${next.name}" title="${next.name}"` : ""} class="${className}">
-      ${short ? next.short : `<i class="fa-solid fa-globe" aria-hidden="true"></i> ${next.name}`}
+      aria-label="${next.name}" title="${next.name}" class="${className}">
+      ${renderIcon("globe")}
+      ${short ? `<span class="hidden xl:inline">${next.short}</span>` : next.name}
     </button>
   `;
 }
 
+function renderDesktopLink({ id, label, href }, activePage) {
+  const isActive = id === activePage;
+
+  return `
+    <li>
+      <a href="${href}" ${currentPage(isActive)}
+        class="group relative flex h-11 items-center rounded-lg px-3 font-medium xl:px-4 ${INTERACTIVE}
+               ${isActive ? "text-brand-dark" : "text-ink hover:text-brand-dark"}">
+        ${label}
+        <span aria-hidden="true"
+          class="absolute inset-x-3 bottom-1.5 h-0.5 origin-left rounded-full bg-brand transition-transform duration-300
+                 motion-reduce:transition-none rtl:origin-right xl:inset-x-4
+                 ${isActive ? "scale-x-100" : "scale-x-0 group-hover:scale-x-100"}"></span>
+      </a>
+    </li>
+  `;
+}
+
+function renderMobileLink({ id, label, href }, activePage) {
+  const isActive = id === activePage;
+
+  return `
+    <li>
+      <a href="${href}" ${currentPage(isActive)}
+        class="flex min-h-14 items-center rounded-xl px-4 text-lg font-medium ${INTERACTIVE}
+               ${isActive ? ACTIVE : IDLE}">
+        ${label}
+      </a>
+    </li>
+  `;
+}
+
 export function renderNavbar(activePage = "home") {
-  function renderDesktopLinkItem({ id, label, href }) {
+  return `
+    <header class="sticky top-0 z-50 h-[72px] w-full border-b border-line bg-surface/95 backdrop-blur-md
+                   supports-[backdrop-filter]:bg-surface/85 lg:h-[88px]">
 
-    const isActive = id === activePage;
+      <!-- Equal side columns keep the links in the middle of the page. -->
+      <div class="mx-auto grid h-full w-full max-w-[1286px] grid-cols-[auto_1fr] items-center gap-2 px-4
+                  sm:px-5 lg:grid-cols-[1fr_auto_1fr] lg:px-8">
 
-    return `
-      <li>
-
-        <a
-          href="${href}"
-          class="${trimClassList(navLinkClass(isActive))}"
-          ${isActive ? 'aria-current="page"' : ""}
-        >
-
-          ${label}
-
-          <span
-            aria-hidden="true"
-            class="${trimClassList(`
-              absolute
-              start-0
-              bottom-0
-              h-0.5
-              w-full
-              origin-left
-              rtl:origin-right
-              bg-current
-              transform
-              ${TRANSITION_CLASS}
-              motion-reduce:transform-none
-              ${isActive
-        ? "scale-x-100"
-        : "scale-x-0 group-hover:scale-x-100"
-      }
-            `)}"
-          ></span>
-
+        <a href="../../pages/home/home.html" aria-label="Furniro Home"
+          class="flex w-fit items-center gap-1.5 rounded-lg min-[360px]:gap-2 ${INTERACTIVE}">
+          <img src="../../assets/images/logo.svg" alt="Furniro Logo" width="34" height="34"
+            class="size-7 min-[360px]:size-[34px]" loading="eager" decoding="async">
+          <span class="text-xl font-bold tracking-tight text-ink-strong min-[360px]:text-2xl sm:text-[30px]">Furniro</span>
         </a>
 
-      </li>
-    `;
-  }
-
-
-  function renderMobileLinkItem({ id, label, href }) {
-
-    const isActive = id === activePage;
-
-    return `
-      <li>
-
-        <a
-          href="${href}"
-
-          class="${trimClassList(`
-            block
-            py-4
-            text-lg
-            font-medium
-            capitalize
-            rounded-md
-            select-none
-            ${TRANSITION_CLASS}
-            ${FOCUS_RING_CLASS}
-            ${activeTextClass(isActive)}
-            ${isActive
-        ? "bg-subtle"
-        : "hover:bg-subtle"
-      }
-          `)}"
-
-          ${isActive ? 'aria-current="page"' : ""}
-        >
-
-          ${label}
-
-        </a>
-
-      </li>
-    `;
-  }
-
-  return `    <header
-      class="
-        sticky
-        top-0
-        z-50
-        w-full
-        h-[72px]
-        lg:h-[100px]
-        border-b
-        border-line
-        bg-surface/95
-        backdrop-blur-md
-        supports-[backdrop-filter]:bg-surface/80
-      "
-    >
-      <div
-        class="
-          mx-auto
-          flex
-          h-full
-          w-full
-          max-w-[1286px]
-          items-center
-          justify-between
-          px-4
-          sm:px-5
-          lg:px-8
-        "
-      >
-
-        <!-- Logo -->
-        <a
-          href="../../pages/home/home.html"
-          aria-label="Furniro Home"
-          class="
-            flex
-            items-center
-            gap-1
-            min-[360px]:gap-2
-            select-none
-            transition-transform
-            duration-300
-            hover:scale-[1.02]
-          "
-        >
-          <img
-            src="../../assets/images/logo.svg"
-            alt="Furniro Logo"
-            width="34"
-            height="34"
-            class="size-7 min-[360px]:size-[34px]"
-            loading="eager"
-            decoding="async"
-          />
-
-          <span
-            class="
-              text-xl
-              min-[360px]:text-2xl
-              sm:text-[32px]
-              font-bold
-              tracking-tight
-            "
-          >
-            Furniro
-          </span>
-
-        </a>
-
-        <!-- Desktop Navigation -->
-
-        <nav aria-label="Main navigation">
-          <ul class="hidden items-center
-              gap-12 lg:flex">
-            ${NAV_LINKS.map(renderDesktopLinkItem).join("")}
+        <nav aria-label="Main navigation" class="hidden lg:block">
+          <ul class="flex items-center">
+            ${NAV_LINKS.map((link) => renderDesktopLink(link, activePage)).join("")}
           </ul>
         </nav>
 
-        <!-- Right Actions -->
-
-        <div
-          class="
-            flex
-            items-center
-            gap-1
-            md:gap-5">
-
-          <ul class="flex
-              items-center
-              gap-0
-              sm:gap-2
-              md:gap-4">
-            ${ICON_LINKS.map(item => renderIconLink(item, activePage)).join("")}
-          </ul>
-
-          ${renderLanguageToggle(trimClassList(`${iconLinkClasses} hidden cursor-pointer font-semibold lg:flex`), true)}
-          ${renderThemeToggle(trimClassList(`${iconLinkClasses} hidden cursor-pointer lg:flex`))}
-
-          <button
-            id="mobile-menu-toggle"
-            type="button"
-            aria-label="Open menu"
-            aria-expanded="false"
-            aria-controls="mobile-menu-panel"
-            class="
-              flex
-              h-10
-              w-10
-              items-center
-              justify-center
-              rounded-full
-              transition-all
-              duration-300
-              hover:bg-subtle
-              hover:text-brand
-              active:scale-95
-              focus-visible:outline-none
-              focus-visible:ring-2
-              focus-visible:ring-brand
-              lg:hidden">
-            <i class="fa-solid fa-bars"
-              aria-hidden="true"></i>
-          </button>
-
-        </div>
-
-      </div>
-
-      <!-- Mobile Menu -->
-
-      <div
-        id="mobile-menu-panel"
-        inert
-        class="
-          absolute
-          inset-x-0
-          top-full
-          z-40
-          h-[calc(100dvh-72px)]
-          bg-surface
-          transition-opacity
-          inert:invisible
-          inert:opacity-0
-          duration-300
-          ease-out
-          motion-reduce:transition-none
-          lg:hidden
-        "
-      >
-
-        <nav
-          aria-label="Mobile navigation"
-          class="
-            h-full
-            overflow-y-auto
-            px-6
-            py-6
-          "
-        >
-
-          <ul
-            class="
-              divide-y
-              divide-line
-            "
-          >
-            ${[...NAV_LINKS, ACCOUNT_LINK].map(renderMobileLinkItem).join("")}
-          </ul>
-
-          <div class="mt-6 grid grid-cols-2 gap-3">
-            ${renderLanguageToggle(MENU_BUTTON_CLASS)}
-            ${renderThemeToggle(MENU_BUTTON_CLASS, "Dark mode")}
+        <div class="-me-2 flex items-center justify-end sm:gap-1">
+          <div class="hidden items-center gap-1 lg:flex">
+            ${renderLanguageToggle(`${ACTION} ${IDLE} gap-2 text-sm font-medium xl:px-3`, true)}
+            ${renderThemeToggle(`${ACTION} ${IDLE}`)}
+            <span aria-hidden="true" class="mx-2 h-6 w-px bg-line-strong"></span>
           </div>
 
-        </nav>
+          <ul class="flex items-center sm:gap-1">
+            ${renderSearchButton()}
+            ${SHOPPING_LINKS.map((link) => renderShoppingLink(link, activePage)).join("")}
+          </ul>
 
+          <button type="button" id="mobile-menu-toggle" aria-label="Open menu" aria-expanded="false"
+            aria-controls="mobile-menu-panel" class="group ${ACTION} ${IDLE} lg:hidden">
+            ${renderIcon("menu", "group-aria-expanded:hidden")}
+            ${renderIcon("close", "hidden group-aria-expanded:block")}
+          </button>
+        </div>
       </div>
 
-    </header>
+      <div id="mobile-menu-panel" inert
+        class="absolute inset-x-0 top-full z-40 h-[calc(100dvh-72px)] bg-surface transition-opacity duration-300 ease-out
+               inert:invisible inert:opacity-0 motion-reduce:transition-none lg:hidden">
+        <nav aria-label="Mobile navigation" class="h-full overflow-y-auto px-4 py-6 sm:px-5">
+          <ul class="space-y-1">
+            ${[...NAV_LINKS, ACCOUNT_LINK].map((link) => renderMobileLink(link, activePage)).join("")}
+          </ul>
 
+          <div class="mt-6 grid grid-cols-2 gap-3 border-t border-line pt-6">
+            ${renderLanguageToggle(MENU_BUTTON)}
+            ${renderThemeToggle(MENU_BUTTON, "Dark mode")}
+          </div>
+        </nav>
+      </div>
+    </header>
   `;
 }
