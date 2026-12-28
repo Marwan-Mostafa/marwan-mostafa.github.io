@@ -97,6 +97,16 @@ npm run build:css
 
 Write class names in full. Tailwind reads the files as text, so it cannot find a name that is put together at run time, such as `bg-${color}`.
 
+## Tests
+
+The tests cover the cart, orders, shop filters and product cards. They need Node.js 22 or later, and nothing to install.
+
+```bash
+npm test
+```
+
+A check on GitHub runs them on every pull request.
+
 ## Project structure
 
 ```text
@@ -111,6 +121,7 @@ Write class names in full. Tailwind reads the files as text, so it cannot find a
 ├── data/           Products, categories and inspiration slides
 ├── utils/          Small helpers: prices, escaping, validation
 ├── styles/         Shared CSS and the compiled Tailwind CSS
+├── tests/          Automated tests
 ├── assets/         Images and icons
 └── docs/           README screenshots
 ```
@@ -151,7 +162,6 @@ Billing details are never saved.
 ## Roadmap
 
 - [ ] Build Tailwind CSS ahead of time
-- [ ] Add automated tests for cart, checkout and shop filters
 - [ ] Add a product API, sign-in and real payments
 
 ## License
