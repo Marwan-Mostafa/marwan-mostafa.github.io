@@ -130,6 +130,7 @@ export function renderFooter() {
                 <div class="grid gap-12 lg:grid-cols-[1.2fr_2fr] lg:gap-20">
                     <section class="flex flex-col gap-6">
                         <a href="/pages/home/home.html"
+                            dir="ltr"
                             aria-label="Furniro — go to homepage"
                             class="text-[26px] font-bold text-ink-strong w-fit
                                    hover:text-brand

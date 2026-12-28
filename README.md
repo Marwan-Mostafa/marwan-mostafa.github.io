@@ -70,6 +70,10 @@ Furniro covers the whole shopping journey: browse, compare, add to cart, check o
 | --- | --- |
 | ![Two products compared side by side](docs/screenshots/comparison.jpg) | ![Account overview with the latest order](docs/screenshots/account.jpg) |
 
+| Arabic | Dark theme |
+| --- | --- |
+| ![Account page in Arabic, laid out right to left](docs/screenshots/arabic.jpg) | ![Shop page in the dark theme, in Arabic](docs/screenshots/dark.jpg) |
+
 ## Run it locally
 
 The site uses ES modules and paths that start at the site root, so it needs a local server. Opening `index.html` directly from disk does not work.

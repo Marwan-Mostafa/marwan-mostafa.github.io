@@ -8,7 +8,11 @@ export function formatOrderDate(order) {
 
     return Number.isNaN(date.getTime())
         ? "Unknown date"
-        : date.toLocaleDateString(isArabic() ? "ar-EG-u-nu-latn" : "en-GB", { dateStyle: "medium" });
+        : date.toLocaleDateString(isArabic() ? "ar-EG-u-nu-latn" : "en-GB", {
+            day: "numeric",
+            month: isArabic() ? "long" : "short",
+            year: "numeric",
+        });
 }
 
 export function formatItemCount(order) {

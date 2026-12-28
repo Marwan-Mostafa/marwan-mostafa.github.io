@@ -138,7 +138,14 @@ body {
 /* Product tabs */
 .tab-btn.active {
     color: var(--color-ink-strong);
-    box-shadow: 0 2px 0 var(--color-brand-dark);
+}
+
+.tab-btn.active::after {
+    content: "";
+    position: absolute;
+    inset: 100% 0 auto;
+    height: 2px;
+    background: var(--color-brand-dark);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -153,6 +160,10 @@ body {
 /* Arabic */
 [data-translating] body {
     visibility: hidden;
+}
+
+:root[lang="ar"] .page-hero h1 {
+    line-height: 1.6;
 }
 
 /* Arabic letters are joined, so space between them breaks the words. */
