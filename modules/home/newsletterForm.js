@@ -14,14 +14,14 @@ export function initNewsletterForm() {
 
         if (!validateEmail(email)) {
             messageEl.textContent = 'Please enter a valid email address.';
-            messageEl.classList.add('text-red-600');
-            messageEl.classList.remove('text-green-600');
+            messageEl.classList.add('text-danger');
+            messageEl.classList.remove('text-success');
             return;
         }
 
         messageEl.textContent = 'Thanks! This is a demo store, so your email was not saved.';
-        messageEl.classList.add('text-green-600');
-        messageEl.classList.remove('text-red-600');
+        messageEl.classList.add('text-success');
+        messageEl.classList.remove('text-danger');
         form.reset();
     });
 }

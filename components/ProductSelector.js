@@ -8,20 +8,20 @@ const ProductSelectorHTML = ({ allProducts, compareIds }) => {
         ? availableProducts.map((product) => `
         <button class="product-selector__option
             w-full text-left px-4 py-3
-            text-sm text-gray-700
-            hover:bg-[#F9F1E7] hover:text-[#B88E2F]
+            text-sm text-ink
+            hover:bg-sand hover:text-brand
             transition-colors duration-150
-            border-b border-gray-100 last:border-b-0"
+            border-b border-line last:border-b-0"
             data-product-id="${product.id}" type="button">
           ${product.name}
         </button>`).join('')
-        : `<p class="px-4 py-3 text-sm text-gray-400 italic">
+        : `<p class="px-4 py-3 text-sm text-faint italic">
                 No more products to add.
             </p>`
 
     return `<div id="product-selector" class="relative inline-block" data-selector>
 
-                        <p class="text-[#B88E2F] font-semibold text-[16px] mb-3">
+                        <p class="text-brand font-semibold text-[16px] mb-3">
                             Add A Product
                         </p>
                         <button
@@ -34,15 +34,15 @@ const ProductSelectorHTML = ({ allProducts, compareIds }) => {
                             gap-8
                             w-[180px]
                             px-5 py-3
-                            bg-[#B88E2F] text-white
+                            bg-brand-fill text-white
                             rounded-[4px]
                             text-sm font-medium
                             cursor-pointer
                             transition-colors duration-200
-                            hover:bg-[#a07828]
+                            hover:bg-brand-fill-hover
                             focus-visible:outline-none
                             focus-visible:ring-2
-                            focus-visible:ring-[#B88E2F]
+                            focus-visible:ring-brand
                             focus-visible:ring-offset-2
                             "
                         >
@@ -58,8 +58,8 @@ const ProductSelectorHTML = ({ allProducts, compareIds }) => {
           hidden
           absolute top-full left-0 mt-2
           min-w-full w-[220px]
-          bg-white
-          border border-gray-200
+          bg-surface
+          border border-line
           rounded-[8px]
           shadow-lg
           z-50

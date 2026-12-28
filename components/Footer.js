@@ -19,17 +19,17 @@ const socialLinks = [
 
 
 const SECTION_TITLE_CLASS =
-    "text-sm font-semibold tracking-wide text-gray-500 mb-7";
+    "text-sm font-semibold tracking-wide text-muted mb-7";
 
 const FOOTER_LINK_CLASS =
-    "group relative inline-block py-1 text-[15px] text-gray-700 hover:text-gray-900 transition-colors duration-300";
+    "group relative inline-block py-1 text-[15px] text-ink hover:text-ink-strong transition-colors duration-300";
 
 function renderFooterLink({ label, href = "#" }) {
     return `
         <li>
             <a href="${href}" class="${FOOTER_LINK_CLASS}">
                 ${label}
-                <span class="absolute left-0 bottom-0 h-[1.5px] w-0 bg-gray-900 transition-all duration-300 group-hover:w-full"
+                <span class="absolute left-0 bottom-0 h-[1.5px] w-0 bg-ink-strong transition-all duration-300 group-hover:w-full"
                     aria-hidden="true"></span>
             </a>
         </li>
@@ -63,8 +63,8 @@ function renderNewsletter() {
                 novalidate
                 class="flex flex-col gap-3">
 
-                <div class="flex items-center border-b border-gray-800 pb-2
-                           focus-within:border-(--primary)
+                <div class="flex items-center border-b border-ink pb-2
+                           focus-within:border-brand
                            transition-colors duration-300">
 
                     <label for="newsletter-email"
@@ -81,8 +81,8 @@ function renderNewsletter() {
                         inputmode="email"
                         placeholder="Enter Your Email Address"
                         class="flex-1 min-w-0 bg-transparent border-none outline-none
-                               text-sm text-gray-800
-                               placeholder:text-gray-500
+                               text-sm text-ink
+                               placeholder:text-muted
                                placeholder:text-[13px]
                                py-1"
                         aria-describedby="newsletter-msg"/>
@@ -91,14 +91,14 @@ function renderNewsletter() {
                         class="ml-4 shrink-0 min-h-9 text-xs font-bold
                                tracking-[0.12em]
                                uppercase
-                               text-gray-900
+                               text-ink-strong
                                bg-transparent
                                border-none
                                whitespace-nowrap
-                               hover:text-(--primary)
+                               hover:text-brand
                                transition-colors duration-300
                                focus-visible:outline-none
-                               focus-visible:text-(--primary) cursor-pointer">
+                               focus-visible:text-brand cursor-pointer">
                         Subscribe
                     </button>
 
@@ -118,27 +118,27 @@ function renderSocialLinks() {
             ({ label, href, ariaLabel }) => `
                 <a href="${href}"
                     aria-label="${ariaLabel}"
-                    class="inline-block py-1 text-sm text-gray-500 hover:text-gray-900 transition-colors">
+                    class="inline-block py-1 text-sm text-muted hover:text-ink-strong transition-colors">
                     ${label}
                 </a>`).join("")
 }
 
 export function renderFooter() {
     return `
-        <footer class="w-full bg-white border-t border-gray-200 mt-20">
+        <footer class="w-full bg-surface border-t border-line mt-20">
             <div class="max-w-[1286px] mx-auto px-6 sm:px-8 lg:px-12 py-16">
                 <div class="grid gap-12 lg:grid-cols-[1.2fr_2fr] lg:gap-20">
                     <section class="flex flex-col gap-6">
                         <a href="/pages/home/home.html"
                             aria-label="Furniro — go to homepage"
-                            class="text-[26px] font-bold text-gray-900 w-fit
-                                   hover:text-(--primary)
+                            class="text-[26px] font-bold text-ink-strong w-fit
+                                   hover:text-brand
                                    transition-colors duration-300">
                             Furniro.
                         </a>
                         
                         <address
-                            class="not-italic text-sm text-gray-500 leading-loose">
+                            class="not-italic text-sm text-muted leading-loose">
                             400 University Drive Suite 200<br />
                             Coral Gables,<br />
                             FL 33134 USA
@@ -152,7 +152,7 @@ export function renderFooter() {
                     </div>
                 </div>
 
-                <div class="border-t border-gray-200
+                <div class="border-t border-line
                            mt-10
                            pt-6
                            flex
@@ -162,7 +162,7 @@ export function renderFooter() {
                            justify-between
                            gap-4">
 
-                    <p class="text-sm text-gray-500">
+                    <p class="text-sm text-muted">
                         © ${CURRENT_YEAR} Furniro. All rights reserved.
                     </p>
 

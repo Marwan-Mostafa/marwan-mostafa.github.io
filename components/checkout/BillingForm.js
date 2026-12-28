@@ -21,7 +21,7 @@ const TITLE_CLASS = `
 text-[28px]
 sm:text-[36px]
 font-bold
-text-[#3A3A3A]
+text-ink
 `;
 
 const TWO_COLUMNS_CLASS = `

@@ -2,23 +2,24 @@
 
 :root {
     --main-font: "Montserrat Alternates", sans-serif;
-    --primary: #b88e2f;
-    --primary-dark: #8a6a1f;
-    --cream: #fcf8f3;
 }
 
 body {
     margin: 0;
+    background: var(--color-page);
+    color: var(--color-ink-strong);
     font-family: var(--main-font);
 }
 
 :where(a, button, input, select, textarea):focus-visible {
-    outline: 2px solid var(--primary-dark);
+    outline: 2px solid var(--color-brand-dark);
     outline-offset: 2px;
 }
 
 /* Page banner */
+/* The banner photo is light in both themes, so its text stays dark. */
 .page-hero {
+    color: #000;
     position: relative;
     text-align: center;
 }
@@ -46,8 +47,8 @@ body {
 
 /* Shop */
 .view-btn[aria-pressed="true"] {
-    background: #fff;
-    color: var(--primary-dark);
+    background: var(--color-surface);
+    color: var(--color-brand-dark);
 }
 
 .product-list .product-card {
@@ -69,7 +70,7 @@ body {
 }
 
 .product-card:has(.product-link:focus-visible) {
-    outline: 2px solid var(--primary-dark);
+    outline: 2px solid var(--color-brand-dark);
     outline-offset: 2px;
 }
 
@@ -112,8 +113,8 @@ body {
         max-width: none;
         height: 2.75rem;
         border-radius: 50%;
-        background: #fff;
-        color: var(--primary);
+        background: var(--color-surface);
+        color: var(--color-brand);
         pointer-events: auto;
     }
 
@@ -134,8 +135,8 @@ body {
 
 /* Product tabs */
 .tab-btn.active {
-    color: #000;
-    box-shadow: 0 2px 0 var(--primary-dark);
+    color: var(--color-ink-strong);
+    box-shadow: 0 2px 0 var(--color-brand-dark);
 }
 
 @media (prefers-reduced-motion: reduce) {

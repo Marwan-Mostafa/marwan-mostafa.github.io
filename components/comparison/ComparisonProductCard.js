@@ -14,7 +14,7 @@ function renderStars(rating) {
           fa-solid fa-star
           ${index < fullStars
         ? "text-[#FFC700]"
-        : "text-[#D9D9D9]"
+        : "text-line-strong"
       }
         ">
       </i>
@@ -33,7 +33,7 @@ export function ComparisonProductCard(product = {}, slot = 0, comparedIds = []) 
 
       <div
         class="
-          bg-[#F9F1E7]
+          bg-sand
           rounded-xl
           overflow-hidden
           aspect-square
@@ -98,12 +98,12 @@ export function ComparisonProductCard(product = {}, slot = 0, comparedIds = []) 
 
         </div>
 
-        <span class="hidden sm:inline text-[#666666]">|</span>
+        <span class="hidden sm:inline text-muted">|</span>
 
         <span
           class="
             text-sm
-            text-[#666666]
+            text-muted
           ">
 
           ${product.reviews} Reviews
@@ -121,7 +121,7 @@ export function ComparisonProductCard(product = {}, slot = 0, comparedIds = []) 
 
       <button
         type="button"
-        class="mt-3 min-h-11 w-fit cursor-pointer text-sm underline hover:text-red-600"
+        class="mt-3 min-h-11 w-fit cursor-pointer text-sm underline hover:text-danger"
         data-remove-compare="${product.id}"
         aria-label="Remove ${product.name} from comparison">
         Remove

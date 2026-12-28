@@ -24,8 +24,8 @@ export function renderFilterChips(state) {
         .map(({ label }, index) => `
             <li>
                 <button type="button" data-chip="${index}" aria-label="Remove filter: ${escapeHtml(label)}"
-                    class="flex min-h-9 cursor-pointer items-center gap-2 rounded-full border border-[#8A6A1F]
-                           bg-white px-4 text-sm font-medium text-[#7A5C17] transition-colors hover:bg-[#FFF3E3]">
+                    class="flex min-h-9 cursor-pointer items-center gap-2 rounded-full border border-brand-dark
+                           bg-surface px-4 text-sm font-medium text-brand-dark transition-colors hover:bg-sand-strong">
                     ${escapeHtml(label)}
                     <i class="fa-solid fa-xmark" aria-hidden="true"></i>
                 </button>

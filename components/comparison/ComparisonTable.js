@@ -50,14 +50,14 @@ function renderActionsRow(products) {
                 w-full
                 max-w-[220px]
                 py-3
-                bg-[#B88E2F]
+                bg-brand-fill
                 text-white
                 rounded-md
                 font-medium
                 cursor-pointer
                 transition-all
                 duration-300
-                hover:bg-[#9F7A29]
+                hover:bg-brand-fill-hover
                 active:scale-95
               "
               data-product-id="${product.id}">

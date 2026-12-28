@@ -10,7 +10,7 @@ import {
 const WRAPPER_CLASS = `
 mt-10
 border-t
-border-[#D9D9D9]
+border-line-strong
 pt-8
 `;
 
@@ -31,7 +31,7 @@ const RADIO_CLASS = `
 mt-[5px]
 w-[18px]
 h-[18px]
-accent-[#000]
+accent-ink-strong
 cursor-pointer
 shrink-0
 `;
@@ -39,7 +39,7 @@ shrink-0
 const LABEL_CLASS = `
 font-medium
 text-[16px]
-text-[#3A3A3A]
+text-ink
 cursor-pointer
 select-none
 leading-6
@@ -48,7 +48,7 @@ leading-6
 const DESCRIPTION_CLASS = `
 ml-[34px]
 text-[15px]
-text-[#666666]
+text-muted
 leading-7
 transition-all
 duration-300
@@ -57,7 +57,7 @@ duration-300
 const PRIVACY_CLASS = `
 mt-8
 text-[15px]
-text-[#666666]
+text-muted
 leading-7
 `;
 
@@ -66,7 +66,7 @@ hidden
 ml-[34px]
 text-[13px]
 font-medium
-text-red-500
+text-danger
 `;
 
 const BUTTON_CLASS = `
@@ -78,14 +78,14 @@ mt-10
 h-[64px]
 rounded-2xl
 border
-border-black
-bg-white
+border-ink-strong
+bg-surface
 text-[20px]
 font-medium
 transition-all
 duration-300
-hover:bg-[#B88E2F]
-hover:border-[#B88E2F]
+hover:bg-brand-fill
+hover:border-brand
 hover:text-white
 disabled:pointer-events-none
 disabled:opacity-50

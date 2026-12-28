@@ -4,6 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="../../modules/shell/applyPreferences.js"></script>
     <link rel="stylesheet" href="../../styles/tailwind.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
         integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
@@ -14,7 +15,7 @@
     <link rel="icon" type="image/svg+xml" href="/assets/images/logo.svg">
 </head>
 
-<body class="w-full min-h-screen">
+<body class="w-full min-h-screen bg-page">
 
     <header id="navbar-root" class="sticky top-0 z-50 flex items-center shadow-sm transition-all duration-300">
     </header>
@@ -35,7 +36,7 @@
         </div>
     </section>
 
-    <section id="shopToolbar" class="scroll-mt-[72px] lg:scroll-mt-[100px] bg-[#F9F1E7]" aria-label="Shop options">
+    <section id="shopToolbar" class="scroll-mt-[72px] lg:scroll-mt-[100px] bg-sand" aria-label="Shop options">
 
         <div class="mx-auto flex max-w-[1440px] flex-wrap items-center justify-between gap-x-6 gap-y-4 px-4 py-5 sm:px-6 lg:px-8">
 
@@ -57,13 +58,13 @@
                     </button>
                 </div>
 
-                <p id="resultCount" role="status" class="text-sm text-gray-700 sm:border-l sm:border-gray-400 sm:pl-6"></p>
+                <p id="resultCount" role="status" class="text-sm text-ink sm:border-l sm:border-line-strong sm:pl-6"></p>
             </div>
 
             <div class="flex flex-wrap items-center gap-x-6 gap-y-3">
                 <div class="flex items-center gap-3">
                     <label for="showItems" class="text-sm font-medium">Show</label>
-                    <select id="showItems" class="h-11 rounded-md border border-gray-300 bg-white px-3">
+                    <select id="showItems" class="h-11 rounded-md border border-line-strong bg-surface px-3">
                         <option value="16">16</option>
                         <option value="32">32</option>
                         <option value="all">All</option>
@@ -72,7 +73,7 @@
 
                 <div class="flex items-center gap-3">
                     <label for="sortItems" class="text-sm font-medium">Sort by</label>
-                    <select id="sortItems" class="h-11 rounded-md border border-gray-300 bg-white px-3">
+                    <select id="sortItems" class="h-11 rounded-md border border-line-strong bg-surface px-3">
                         <option value="default">Default</option>
                         <option value="price">Price: low to high</option>
                         <option value="price-desc">Price: high to low</option>
@@ -84,7 +85,7 @@
             </div>
         </div>
 
-        <form id="filterPanel" role="search" class="hidden border-t border-[#E5D5BD]"></form>
+        <form id="filterPanel" role="search" class="hidden border-t border-sand-line"></form>
 
         <ul id="filterChips" aria-label="Active filters"
             class="mx-auto hidden max-w-[1440px] flex-wrap gap-2 px-4 pb-5 sm:px-6 lg:px-8"></ul>

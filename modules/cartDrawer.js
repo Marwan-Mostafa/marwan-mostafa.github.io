@@ -20,7 +20,7 @@ function renderItem(item, index) {
 
             <div class="min-w-0 flex-1">
                 <h3 class="font-medium">${escapeHtml(item.name)}</h3>
-                <p class="text-sm text-gray-600">
+                <p class="text-sm text-muted">
                     ${variant}${item.quantity} × ${formatPrice(item.price)}
                 </p>
             </div>
@@ -28,7 +28,7 @@ function renderItem(item, index) {
             <button type="button" data-remove-line="${index}"
                 aria-label="Remove ${escapeHtml(item.name)} from cart"
                 class="flex size-11 shrink-0 cursor-pointer items-center justify-center rounded-full
-                       text-gray-600 transition-colors hover:bg-red-50 hover:text-red-600">
+                       text-muted transition-colors hover:bg-danger-soft hover:text-danger">
                 <i class="fa-solid fa-trash" aria-hidden="true"></i>
             </button>
         </li>
@@ -40,7 +40,7 @@ function renderCartDrawer() {
 
     byId("cart-items").innerHTML = cart.length
         ? `<ul>${cart.map(renderItem).join("")}</ul>`
-        : `<p class="py-16 text-center text-gray-600">Your cart is empty.</p>`;
+        : `<p class="py-16 text-center text-muted">Your cart is empty.</p>`;
 
     byId("cart-subtotal").textContent = formatPrice(getSubtotal());
 }

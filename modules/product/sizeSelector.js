@@ -1,15 +1,15 @@
 import { productState } from "../../state/productState.js";
 
 const ACTIVE_CLASSES = [
-    "bg-[#B88E2F]",
-    "border-[#B88E2F]",
+    "bg-brand-fill",
+    "border-brand",
     "text-white",
 ];
 
 const INACTIVE_CLASSES = [
-    "bg-white",
-    "border-[#D9D9D9]",
-    "text-[#3A3A3A]",
+    "bg-surface",
+    "border-line-strong",
+    "text-ink",
 ];
 
 export function setupSizeSelector() {

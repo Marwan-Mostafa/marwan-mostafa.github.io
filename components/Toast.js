@@ -4,18 +4,18 @@ const TOAST_ID = "app-toast";
 
 const TOAST_TYPES = {
     success: {
-        border: "border-green-500",
-        title: "text-green-700",
+        border: "border-success",
+        title: "text-success",
     },
 
     error: {
-        border: "border-red-500",
-        title: "text-red-700",
+        border: "border-danger",
+        title: "text-danger",
     },
 
     warning: {
-        border: "border-yellow-500",
-        title: "text-yellow-700",
+        border: "border-warning",
+        title: "text-warning",
     },
 };
 
@@ -43,7 +43,7 @@ function getToast() {
 
         rounded-xl
         border-l-4
-        bg-white
+        bg-surface
         shadow-xl
 
         p-5
@@ -91,7 +91,7 @@ export function showToast({
 
         ${style.border}
 
-        bg-white
+        bg-surface
         shadow-xl
 
         p-5
@@ -107,7 +107,7 @@ export function showToast({
                 ${escapeHtml(title)}
             </h3>
 
-            <p class="text-[15px] text-[#666666] leading-6">
+            <p class="text-[15px] text-muted leading-6">
                 ${escapeHtml(message)}
             </p>
 

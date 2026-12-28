@@ -11,12 +11,12 @@ function renderStat({ label, count, icon, href, section }) {
     return `
         <li>
             <a href="${href}" ${section ? `data-section="${section}"` : ""}
-                class="flex h-full flex-col items-center gap-2 rounded-[20px] bg-[#FCF8F3] px-2 py-4 text-center
-                       transition-colors hover:bg-[#FFF3E3] sm:flex-row sm:gap-4 sm:p-5 sm:text-left">
-                <i class="${icon} text-xl text-[#8A6A1F] sm:text-2xl" aria-hidden="true"></i>
+                class="flex h-full flex-col items-center gap-2 rounded-[20px] bg-cream px-2 py-4 text-center
+                       transition-colors hover:bg-sand-strong sm:flex-row sm:gap-4 sm:p-5 sm:text-left">
+                <i class="${icon} text-xl text-brand-dark sm:text-2xl" aria-hidden="true"></i>
                 <span>
-                    <span class="block text-2xl font-semibold text-[#3A3A3A]">${count}</span>
-                    <span class="block text-sm text-[#666666]">${label}</span>
+                    <span class="block text-2xl font-semibold text-ink">${count}</span>
+                    <span class="block text-sm text-muted">${label}</span>
                 </span>
             </a>
         </li>
@@ -37,7 +37,7 @@ function renderPhotos(items) {
                 </li>
             `).join("")}
             ${hidden > 0 ? `
-                <li class="flex size-16 items-center justify-center rounded-lg bg-[#FCF8F3] text-[#666666] sm:size-20">
+                <li class="flex size-16 items-center justify-center rounded-lg bg-cream text-muted sm:size-20">
                     +${hidden}<span class="sr-only"> more</span>
                 </li>
             ` : ""}
@@ -49,7 +49,7 @@ function renderPanel({ title, section, linkLabel, body }) {
     return `
         <section class="${CARD}" aria-labelledby="overview-${section}">
             <div class="mb-4 flex flex-wrap items-center justify-between gap-x-4">
-                <h3 id="overview-${section}" class="text-xl font-semibold text-[#3A3A3A]">${title}</h3>
+                <h3 id="overview-${section}" class="text-xl font-semibold text-ink">${title}</h3>
                 <a href="${getSectionUrl(section)}" data-section="${section}" class="${TEXT_LINK}">${linkLabel}</a>
             </div>
             ${body}
@@ -65,10 +65,10 @@ function renderLatestOrder(order) {
         body: `
             <div class="mb-5 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
                 <p>
-                    <span class="block font-medium text-[#3A3A3A]">${escapeHtml(order.number)}</span>
-                    <span class="text-sm text-[#666666]">${formatOrderDate(order)} · ${formatItemCount(order)}</span>
+                    <span class="block font-medium text-ink">${escapeHtml(order.number)}</span>
+                    <span class="text-sm text-muted">${formatOrderDate(order)} · ${formatItemCount(order)}</span>
                 </p>
-                <p class="font-semibold text-[#3A3A3A]">${formatPrice(order.total)}</p>
+                <p class="font-semibold text-ink">${formatPrice(order.total)}</p>
             </div>
             ${renderPhotos(order.items)}
         `,
@@ -91,12 +91,12 @@ export function OverviewSection({ profile, orders, wishlist, cartCount }) {
                 <h2 id="section-title" tabindex="-1" class="${HEADING} break-words">
                     ${firstName ? `Welcome back, ${escapeHtml(firstName)}` : "Welcome"}
                 </h2>
-                <p class="mt-2 leading-7 text-[#666666]">
+                <p class="mt-2 leading-7 text-muted">
                     ${firstName
                         ? "Here is what is happening with your orders and saved products."
                         : `Your orders and saved products are kept on this device.
                            <a href="${getSectionUrl("profile")}" data-section="profile"
-                               class="font-medium text-[#8A6A1F] underline underline-offset-4">Add your name</a>`}
+                               class="font-medium text-brand-dark underline underline-offset-4">Add your name</a>`}
                 </p>
                 <ul class="mt-6 grid grid-cols-3 gap-2 sm:gap-4">
                     ${stats.map((stat) => renderStat({ href: getSectionUrl(stat.section), ...stat })).join("")}

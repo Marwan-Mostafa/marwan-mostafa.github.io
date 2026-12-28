@@ -30,13 +30,13 @@ const TITLE_CLASS = `
 text-[30px]
 font-medium
 leading-tight
-text-[#3A3A3A]
+text-ink
 `;
 
 const EXCERPT_CLASS = `
 text-[15px]
 leading-7
-text-[#666666]
+text-muted
 `;
 
 const LINK_CLASS = `
@@ -47,19 +47,19 @@ gap-2
 w-fit
 text-[16px]
 font-medium
-text-black
+text-ink-strong
 transition-all
 duration-300
-hover:text-[#B88E2F]
+hover:text-brand
 `;
 
 const UNDERLINE_CLASS = `
 w-full
 h-[2px]
-bg-black
+bg-ink-strong
 transition-all
 duration-300
-group-hover:bg-[#B88E2F]
+group-hover:bg-brand-fill
 `;
 
 export function BlogCard(post) {

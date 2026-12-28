@@ -7,7 +7,7 @@ gap-9
 const TITLE_CLASS = `
 text-[24px]
 font-medium
-text-[#000000]
+text-ink-strong
 `;
 
 const LIST_CLASS = `
@@ -50,16 +50,16 @@ min-w-0
 const POST_TITLE_CLASS = `
 text-[14px]
 leading-5
-text-[#3A3A3A]
+text-ink
 transition-colors
 duration-300
-hover:text-[#B88E2F]
+hover:text-brand
 line-clamp-2
 `;
 
 const DATE_CLASS = `
 text-[12px]
-text-[#666666]
+text-muted
 `;
 
 function RecentPostItem(post) {

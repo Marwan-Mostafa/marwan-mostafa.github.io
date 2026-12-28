@@ -29,7 +29,7 @@ const TITLE_CLASS = `
 text-[28px]
 sm:text-[36px]
 font-semibold
-text-[#3A3A3A]
+text-ink
 `;
 
 const DESCRIPTION_CLASS = `
@@ -38,7 +38,7 @@ mt-3
 text-[16px]
 leading-7
 
-text-[#666666]
+text-muted
 `;
 
 const CONTENT_CLASS = `

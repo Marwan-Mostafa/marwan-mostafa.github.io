@@ -56,7 +56,7 @@ function renderOldPrice(oldPrice, price) {
   if (!oldPrice || oldPrice <= price) return "";
 
   return `
-        <span class="text-xs sm:text-sm min-[1400px]:text-base text-[#B0B0B0] line-through">
+        <span class="text-xs sm:text-sm min-[1400px]:text-base text-faint line-through">
             ${formatPrice(oldPrice)}
         </span>
     `;
@@ -118,8 +118,8 @@ function renderQuickActions({
 
       <button
       type="button"
-      class="add-to-cart-btn w-[202px] max-w-[85%] h-12 bg-white text-base font-semibold text-(--primary)
-      cursor-pointer transition-colors hover:bg-(--primary) hover:text-white"
+      class="add-to-cart-btn w-[202px] max-w-[85%] h-12 bg-surface text-base font-semibold text-brand
+      cursor-pointer transition-colors hover:bg-brand-fill hover:text-white"
       aria-label="Add ${safeName} to cart"
       data-action="${PRODUCT_ACTIONS.addToCart}"
       data-id="${safeId}">
@@ -171,7 +171,7 @@ function renderProductInfo({
   return `
       <div class="flex-1 px-3 pt-3 pb-4 sm:px-4 sm:pt-4 lg:pb-7">
 
-        <h3 class="font-semibold text-base sm:text-xl xl:text-2xl leading-tight text-[#3A3A3A]">
+        <h3 class="font-semibold text-base sm:text-xl xl:text-2xl leading-tight text-ink">
         <a
             href="${productUrl}"
             class="product-link after:absolute after:inset-0"
@@ -181,13 +181,13 @@ function renderProductInfo({
         </a>
         </h3>
 
-        <p class="mt-2 text-xs sm:text-sm xl:text-base font-medium text-[#898989]">
+        <p class="mt-2 text-xs sm:text-sm xl:text-base font-medium text-faint">
         ${safeCategory}
         </p>
 
         <div class="mt-2 flex flex-wrap items-baseline gap-x-3 min-[1400px]:gap-x-4">
 
-        <span class="font-semibold text-sm sm:text-lg min-[1400px]:text-xl text-[#3A3A3A]">
+        <span class="font-semibold text-sm sm:text-lg min-[1400px]:text-xl text-ink">
         ${formattedPrice}
         </span>
 
@@ -223,7 +223,7 @@ export function renderProductCard(product) {
 
   return `
       <article
-      class="group product-card relative flex flex-col overflow-hidden bg-[#F4F5F7]"
+      class="group product-card relative flex flex-col overflow-hidden bg-subtle"
       data-id="${safeId}">
 
       <div class="product-media">

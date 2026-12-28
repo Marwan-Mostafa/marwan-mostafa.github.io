@@ -7,29 +7,29 @@ gap-3
 const LABEL_CLASS = `
 text-[16px]
 font-medium
-text-[#3A3A3A]
+text-ink
 select-none
 `;
 
 const CONTROL_BASE_CLASS = `
 w-full
 px-7
-bg-white
+bg-surface
 border
-border-[#D9D9D9]
+border-line-strong
 rounded-[10px]
 text-[16px]
-text-[#3A3A3A]
-placeholder:text-[#9F9F9F]
+text-ink
+placeholder:text-faint
 outline-none
 transition-all
 duration-300
 
-hover:border-[#B88E2F]
+hover:border-brand
 
-focus:border-[#B88E2F]
+focus:border-brand
 focus:ring-4
-focus:ring-[#B88E2F]/10
+focus:ring-brand/10
 `;
 
 const INPUT_CLASS = `
@@ -48,7 +48,7 @@ const ERROR_CLASS = `
 hidden
 text-[13px]
 font-medium
-text-red-500
+text-danger
 `;
 
 function buildCommonAttributes({
@@ -163,7 +163,7 @@ export function ContactField({
         ${required
             ? `
 <span
-    class="text-red-500"
+    class="text-danger"
     aria-hidden="true">
     *
 </span>

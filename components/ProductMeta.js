@@ -17,21 +17,21 @@ export function ProductMeta(product) {
     : product.tags || product.category;
 
   return `
-    <div class="pt-10 mt-10 border-t border-[#D9D9D9]">
+    <div class="pt-10 mt-10 border-t border-line-strong">
 
       <div class="space-y-4 text-sm">
 
         <div class="grid grid-cols-[90px_20px_1fr] items-center">
 
-          <span class="text-[#666666]">
+          <span class="text-muted">
             SKU
           </span>
 
-          <span class="text-[#666666]">
+          <span class="text-muted">
             :
           </span>
 
-          <span class="text-[#666666] font-medium">
+          <span class="text-muted font-medium">
             ${product.sku ?? `SKU-${product.id}`}
           </span>
 
@@ -39,15 +39,15 @@ export function ProductMeta(product) {
 
         <div class="grid grid-cols-[90px_20px_1fr] items-center">
 
-          <span class="text-[#666666]">
+          <span class="text-muted">
             Category
           </span>
 
-          <span class="text-[#666666]">
+          <span class="text-muted">
             :
           </span>
 
-          <span class="text-[#666666]">
+          <span class="text-muted">
             ${product.category}
           </span>
 
@@ -55,15 +55,15 @@ export function ProductMeta(product) {
 
         <div class="grid grid-cols-[90px_20px_1fr] items-center">
 
-          <span class="text-[#666666]">
+          <span class="text-muted">
             Tags
           </span>
 
-          <span class="text-[#666666]">
+          <span class="text-muted">
             :
           </span>
 
-          <span class="text-[#666666]">
+          <span class="text-muted">
             ${tags}
           </span>
 
@@ -71,22 +71,22 @@ export function ProductMeta(product) {
 
         <div class="grid grid-cols-[90px_20px_1fr] items-center">
 
-          <span class="text-[#666666]">
+          <span class="text-muted">
             Share
           </span>
 
-          <span class="text-[#666666]">
+          <span class="text-muted">
             :
           </span>
 
-          <div class="flex items-center gap-2 -ml-2 text-lg text-[#666666]">
+          <div class="flex items-center gap-2 -ml-2 text-lg text-muted">
 
             <a
               href="${shareLinks.facebook}"
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Share on Facebook"
-              class="grid size-9 place-items-center transition hover:text-[#B88E2F]">
+              class="grid size-9 place-items-center transition hover:text-brand">
 
               <i class="fa-brands fa-facebook-f"></i>
 
@@ -97,7 +97,7 @@ export function ProductMeta(product) {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Share on LinkedIn"
-              class="grid size-9 place-items-center transition hover:text-[#B88E2F]">
+              class="grid size-9 place-items-center transition hover:text-brand">
 
               <i class="fa-brands fa-linkedin-in"></i>
 
@@ -108,7 +108,7 @@ export function ProductMeta(product) {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Share on X"
-              class="grid size-9 place-items-center transition hover:text-[#B88E2F]">
+              class="grid size-9 place-items-center transition hover:text-brand">
 
               <i class="fa-brands fa-x-twitter"></i>
 

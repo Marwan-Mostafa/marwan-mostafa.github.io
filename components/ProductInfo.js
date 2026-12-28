@@ -22,7 +22,7 @@ export function ProductInfo(product) {
 
         <h1
           id="product-name"
-          class="font-montserrat text-4xl font-semibold text-dark">
+          class="font-montserrat text-4xl font-semibold text-ink">
 
           ${product.name}
 
@@ -32,7 +32,7 @@ export function ProductInfo(product) {
 
           <p
             id="product-price"
-            class="text-2xl font-semibold text-[#B88E2F]">
+            class="text-2xl font-semibold text-brand">
 
             ${formatPrice(product.price)}
 
@@ -40,7 +40,7 @@ export function ProductInfo(product) {
 
           ${hasDiscount
       ? `
-            <span class="text-base sm:text-lg text-gray-400 line-through">
+            <span class="text-base sm:text-lg text-faint line-through">
 
               ${formatPrice(product.oldPrice)}
 
@@ -82,9 +82,9 @@ export function ProductInfo(product) {
 
         </div>
 
-        <span class="text-gray-300">|</span>
+        <span class="text-line-strong">|</span>
 
-        <span class="text-sm text-gray-500">
+        <span class="text-sm text-muted">
 
           ${rating} (${reviews} Reviews)
 
@@ -94,7 +94,7 @@ export function ProductInfo(product) {
 
       <!-- Description -->
 
-      <p class="text-[#6F6F6F] leading-7">
+      <p class="text-muted leading-7">
 
         ${product.description ??
     "Premium quality furniture crafted with modern design and long-lasting materials."
@@ -112,7 +112,7 @@ export function ProductInfo(product) {
 
         </span>
 
-        <span class="${inStock ? "text-green-600" : "text-red-500"
+        <span class="${inStock ? "text-success" : "text-danger"
     } font-semibold">
 
           ${inStock ? "In Stock" : "Out Of Stock"}
@@ -125,7 +125,7 @@ export function ProductInfo(product) {
 
       <div>
 
-        <h4 class="text-sm text-gray-500 mb-3">
+        <h4 class="text-sm text-muted mb-3">
 
           Size
 
@@ -139,7 +139,7 @@ export function ProductInfo(product) {
 
       <div>
 
-        <h4 class="text-sm text-gray-500 mb-3">
+        <h4 class="text-sm text-muted mb-3">
 
           Color
 
@@ -156,13 +156,13 @@ export function ProductInfo(product) {
         <!-- Quantity -->
 
         <div
-          class="flex items-center border rounded-xl overflow-hidden border-gray-300">
+          class="flex items-center border rounded-xl overflow-hidden border-line-strong">
 
           <button
             id="decrease-qty"
             type="button"
             aria-label="Decrease quantity"
-            class="w-12 h-12 hover:bg-gray-100 transition cursor-pointer">
+            class="w-12 h-12 hover:bg-subtle transition cursor-pointer">
             −
           </button>
 
@@ -177,7 +177,7 @@ export function ProductInfo(product) {
             id="increase-qty"
             type="button"
             aria-label="Increase quantity"
-            class="w-12 h-12 hover:bg-gray-100 transition cursor-pointer">
+            class="w-12 h-12 hover:bg-subtle transition cursor-pointer">
             +
           </button>
 
@@ -187,7 +187,7 @@ export function ProductInfo(product) {
 
         <button
           id="add-to-cart-btn"
-          class="flex-1 sm:flex-none px-4 sm:px-8 h-12 rounded-xl border border-gray-300 hover:border-[#B88E2F] hover:bg-[#B88E2F] hover:text-white cursor-pointer transition">
+          class="flex-1 sm:flex-none px-4 sm:px-8 h-12 rounded-xl border border-line-strong hover:border-brand hover:bg-brand-fill hover:text-white cursor-pointer transition">
 
           Add To Cart
 
@@ -197,7 +197,7 @@ export function ProductInfo(product) {
 
         <button
           id="compare-btn"
-          class="w-full sm:w-auto px-8 h-12 rounded-xl border border-gray-300 hover:border-[#B88E2F] hover:text-[#B88E2F] cursor-pointer transition">
+          class="w-full sm:w-auto px-8 h-12 rounded-xl border border-line-strong hover:border-brand hover:text-brand cursor-pointer transition">
           + Compare
         </button>
       </div>

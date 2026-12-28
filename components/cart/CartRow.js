@@ -11,13 +11,13 @@ gap-x-4
 gap-y-2
 py-6
 border-b
-border-[#F0F0F0]
+border-line
 `;
 
 const IMAGE_WRAPPER_CLASS = `
 w-24
 h-24
-bg-[#F9F1E7]
+bg-sand
 rounded-xl
 flex
 items-center
@@ -30,15 +30,15 @@ cart-quantity
 w-[72px]
 h-12
 border
-border-[#D9D9D9]
+border-line-strong
 rounded-md
 text-center
 outline-none
 transition-all
 duration-300
-focus:border-[#B88E2F]
+focus:border-brand
 focus:ring-2
-focus:ring-[#B88E2F]/20
+focus:ring-brand/20
 `;
 
 const REMOVE_BUTTON_CLASS = `
@@ -47,8 +47,8 @@ group
 flex
 items-center
 justify-center
-text-[#B88E2F]
-hover:text-red-500
+text-brand
+hover:text-danger
 transition-all
 duration-300
 cursor-pointer
@@ -58,10 +58,10 @@ function renderVariant(size, color) {
     if (!size && !color) return "";
 
     return `
-        <p class="mt-1 flex items-center gap-2 text-sm text-[#666666]">
+        <p class="mt-1 flex items-center gap-2 text-sm text-muted">
             ${size ? `<span>Size: ${escapeHtml(size)}</span>` : ""}
             ${color ? `
-                <span class="inline-block size-4 rounded-full border border-[#D9D9D9]"
+                <span class="inline-block size-4 rounded-full border border-line-strong"
                     style="background-color:${escapeHtml(color)}"
                     role="img"
                     aria-label="Selected colour"></span>
@@ -102,13 +102,13 @@ export function CartRow({
 
             <div>
                 <h3
-                    class="text-[#3A3A3A] font-medium leading-6 line-clamp-2">
+                    class="text-ink font-medium leading-6 line-clamp-2">
                     ${escapeHtml(name)}
                 </h3>
                 ${renderVariant(size, color)}
             </div>
 
-            <p class="col-start-2 text-[#666666] md:col-start-auto">
+            <p class="col-start-2 text-muted md:col-start-auto">
                 ${formatPrice(safePrice)}
             </p>
 
@@ -123,7 +123,7 @@ export function CartRow({
                 aria-label="Quantity for ${escapeHtml(name)}"
             >
 
-            <p class="col-start-2 font-medium text-[#3A3A3A] md:col-start-auto">
+            <p class="col-start-2 font-medium text-ink md:col-start-auto">
                 ${formatPrice(subtotal)}
             </p>
 

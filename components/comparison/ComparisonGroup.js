@@ -36,14 +36,14 @@ function renderGroupHeader(title) {
         pt-12
         pb-6
         border-b
-        border-[#D9D9D9]
+        border-line-strong
       ">
 
       <h2
         class="
           text-3xl
           font-semibold
-          text-[#000]
+          text-ink-strong
         ">
 
         ${title}

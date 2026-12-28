@@ -12,14 +12,14 @@ export function ProductAdditionalInfo(product) {
         <tr class="border-b">
 
           <td
-            class="py-3 px-4 font-medium capitalize text-[#3A3A3A]">
+            class="py-3 px-4 font-medium capitalize text-ink">
 
             ${key.replace(/([A-Z])/g, " $1")}
 
           </td>
 
           <td
-            class="py-3 px-4 text-[#666666]">
+            class="py-3 px-4 text-muted">
 
             ${value}
 
@@ -40,7 +40,7 @@ export function ProductAdditionalInfo(product) {
 
         <thead>
 
-          <tr class="bg-[#F9F1E7]">
+          <tr class="bg-sand">
 
             <th class="text-left px-4 py-4">
 

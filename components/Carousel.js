@@ -24,8 +24,8 @@ export function renderCarousel({ id, slides, ariaLabel }) {
         <button
           type="button"
           class="carousel-dot size-6 p-[7px] bg-clip-content rounded-full cursor-pointer transition-colors duration-300
-                 ${index === 0 ? 'bg-(--primary)' : 'bg-gray-300 hover:bg-gray-400'}
-                 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--primary) focus-visible:ring-offset-2"
+                 ${index === 0 ? 'bg-brand-fill' : 'bg-line-strong hover:bg-faint'}
+                 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2"
           aria-label="Go to slide ${index + 1}"
           aria-current="${index === 0 ? 'true' : 'false'}"
           data-slide-index="${index}"
@@ -51,8 +51,8 @@ export function renderCarousel({ id, slides, ariaLabel }) {
         <button
           type="button"
           class="carousel-prev absolute top-1/2 left-4 -translate-y-1/2 w-10 h-10 rounded-full
-                 bg-white shadow-md flex items-center justify-center hover:bg-gray-50 transition
-                 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--primary)"
+                 bg-surface shadow-md flex items-center justify-center hover:bg-subtle transition
+                 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
           aria-label="Previous slide"
           aria-controls="${trackId}"
         >
@@ -62,8 +62,8 @@ export function renderCarousel({ id, slides, ariaLabel }) {
         <button
           type="button"
           class="carousel-next absolute top-1/2 right-4 -translate-y-1/2 w-10 h-10 rounded-full
-                 bg-white shadow-md flex items-center justify-center hover:bg-gray-50 transition
-                 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--primary)"
+                 bg-surface shadow-md flex items-center justify-center hover:bg-subtle transition
+                 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
           aria-label="Next slide"
           aria-controls="${trackId}"
         >

@@ -14,18 +14,18 @@ function renderItem(item) {
             <div class="min-w-0 flex-1 sm:flex sm:items-center sm:justify-between sm:gap-4">
                 <div>
                     <a href="/pages/singleProduct/singleProduct.html?id=${encodeURIComponent(item.id)}"
-                        class="inline-block py-0.5 font-medium text-[#3A3A3A] hover:underline">${escapeHtml(item.name)}</a>
-                    <p class="text-sm text-[#666666]">
+                        class="inline-block py-0.5 font-medium text-ink hover:underline">${escapeHtml(item.name)}</a>
+                    <p class="text-sm text-muted">
                         ${variant ? `${escapeHtml(variant)} · ` : ""}<span class="whitespace-nowrap">${item.quantity} × ${formatPrice(item.price)}</span>
                     </p>
                 </div>
-                <p class="whitespace-nowrap text-[#3A3A3A]">${formatPrice(item.price * item.quantity)}</p>
+                <p class="whitespace-nowrap text-ink">${formatPrice(item.price * item.quantity)}</p>
             </div>
         </li>
     `;
 }
 
-function renderRow(label, value, className = "text-[#666666]") {
+function renderRow(label, value, className = "text-muted") {
     return `
         <div class="flex justify-between gap-4 ${className}">
             <dt>${label}</dt>
@@ -41,30 +41,30 @@ function renderOrder(order, index) {
 
     return `
         <li>
-            <details class="group rounded-2xl border border-[#EDEDED]" ${index === 0 ? "open" : ""}>
+            <details class="group rounded-2xl border border-line" ${index === 0 ? "open" : ""}>
                 <summary class="flex cursor-pointer list-none items-center gap-3 rounded-2xl p-4 transition-colors
-                                hover:bg-[#FCF8F3] sm:gap-4 sm:p-5 [&::-webkit-details-marker]:hidden">
+                                hover:bg-cream sm:gap-4 sm:p-5 [&::-webkit-details-marker]:hidden">
                     <span class="flex min-w-0 flex-1 flex-wrap items-center justify-between gap-x-4 gap-y-1">
                         <span>
-                            <span class="block font-medium text-[#3A3A3A]">${number}</span>
-                            <span class="block text-sm text-[#666666]">
+                            <span class="block font-medium text-ink">${number}</span>
+                            <span class="block text-sm text-muted">
                                 ${formatOrderDate(order)} · ${formatItemCount(order)}
                             </span>
                         </span>
-                        <span class="whitespace-nowrap font-semibold text-[#3A3A3A]">${formatPrice(order.total)}</span>
+                        <span class="whitespace-nowrap font-semibold text-ink">${formatPrice(order.total)}</span>
                     </span>
-                    <i class="fa-solid fa-chevron-down text-sm text-[#666666] transition-transform group-open:rotate-180"
+                    <i class="fa-solid fa-chevron-down text-sm text-muted transition-transform group-open:rotate-180"
                         aria-hidden="true"></i>
                 </summary>
 
-                <div class="border-t border-[#EDEDED] p-4 sm:p-5">
-                    <ul class="divide-y divide-[#F0F0F0]">${order.items.map(renderItem).join("")}</ul>
+                <div class="border-t border-line p-4 sm:p-5">
+                    <ul class="divide-y divide-line">${order.items.map(renderItem).join("")}</ul>
 
-                    <dl class="mt-4 flex flex-col gap-2 border-t border-[#EDEDED] pt-4">
+                    <dl class="mt-4 flex flex-col gap-2 border-t border-line pt-4">
                         ${payment ? renderRow("Payment", payment) : ""}
                         ${renderRow("Subtotal", formatPrice(order.subtotal))}
                         ${renderRow("Tax", formatPrice(order.tax))}
-                        ${renderRow("Total", formatPrice(order.total), "text-lg font-semibold text-[#3A3A3A]")}
+                        ${renderRow("Total", formatPrice(order.total), "text-lg font-semibold text-ink")}
                     </dl>
 
                     <button type="button" data-reorder="${number}" aria-label="Order ${number} again"
@@ -84,7 +84,7 @@ export function OrdersSection({ orders }) {
             <h2 id="section-title" tabindex="-1" class="${HEADING}">My orders</h2>
 
             ${orders.length ? `
-                <p class="mt-2 leading-7 text-[#666666]">
+                <p class="mt-2 leading-7 text-muted">
                     This is a demo store: no payment is taken and nothing is shipped.
                 </p>
                 <ul class="mt-6 flex flex-col gap-4">${orders.map(renderOrder).join("")}</ul>

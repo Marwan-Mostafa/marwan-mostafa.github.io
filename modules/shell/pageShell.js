@@ -1,4 +1,5 @@
 import { initMobileMenu } from "../navbar/mobileMenu.js";
+import { initThemeToggle } from "../navbar/themeToggle.js";
 import { setupCartBadge } from "../navbar/cartBadge.js";
 import { setupWishlistBadge } from "../navbar/wishlistBadge.js";
 import { initNewsletterForm } from "../home/newsletterForm.js";
@@ -6,6 +7,7 @@ import { initSearch } from "../search/initSearch.js";
 
 const FEATURES = {
     mobileMenu: initMobileMenu,
+    themeToggle: initThemeToggle,
     cartBadge: setupCartBadge,
     wishlistBadge: setupWishlistBadge,
     newsletter: initNewsletterForm,

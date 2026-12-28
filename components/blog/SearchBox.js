@@ -11,18 +11,18 @@ pl-6
 pr-16
 rounded-[10px]
 border
-border-[#E5E5E5]
-bg-white
+border-line
+bg-surface
 text-[15px]
-text-[#3A3A3A]
-placeholder:text-[#9F9F9F]
+text-ink
+placeholder:text-faint
 outline-none
 transition-all
 duration-300
 
-focus:border-[#B88E2F]
+focus:border-brand
 focus:ring-4
-focus:ring-[#B88E2F]/10
+focus:ring-brand/10
 `;
 
 const BUTTON_CLASS = `
@@ -34,12 +34,12 @@ cursor-pointer
 -translate-y-1/2
 
 text-[18px]
-text-[#3A3A3A]
+text-ink
 
 transition-colors
 duration-300
 
-hover:text-[#B88E2F]
+hover:text-brand
 `;
 
 export function SearchBox(search = "") {

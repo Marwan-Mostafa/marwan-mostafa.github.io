@@ -16,7 +16,7 @@ export function setupGallery(product) {
             thumbnails.forEach((item) => {
                 const isActive = item === thumbnail;
 
-                item.classList.toggle("border-[#B88E2F]", isActive);
+                item.classList.toggle("border-brand", isActive);
                 item.classList.toggle("border-transparent", !isActive);
                 item.toggleAttribute("aria-current", isActive);
             });

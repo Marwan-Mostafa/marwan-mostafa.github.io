@@ -54,6 +54,7 @@ Furniro covers the whole shopping journey: browse, compare, add to cart, check o
 - A name, country and city that stay in the browser. Email, phone and street address are never saved
 
 **On every page**
+- Light and dark themes. The choice is remembered and applied before the page is drawn
 - Layouts for phone, tablet and desktop
 - Live cart and wishlist counters
 - Keyboard support in the menu and cart drawer, and support for reduced motion
@@ -158,6 +159,7 @@ flowchart LR
 | Profile | `state/profileState.js` | `furniro_profile` |
 | Shop filters | `state/shopState.js` | The page URL |
 | Recent searches | `state/searchHistory.js` | `furniro_searches` |
+| Theme | `state/themeState.js` | `furniro_theme` |
 
 Billing details are never saved.
 

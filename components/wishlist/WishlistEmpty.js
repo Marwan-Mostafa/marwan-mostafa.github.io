@@ -10,9 +10,9 @@ py-24
 rounded-[20px]
 
 border
-border-[#F2F2F2]
+border-line
 
-bg-[#FCFCFC]
+bg-subtle
 `;
 
 const ICON_WRAPPER_CLASS = `
@@ -25,9 +25,9 @@ justify-center
 
 rounded-full
 
-bg-[#FFF3E3]
+bg-sand-strong
 
-text-[#B88E2F]
+text-brand
 
 text-[40px]
 
@@ -37,7 +37,7 @@ mb-8
 const TITLE_CLASS = `
 text-[32px]
 font-semibold
-text-[#3A3A3A]
+text-ink
 
 mb-4
 `;
@@ -45,7 +45,7 @@ mb-4
 const DESCRIPTION_CLASS = `
 max-w-[520px]
 
-text-[#666666]
+text-muted
 
 leading-8
 
@@ -63,7 +63,7 @@ px-10
 
 rounded-[12px]
 
-bg-[#B88E2F]
+bg-brand-fill
 
 text-white
 
@@ -72,12 +72,12 @@ font-medium
 transition-all
 duration-300
 
-hover:bg-[#A67C1F]
+hover:bg-brand-fill-hover
 hover:-translate-y-[2px]
 
 focus:outline-none
 focus:ring-4
-focus:ring-[#B88E2F]/30
+focus:ring-brand/30
 `;
 
 const CONTINUE_SHOPPING_URL = "/pages/shop/shop.html";

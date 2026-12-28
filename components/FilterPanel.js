@@ -2,7 +2,7 @@ import { categories } from "../data/categories.js";
 import { colors, priceRanges, ratings } from "../data/shopFilters.js";
 
 const LABEL = "mb-2 block text-sm font-medium";
-const FIELD = "h-11 w-full rounded-md border border-gray-300 bg-white px-3";
+const FIELD = "h-11 w-full rounded-md border border-line-strong bg-surface px-3";
 
 function renderSelect({ id, label, allLabel, allValue = "all", options }) {
     return `
@@ -18,11 +18,11 @@ function renderSelect({ id, label, allLabel, allValue = "all", options }) {
 
 function renderColor({ name, hex }) {
     return `
-        <label class="flex min-h-9 cursor-pointer items-center gap-2 rounded-full border border-gray-300 bg-white
-                      pl-2 pr-4 text-sm transition-colors has-checked:border-[#8A6A1F] has-checked:bg-[#FFF3E3]
-                      has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-[#8A6A1F]">
+        <label class="flex min-h-9 cursor-pointer items-center gap-2 rounded-full border border-line-strong bg-surface
+                      pl-2 pr-4 text-sm transition-colors has-checked:border-brand-dark has-checked:bg-sand-strong
+                      has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-brand-dark">
             <input type="checkbox" name="color" value="${name}" class="sr-only">
-            <span class="size-5 rounded-full border border-gray-300" style="background-color:${hex}" aria-hidden="true"></span>
+            <span class="size-5 rounded-full border border-line-strong" style="background-color:${hex}" aria-hidden="true"></span>
             ${name}
         </label>
     `;
@@ -65,7 +65,7 @@ export function renderFilterPanel() {
 
             <div class="flex flex-wrap items-center gap-x-6 gap-y-2 sm:col-span-2 lg:col-span-1 lg:self-end lg:justify-end">
                 <label class="flex min-h-11 cursor-pointer items-center gap-3 font-medium">
-                    <input id="saleFilter" type="checkbox" class="size-5 cursor-pointer accent-[#8A6A1F]">
+                    <input id="saleFilter" type="checkbox" class="size-5 cursor-pointer accent-brand-dark">
                     On sale only
                 </label>
                 <button id="clearFilters" type="button" class="min-h-11 cursor-pointer font-medium underline">

@@ -2,7 +2,7 @@ import { productState } from "../../state/productState.js";
 
 const ACTIVE_CLASSES = [
   "ring-2",
-  "ring-[#B88E2F]",
+  "ring-brand",
   "ring-offset-2",
   "scale-110",
 ];

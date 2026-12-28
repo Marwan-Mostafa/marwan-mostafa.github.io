@@ -11,7 +11,7 @@ const ICON_CLASS = `
 fa-solid
 fa-cart-shopping
 text-6xl
-text-[#D9D9D9]
+text-line-strong
 `
 
 const BUTTON_CLASS = `
@@ -22,13 +22,13 @@ mt-8
 px-8
 py-4
 border
-border-[#3A3A3A]
+border-ink
 rounded-[15px]
 font-medium
 transition-all
 duration-300
-hover:bg-[#B88E2F]
-hover:border-[#B88E2F]
+hover:bg-brand-fill
+hover:border-brand
 hover:text-white
 `
 
@@ -45,11 +45,11 @@ export function EmptyCart() {
             </i>
 
             <h2 id="empty-cart-title"
-                class="mt-8 text-3xl font-semibold text-[#3A3A3A]">
+                class="mt-8 text-3xl font-semibold text-ink">
                 Your Cart is Empty
             </h2>
 
-            <p class="mt-3 max-w-md text-[#666666] leading-7">
+            <p class="mt-3 max-w-md text-muted leading-7">
                 Looks like you haven't added any products to your shopping cart yet.
             </p>
 

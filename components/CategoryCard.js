@@ -11,7 +11,7 @@ export function renderCategoryCard({ id, label, image }) {
           class="w-full aspect-[381/480] object-cover group-hover:scale-105 transition duration-700"
         />
       </div>
-      <p class="mt-4 sm:mt-7 text-base sm:text-2xl font-semibold text-[#333333] group-hover:text-(--primary) transition-colors">
+      <p class="mt-4 sm:mt-7 text-base sm:text-2xl font-semibold text-ink group-hover:text-brand transition-colors">
         ${label}
       </p>
     </a>
