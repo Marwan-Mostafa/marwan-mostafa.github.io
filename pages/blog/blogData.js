@@ -13,7 +13,7 @@ const BLOG_POSTS = [
 
         category: "Wood",
 
-        image: "/assets/images/blog-1.svg",
+        image: "/assets/images/blog-1.webp",
 
         excerpt:
             "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Mus mauris vitae ultricies leo integer malesuada nunc. In nulla posuere sollicitudin aliquam ultrices.",
@@ -34,7 +34,7 @@ const BLOG_POSTS = [
 
         category: "Handmade",
 
-        image: "/assets/images/blog-2.svg",
+        image: "/assets/images/blog-2.webp",
 
         excerpt:
             "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Mus mauris vitae ultricies leo integer malesuada nunc. In nulla posuere sollicitudin aliquam ultrices.",
@@ -49,7 +49,7 @@ const BLOG_POSTS = [
         author: "Admin",
         date: "14 Oct 2022",
         category: "Wood",
-        image: "/assets/images/blog-3.svg",
+        image: "/assets/images/blog-3.webp",
         excerpt:
             "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Mus mauris vitae ultricies leo integer malesuada nunc. In nulla posuere sollicitudin aliquam ultrices.",
 

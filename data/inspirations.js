@@ -6,12 +6,12 @@ export const inspirationSlides = [
     },
     {
         id: 'dining-room',
-        image: '/assets/images/dining.svg',
+        image: '/assets/images/dining.webp',
         caption: null,
     },
     {
         id: 'living-room',
-        image: '/assets/images/livingRoom.svg',
+        image: '/assets/images/livingRoom.webp',
         caption: null,
     },
 ];
