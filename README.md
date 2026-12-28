@@ -25,6 +25,7 @@ Furniro covers the whole shopping journey: browse, compare, add to cart, check o
 - [How it works](#how-it-works)
 - [Known limits](#known-limits)
 - [Roadmap](#roadmap)
+- [License](#license)
 - [Author](#author)
 
 ## Features
@@ -132,15 +133,17 @@ Billing details are never saved.
 - The catalogue has 8 designs, repeated to make 100 products.
 - The profile is sample data, and there is no sign-in.
 - The contact and newsletter forms check the input but do not send it.
-- The images total about 49 MB, so the first visit is slow on a weak connection.
 - Tailwind CSS runs in the browser, which suits development more than production.
 
 ## Roadmap
 
-- [ ] Compress the images and convert them to WebP
 - [ ] Build Tailwind CSS ahead of time
 - [ ] Add automated tests for cart, checkout and shop filters
 - [ ] Add a product API, sign-in and real payments
+
+## License
+
+Released under the [MIT License](LICENSE).
 
 ## Author
 

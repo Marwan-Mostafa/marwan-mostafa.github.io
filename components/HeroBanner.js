@@ -2,7 +2,7 @@ export function renderHeroBanner() {
     return `
     <section class="relative w-full " aria-label="Featured collection">
       <img
-        src="../../assets/images/banner.png"
+        src="../../assets/images/banner.webp"
         alt=""
         class="w-full h-[500px] md:h-[700px] object-cover"
       />

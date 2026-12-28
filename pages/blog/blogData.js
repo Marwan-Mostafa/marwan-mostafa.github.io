@@ -13,7 +13,7 @@ const BLOG_POSTS = [
 
         category: "Wood",
 
-        image: "/assets/images/blog-1.svg",
+        image: "/assets/images/blog-1.webp",
 
         excerpt:
             "Younger homes mix old and new. Start with one solid wooden piece, keep the colours calm, and let a single bold item stand out in each room.",
@@ -34,7 +34,7 @@ const BLOG_POSTS = [
 
         category: "Handmade",
 
-        image: "/assets/images/blog-2.svg",
+        image: "/assets/images/blog-2.webp",
 
         excerpt:
             "You do not need new furniture to change a room. Move the seating towards the light, layer two textiles, and give every shelf some empty space.",
@@ -49,7 +49,7 @@ const BLOG_POSTS = [
         author: "Admin",
         date: "14 Oct 2022",
         category: "Wood",
-        image: "/assets/images/blog-3.svg",
+        image: "/assets/images/blog-3.webp",
         excerpt:
             "A handmade chair takes days, not minutes. Here is what to look for in the joints, the finish and the grain before you choose one.",
 
