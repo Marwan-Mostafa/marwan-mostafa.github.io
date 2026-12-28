@@ -18,7 +18,8 @@ lg:gap-8
 `;
 
 const TITLE_CLASS = `
-text-[36px]
+text-[28px]
+sm:text-[36px]
 font-bold
 text-[#3A3A3A]
 `;
@@ -26,7 +27,7 @@ text-[#3A3A3A]
 const TWO_COLUMNS_CLASS = `
 grid
 grid-cols-1
-lg:grid-cols-2
+sm:grid-cols-2
 gap-6
 `;
 

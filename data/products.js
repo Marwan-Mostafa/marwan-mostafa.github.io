@@ -249,6 +249,7 @@ const baseProducts = [
   {
     id: 4,
     name: "Respira",
+    isNew: true,
     category: "Outdoor Table",
     room: "dining",
     price: 850000,
@@ -401,6 +402,7 @@ const baseProducts = [
   {
     id: 6,
     name: "Muggo",
+    isNew: true,
     category: "Ceramic Mug",
     room: "dining",
     price: 150000,

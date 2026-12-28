@@ -5,13 +5,14 @@ import { isInWishlist } from "../state/wishlistState.js";
 const SINGLE_PRODUCT_PAGE_PATH = "../singleProduct/singleProduct.html";
 
 const ACTION_BUTTON_CLASS = `
+quick-action
+inline-flex
+items-center
+gap-1
 min-h-11
 cursor-pointer
 hover:text-[#F3D38A]
-transition
-duration-300
-hover:-translate-y-1
-active:scale-90
+transition-colors
 `;
 
 const ACTION_LABELS = {
@@ -36,17 +37,17 @@ function buildSingleProductUrl(id) {
   return `${SINGLE_PRODUCT_PAGE_PATH}?id=${encodeURIComponent(id)}`;
 }
 
-function renderDiscountBadge(discount) {
-  if (!discount) return "";
+function renderBadge({ discount, isNew }) {
+  if (!discount && !isNew) return "";
 
-  const safeDiscount = escapeHtml(discount);
+  const label = discount ? escapeHtml(discount) : "New";
+  const color = discount ? "bg-[#E97171]" : "bg-[#2EC1AC]";
 
   return `
-        <div
-            class="absolute top-3 right-3 bg-[#C24141] text-white text-md min-w-[48px] px-1 p-3 font-semibold rounded-full"
-            aria-label="${safeDiscount} off">
-            ${safeDiscount}
-        </div>
+        <span
+            class="absolute top-3 right-3 lg:top-6 lg:right-6 flex items-center justify-center size-10 lg:size-12 rounded-full ${color} text-white text-xs lg:text-sm font-medium">
+            ${label}${discount ? '<span class="sr-only"> off</span>' : ""}
+        </span>
     `;
 }
 
@@ -55,7 +56,7 @@ function renderOldPrice(oldPrice, price) {
   if (!oldPrice || oldPrice <= price) return "";
 
   return `
-        <span class="text-gray-500 line-through text-sm">
+        <span class="text-xs sm:text-sm min-[1400px]:text-base text-[#B0B0B0] line-through">
             ${formatPrice(oldPrice)}
         </span>
     `;
@@ -81,33 +82,24 @@ function renderActionButton({
             ${ariaPressed}
         >
             <i class="${icon}" aria-hidden="true"></i>
-           ${ACTION_LABELS[action]}
+            <span class="action-label">${ACTION_LABELS[action]}</span>
 
         </button>
     `;
 }
 
-function renderProductMedia({ safeId, safeName, safeImage, productUrl, discount }) {
+function renderProductMedia({ safeName, safeImage, discount, isNew }) {
   return `
-      <a
-      href="${productUrl}"
-      class="block cursor-pointer"
-      data-action="${PRODUCT_ACTIONS.viewProduct}"
-      data-id="${safeId}"
-      aria-label="View ${safeName}">
+      <div class="relative overflow-hidden">
+        <img
+        src="${safeImage}"
+        alt="${safeName}"
+        loading="lazy"
+        decoding="async"
+        class="w-full aspect-[285/301] object-cover"/>
 
-      <img
-      src="${safeImage}"
-      alt="${safeName}"
-      loading="lazy"
-      decoding="async"
-      class="w-full aspect-square object-cover group-hover:scale-110 transition duration-700 pointer-events-none"/>
-
-      <div class="absolute inset-0 bg-black/0 group-hover:bg-black/40 transition"></div>
-
-      </a>
-
-      ${renderDiscountBadge(discount)}
+        ${renderBadge({ discount, isNew })}
+      </div>
   `;
 }
 
@@ -121,20 +113,21 @@ function renderQuickActions({
   wishlistActive,
 }) {
   return `
-      <div class="quick-actions absolute inset-0 flex flex-col items-center justify-center opacity-0 pointer-events-none group-hover:opacity-100 group-hover:pointer-events-auto group-focus-within:opacity-100 group-focus-within:pointer-events-auto transition">
+      <div class="quick-actions absolute inset-0 z-10 flex flex-col items-center justify-center gap-3 bg-[#3A3A3A]/72 opacity-0 pointer-events-none group-hover:opacity-100 group-focus-within:opacity-100 transition-opacity duration-300">
 
       <button
       type="button"
-      class="add-to-cart-btn bg-white px-10 py-3 text-sm font-semibold text-[#8A6A1F]
-      cursor-pointer duration-300 transition hover:shadow-black/20 hover:-translate-y-1 active:scale-90"
+      class="add-to-cart-btn w-[202px] max-w-[85%] h-12 bg-white text-base font-semibold text-(--primary)
+      cursor-pointer transition-colors hover:bg-(--primary) hover:text-white"
       aria-label="Add ${safeName} to cart"
       data-action="${PRODUCT_ACTIONS.addToCart}"
       data-id="${safeId}">
 
-      Add to cart
+      <i class="touch-icon fa-solid fa-cart-plus" aria-hidden="true"></i>
+      <span class="action-label">Add to cart</span>
       </button>
 
-      <div class="mt-2 flex flex-wrap justify-center gap-x-4 text-white text-sm font-semibold">
+      <div class="quick-links flex flex-wrap justify-center gap-x-4 text-white text-sm font-semibold">
 
       ${renderActionButton({
     action: "share",
@@ -175,25 +168,25 @@ function renderProductInfo({
   price,
 }) {
   return `
-      <div class="p-4 bg-gray-50">
+      <div class="flex-1 px-3 pt-3 pb-4 sm:px-4 sm:pt-4 lg:pb-7">
 
-        <h3 class="font-semibold text-lg">
+        <h3 class="font-semibold text-base sm:text-xl xl:text-2xl leading-tight text-[#3A3A3A]">
         <a
             href="${productUrl}"
-            class="hover:text-(--primary) transition-colors"
+            class="after:absolute after:inset-0"
             data-action="${PRODUCT_ACTIONS.viewProduct}"
             data-id="${safeId}">
         ${safeName}
         </a>
         </h3>
 
-        <p class="text-sm text-gray-500 font-semibold">
+        <p class="mt-2 text-xs sm:text-sm xl:text-base font-medium text-[#898989]">
         ${safeCategory}
         </p>
 
-        <div class="mt-3 flex items-center gap-3">
+        <div class="mt-2 flex flex-wrap items-baseline gap-x-3 min-[1400px]:gap-x-4">
 
-        <span class="font-bold text-lg text-gray-900">
+        <span class="font-semibold text-sm sm:text-lg min-[1400px]:text-xl text-[#3A3A3A]">
         ${formattedPrice}
         </span>
 
@@ -207,7 +200,7 @@ function renderProductInfo({
 
 
 export function renderProductCard(product) {
-  const { id, name, image, category, price, oldPrice, discount } = product;
+  const { id, name, image, category, price, oldPrice, discount, isNew } = product;
 
   const safeId = escapeHtml(id);
   const safeName = escapeHtml(name);
@@ -229,12 +222,12 @@ export function renderProductCard(product) {
 
   return `
       <article
-      class="group product-card bg-white shadow-sm hover:shadow-xl transition duration-500 overflow-hidden"
+      class="group product-card relative flex flex-col overflow-hidden bg-[#F4F5F7]"
       data-id="${safeId}">
 
-      <div class="relative overflow-hidden">
+      <div class="product-media">
 
-      ${renderProductMedia({ safeId, safeName, safeImage, productUrl, discount })}
+      ${renderProductMedia({ safeName, safeImage, discount, isNew })}
 
       ${renderQuickActions({
     id,

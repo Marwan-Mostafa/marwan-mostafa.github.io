@@ -268,7 +268,8 @@ export function renderNavbar(activePage = "home") {
         top-0
         z-50
         w-full
-        h-[100px]
+        h-[72px]
+        lg:h-[100px]
         border-b
         border-gray-100
         bg-white/95
@@ -392,7 +393,7 @@ export function renderNavbar(activePage = "home") {
           inset-x-0
           top-full
           z-40
-          h-[calc(100dvh-100px)]
+          h-[calc(100dvh-72px)]
           bg-white
           transition-opacity
           inert:invisible

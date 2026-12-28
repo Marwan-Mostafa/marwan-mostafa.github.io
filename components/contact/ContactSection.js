@@ -5,8 +5,10 @@ const SECTION_CLASS = `
 max-w-[1058px]
 mx-auto
 
-pt-24
-pb-20
+pt-12
+lg:pt-24
+pb-10
+lg:pb-20
 
 px-4
 sm:px-6
@@ -19,11 +21,13 @@ mx-auto
 
 text-center
 
-mb-20
+mb-12
+lg:mb-20
 `;
 
 const TITLE_CLASS = `
-text-[36px]
+text-[28px]
+sm:text-[36px]
 font-semibold
 text-[#3A3A3A]
 `;

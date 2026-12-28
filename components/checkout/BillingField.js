@@ -15,7 +15,8 @@ select-none
 
 const INPUT_CLASS = `
 w-full
-h-[60px]
+h-[52px]
+sm:h-[60px]
 px-5
 text-[15px]
 text-[#3A3A3A]

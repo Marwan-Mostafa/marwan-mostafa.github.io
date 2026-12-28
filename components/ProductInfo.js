@@ -184,7 +184,7 @@ export function ProductInfo(product) {
 
         <button
           id="add-to-cart-btn"
-          class="px-8 h-12 rounded-xl border border-gray-300 hover:border-[#B88E2F] hover:bg-[#B88E2F] hover:text-white cursor-pointer transition">
+          class="flex-1 sm:flex-none px-4 sm:px-8 h-12 rounded-xl border border-gray-300 hover:border-[#B88E2F] hover:bg-[#B88E2F] hover:text-white cursor-pointer transition">
 
           Add To Cart
 
@@ -194,7 +194,7 @@ export function ProductInfo(product) {
 
         <button
           id="compare-btn"
-          class="px-8 h-12 rounded-xl border border-gray-300 hover:border-[#B88E2F] hover:text-[#B88E2F] cursor-pointer transition">
+          class="w-full sm:w-auto px-8 h-12 rounded-xl border border-gray-300 hover:border-[#B88E2F] hover:text-[#B88E2F] cursor-pointer transition">
           + Compare
         </button>
       </div>

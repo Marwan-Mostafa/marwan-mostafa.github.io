@@ -6,7 +6,10 @@ const TAB_CLASS = `
 tab-btn
 relative
 pb-3
-text-lg
+flex-1
+sm:flex-none
+text-sm
+sm:text-lg
 font-medium
 text-[#666666]
 transition-all
@@ -16,13 +19,13 @@ hover:text-black
 
 export function ProductTabs(product) {
   return `
-    <section class="max-w-[1440px] mx-auto py-16">
+    <section class="max-w-[1440px] mx-auto px-4 py-10 lg:py-16">
 
-      <hr class="border-[#E8E8E8] mb-12">
+      <hr class="border-[#E8E8E8] mb-8 lg:mb-12">
 
       <div
         id="tabs"
-        class="flex justify-center flex-wrap gap-12 mb-12">
+        class="flex items-stretch justify-center gap-3 sm:gap-12 mb-8 lg:mb-12">
 
         <button
           class="${TAB_CLASS} active cursor-pointer"

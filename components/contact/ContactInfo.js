@@ -4,7 +4,8 @@ const WRAPPER_CLASS = `
 w-full
 flex
 flex-col
-gap-14
+gap-8
+lg:gap-14
 `;
 
 const DEFAULT_CONTACT_ITEMS = [
