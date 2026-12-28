@@ -7,7 +7,7 @@ const ProductSelectorHTML = ({ allProducts, compareIds }) => {
     const optionsHTML = availableProducts.length > 0
         ? availableProducts.map((product) => `
         <button class="product-selector__option
-            w-full text-left px-4 py-3
+            w-full text-start px-4 py-3
             text-sm text-ink
             hover:bg-sand hover:text-brand
             transition-colors duration-150
@@ -56,7 +56,7 @@ const ProductSelectorHTML = ({ allProducts, compareIds }) => {
         aria-label="Select a product to compare"
         class="
           hidden
-          absolute top-full left-0 mt-2
+          absolute top-full start-0 mt-2
           min-w-full w-[220px]
           bg-surface
           border border-line

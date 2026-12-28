@@ -3,6 +3,7 @@ import { renderFooter } from "../../components/Footer.js";
 import { renderFeaturesSection } from "../../components/FeaturesSection.js";
 import { BlogLayout } from "../../components/blog/BlogLayout.js";
 import { initPageShell } from "../../modules/shell/pageShell.js";
+import { translate } from "../../utils/translate.js";
 import { getBlogPosts } from "./blogData.js";
 
 const RECENT_POSTS = 5;
@@ -23,7 +24,11 @@ function filterPosts(posts, { category, search }) {
     return posts.filter(
         (post) =>
             (!category || post.category === category) &&
-            `${post.title} ${post.excerpt} ${post.category}`.toLowerCase().includes(words)
+            [post.title, post.excerpt, post.category]
+                .flatMap((text) => [text, translate(text)])
+                .join(" ")
+                .toLowerCase()
+                .includes(words)
     );
 }
 

@@ -45,8 +45,8 @@ function renderBadge({ discount, isNew }) {
 
   return `
         <span
-            class="absolute top-3 right-3 lg:top-6 lg:right-6 flex items-center justify-center size-10 lg:size-12 rounded-full ${color} text-white text-xs lg:text-sm font-medium">
-            ${label}${discount ? '<span class="sr-only"> off</span>' : ""}
+            class="absolute top-3 end-3 lg:top-6 lg:end-6 flex items-center justify-center size-10 lg:size-12 rounded-full ${color} text-white text-xs lg:text-sm font-medium">
+            <bdi dir="ltr">${label}</bdi>${discount ? '<span class="sr-only"> off</span>' : ""}
         </span>
     `;
 }

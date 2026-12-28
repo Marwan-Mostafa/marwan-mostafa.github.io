@@ -1,14 +1,38 @@
+import { categories } from "../data/categories.js";
 import { priceRanges } from "../data/shopFilters.js";
 import { paginate, getTotalPages } from "../utils/paginate.js";
 import { sortProducts } from "../utils/sortProducts.js";
+import { translate } from "../utils/translate.js";
 
-export function matchesSearch(product, search) {
-    const text = [product.name, product.category, product.room, ...(product.tags ?? [])]
-        .join(" ")
-        .toLowerCase();
-
-    return search
+/** Makes different spellings of the same Arabic word equal, such as أ and ا. */
+function normalize(text) {
+    return text
         .toLowerCase()
+        .replace(/[\u064b-\u0652\u0640]/g, "")
+        .replace(/[أإآ]/g, "ا")
+        .replace(/ة/g, "ه")
+        .replace(/ى/g, "ي");
+}
+
+const getRoomLabel = (room) => categories.find(({ id }) => id === room)?.label ?? "";
+
+/** English words always work. In Arabic the translated words work too. */
+export function matchesSearch(product, search) {
+    const tags = (product.tags ?? []).join(", ");
+    const text = normalize(
+        [
+            product.name,
+            product.category,
+            product.room,
+            tags,
+            translate(product.category),
+            translate(getRoomLabel(product.room)),
+            translate(tags),
+        ].join(" ")
+    );
+
+    return normalize(search)
+        .trim()
         .split(/\s+/)
         .every((word) => text.includes(word));
 }

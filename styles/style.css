@@ -1,7 +1,7 @@
-@import url('https://fonts.googleapis.com/css2?family=Montserrat+Alternates:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Montserrat+Alternates:wght@400;500;600;700&family=Cairo:wght@400..700&display=swap');
 
 :root {
-    --main-font: "Montserrat Alternates", sans-serif;
+    --main-font: "Montserrat Alternates", "Cairo", sans-serif;
 }
 
 body {
@@ -90,7 +90,8 @@ body {
     }
 
     .product-card .quick-actions {
-        inset: auto 0.5rem 0.5rem auto;
+        inset: auto auto 0.5rem;
+        inset-inline-end: 0.5rem;
         flex-direction: row;
         gap: 0.5rem;
         background: none;
@@ -124,12 +125,13 @@ body {
     }
 
     .product-list .product-card .quick-actions {
-        inset: 0 0.5rem 0 auto;
+        inset: 0 auto;
+        inset-inline-end: 0.5rem;
         flex-direction: column;
     }
 
     .product-list .product-card > :last-child {
-        padding-right: 3.75rem;
+        padding-inline-end: 3.75rem;
     }
 }
 
@@ -146,4 +148,24 @@ body {
         transition-duration: 0.01ms !important;
         animation-duration: 0.01ms !important;
     }
+}
+
+/* Arabic */
+[data-translating] body {
+    visibility: hidden;
+}
+
+/* Arabic letters are joined, so space between them breaks the words. */
+:root[lang="ar"] * {
+    letter-spacing: 0 !important;
+}
+
+[dir="rtl"] :is(.fa-angle-right, .fa-chevron-right, .fa-arrow-left):not([dir="ltr"] *) {
+    transform: scaleX(-1);
+}
+
+/* Email addresses and phone numbers are always written left to right. */
+[dir="rtl"] input:is([type="email"], [type="tel"]):not(:placeholder-shown) {
+    direction: ltr;
+    text-align: right;
 }

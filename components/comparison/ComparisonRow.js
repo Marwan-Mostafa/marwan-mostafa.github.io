@@ -8,7 +8,7 @@ export function ComparisonRow({
   return `
     <div
       class="
-        py-4 pr-2 text-left text-sm md:py-5 md:pr-6 md:text-base
+        py-4 pe-2 text-start text-sm md:py-5 md:pe-6 md:text-base
         border-b
         border-line
         font-medium

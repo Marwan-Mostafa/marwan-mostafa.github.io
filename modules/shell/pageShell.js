@@ -1,4 +1,6 @@
 import { initMobileMenu } from "../navbar/mobileMenu.js";
+import { initTranslation } from "../i18n/translatePage.js";
+import { initLanguageToggle } from "../navbar/languageToggle.js";
 import { initThemeToggle } from "../navbar/themeToggle.js";
 import { setupCartBadge } from "../navbar/cartBadge.js";
 import { setupWishlistBadge } from "../navbar/wishlistBadge.js";
@@ -6,6 +8,8 @@ import { initNewsletterForm } from "../home/newsletterForm.js";
 import { initSearch } from "../search/initSearch.js";
 
 const FEATURES = {
+    translation: initTranslation,
+    languageToggle: initLanguageToggle,
     mobileMenu: initMobileMenu,
     themeToggle: initThemeToggle,
     cartBadge: setupCartBadge,

@@ -54,7 +54,7 @@ export function ProductInfo(product) {
             <span
               class="bg-[#E97171] text-white text-xs font-medium px-3 py-1 rounded-full">
 
-              ${product.discount}
+              <bdi dir="ltr">${product.discount}</bdi>
 
             </span>
           `

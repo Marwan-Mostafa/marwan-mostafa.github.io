@@ -33,7 +33,7 @@ export function OrderConfirmation(order) {
                 This is a demo store: no payment was taken and nothing will be shipped.
             </p>
 
-            <ul class="mt-8 text-left text-ink">
+            <ul class="mt-8 text-start text-ink">
                 ${order.items.map(renderItem).join("")}
             </ul>
 

@@ -38,7 +38,7 @@ export function AccountNav({ activeSection, profile }) {
             <div class="mb-6 hidden items-center gap-4 border-b border-line pb-6 lg:flex">
                 ${renderAvatar(profile.name)}
                 <p class="min-w-0">
-                    <span class="block truncate font-semibold text-ink">${escapeHtml(profile.name || "Guest")}</span>
+                    <span class="block truncate font-semibold text-ink" ${profile.name ? 'translate="no"' : ""}>${escapeHtml(profile.name || "Guest")}</span>
                     <span class="block text-sm text-muted">${profile.name ? "Saved on this device" : "No details saved yet"}</span>
                 </p>
             </div>

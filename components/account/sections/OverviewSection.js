@@ -12,7 +12,7 @@ function renderStat({ label, count, icon, href, section }) {
         <li>
             <a href="${href}" ${section ? `data-section="${section}"` : ""}
                 class="flex h-full flex-col items-center gap-2 rounded-[20px] bg-cream px-2 py-4 text-center
-                       transition-colors hover:bg-sand-strong sm:flex-row sm:gap-4 sm:p-5 sm:text-left">
+                       transition-colors hover:bg-sand-strong sm:flex-row sm:gap-4 sm:p-5 sm:text-start">
                 <i class="${icon} text-xl text-brand-dark sm:text-2xl" aria-hidden="true"></i>
                 <span>
                     <span class="block text-2xl font-semibold text-ink">${count}</span>

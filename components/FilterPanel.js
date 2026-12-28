@@ -19,7 +19,7 @@ function renderSelect({ id, label, allLabel, allValue = "all", options }) {
 function renderColor({ name, hex }) {
     return `
         <label class="flex min-h-9 cursor-pointer items-center gap-2 rounded-full border border-line-strong bg-surface
-                      pl-2 pr-4 text-sm transition-colors has-checked:border-brand-dark has-checked:bg-sand-strong
+                      ps-2 pe-4 text-sm transition-colors has-checked:border-brand-dark has-checked:bg-sand-strong
                       has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-brand-dark">
             <input type="checkbox" name="color" value="${name}" class="sr-only">
             <span class="size-5 rounded-full border border-line-strong" style="background-color:${hex}" aria-hidden="true"></span>

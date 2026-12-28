@@ -6,7 +6,7 @@ export function renderHeroBanner() {
         alt=""
         class="w-full h-[500px] md:h-[700px] object-cover"
       />
-      <div class="absolute inset-0 flex items-center justify-center md:justify-end px-6 md:px-20 -bottom-25">
+      <div class="absolute inset-0 flex items-center justify-center md:justify-end rtl:md:justify-start px-6 md:px-20 -bottom-25">
         <div class="bg-sand-strong w-full sm:w-[90%] md:w-[550px] lg:w-[643px] p-6 md:p-10 rounded-[10px]">
           <div class="flex flex-col gap-6">
             <p class="text-sm font-semibold tracking-[3px]">New Arrival</p>

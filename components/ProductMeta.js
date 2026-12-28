@@ -79,7 +79,7 @@ export function ProductMeta(product) {
             :
           </span>
 
-          <div class="flex items-center gap-2 -ml-2 text-lg text-muted">
+          <div class="flex items-center gap-2 -ms-2 text-lg text-muted">
 
             <a
               href="${shareLinks.facebook}"

@@ -1,4 +1,5 @@
 import { products } from "../../data/products.js";
+import { isArabic } from "../../state/languageState.js";
 
 const plural = (count, word) => `${count} ${word}${count === 1 ? "" : "s"}`;
 
@@ -7,7 +8,7 @@ export function formatOrderDate(order) {
 
     return Number.isNaN(date.getTime())
         ? "Unknown date"
-        : date.toLocaleDateString("en-GB", { dateStyle: "medium" });
+        : date.toLocaleDateString(isArabic() ? "ar-EG-u-nu-latn" : "en-GB", { dateStyle: "medium" });
 }
 
 export function formatItemCount(order) {

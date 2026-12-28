@@ -76,7 +76,7 @@ const SELECT_CLASS = `
 ${INPUT_CLASS}
 appearance-none
 cursor-pointer
-pr-11
+pe-11
 `;
 
 const FILE_CLASS = `
@@ -105,7 +105,7 @@ focus:ring-4
 focus:ring-brand/10
 
 file:h-full
-file:mr-4
+file:me-4
 file:px-5
 file:border-0
 file:bg-brand-fill
@@ -160,7 +160,7 @@ hidden
 text-[13px]
 font-medium
 text-danger
-pl-1
+ps-1
 `;
 
 const SENSITIVE_TYPES = new Set(["password"]);
@@ -328,7 +328,7 @@ function renderSelect({ commonAttributes, value, options, placeholder }) {
             </select>
 
             <svg
-                class="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-ink"
+                class="pointer-events-none absolute end-4 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-ink"
                 viewBox="0 0 20 20"
                 fill="none"
                 stroke="currentColor"
@@ -571,6 +571,17 @@ export function clearGroupError(root, groupName) {
     }
 }
 
+/** Our own words, because the browser writes its messages in its own language. */
+function getErrorMessage({ validity, type, inputMode, minLength }) {
+    if (validity.valueMissing) return type === "select-one" ? "Choose an option." : "Fill in this field.";
+    if (validity.typeMismatch) return "Enter a valid email, such as name@example.com.";
+    if (validity.tooShort) return `Use at least ${minLength} characters.`;
+    if (!validity.patternMismatch) return "Enter a valid value.";
+    if (type === "tel") return "Enter a valid phone number.";
+
+    return inputMode === "numeric" ? "Use numbers only." : "Use letters only.";
+}
+
 export function reportFieldValidity(root, control) {
     const isValid = control.checkValidity();
     const isGroupedRadio = control.type === "radio";
@@ -579,7 +590,7 @@ export function reportFieldValidity(root, control) {
         if (isValid) {
             clearGroupError(root, control.name);
         } else {
-            setGroupError(root, control.name, control.validationMessage);
+            setGroupError(root, control.name, getErrorMessage(control));
         }
     } else {
         if (!control.id) {
@@ -588,7 +599,7 @@ export function reportFieldValidity(root, control) {
         if (isValid) {
             clearFieldError(root, control.id);
         } else {
-            setFieldError(root, control.id, control.validationMessage);
+            setFieldError(root, control.id, getErrorMessage(control));
         }
     }
 

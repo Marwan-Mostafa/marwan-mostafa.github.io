@@ -7,8 +7,8 @@ relative
 const INPUT_CLASS = `
 w-full
 h-[58px]
-pl-6
-pr-16
+ps-6
+pe-16
 rounded-[10px]
 border
 border-line
@@ -28,7 +28,7 @@ focus:ring-brand/10
 const BUTTON_CLASS = `
 absolute
 top-1/2
-right-2
+end-2
 size-11
 cursor-pointer
 -translate-y-1/2

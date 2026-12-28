@@ -23,8 +23,8 @@ test("every discount matches its two prices", () => {
 });
 
 test("a card shows a discount, New, or no badge", () => {
-    assert.match(card({ discount: "-30%" }), /bg-\[#E97171\][^>]*>\s*-30%/);
-    assert.match(card({ isNew: true }), /bg-\[#2EC1AC\][^>]*>\s*New/);
+    assert.match(card({ discount: "-30%" }), /bg-\[#E97171\][^>]*>\s*<bdi dir="ltr">-30%/);
+    assert.match(card({ isNew: true }), /bg-\[#2EC1AC\][^>]*>\s*<bdi dir="ltr">New/);
     assert.doesNotMatch(card({}), /#E97171|#2EC1AC/);
 });
 

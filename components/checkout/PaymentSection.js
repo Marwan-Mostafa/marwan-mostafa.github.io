@@ -46,7 +46,7 @@ leading-6
 `;
 
 const DESCRIPTION_CLASS = `
-ml-[34px]
+ms-[34px]
 text-[15px]
 text-muted
 leading-7
@@ -63,7 +63,7 @@ leading-7
 
 const ERROR_CLASS = `
 hidden
-ml-[34px]
+ms-[34px]
 text-[13px]
 font-medium
 text-danger

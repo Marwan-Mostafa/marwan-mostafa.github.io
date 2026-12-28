@@ -36,7 +36,7 @@ export function renderSearchDialog() {
 export function renderSearchStart(recentSearches) {
     return `
         ${recentSearches.length ? `
-            <div class="flex items-center justify-between pr-3">
+            <div class="flex items-center justify-between pe-3">
                 <h2 class="${HEADING}">Recent searches</h2>
                 <button type="button" data-clear-searches class="min-h-8 cursor-pointer pb-2 text-sm underline">Clear</button>
             </div>

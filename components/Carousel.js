@@ -7,6 +7,7 @@ export function renderCarousel({ id, slides, ariaLabel }) {
       (slideHtml, index) => `
         <div
           class="carousel-slide w-full h-full shrink-0"
+          dir="auto"
           role="group"
           aria-roledescription="slide"
           aria-label="${index + 1} of ${slideCount}"
@@ -37,6 +38,7 @@ export function renderCarousel({ id, slides, ariaLabel }) {
   return `
     <div
       id="${id}"
+      dir="ltr"
       class="carousel relative flex flex-col h-full"
       data-current-index="0"
       role="region"
@@ -50,7 +52,7 @@ export function renderCarousel({ id, slides, ariaLabel }) {
 
         <button
           type="button"
-          class="carousel-prev absolute top-1/2 left-4 -translate-y-1/2 w-10 h-10 rounded-full
+          class="carousel-prev absolute top-1/2 start-4 -translate-y-1/2 w-10 h-10 rounded-full
                  bg-surface shadow-md flex items-center justify-center hover:bg-subtle transition
                  focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
           aria-label="Previous slide"
@@ -61,7 +63,7 @@ export function renderCarousel({ id, slides, ariaLabel }) {
 
         <button
           type="button"
-          class="carousel-next absolute top-1/2 right-4 -translate-y-1/2 w-10 h-10 rounded-full
+          class="carousel-next absolute top-1/2 end-4 -translate-y-1/2 w-10 h-10 rounded-full
                  bg-surface shadow-md flex items-center justify-center hover:bg-subtle transition
                  focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
           aria-label="Next slide"

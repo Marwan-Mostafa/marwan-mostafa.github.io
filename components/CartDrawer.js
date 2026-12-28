@@ -10,9 +10,9 @@ export function CartDrawer() {
       aria-modal="true"
       aria-labelledby="cart-drawer-title"
       inert
-      class="fixed right-0 top-0 z-[70] flex h-dvh w-full max-w-[420px]
+      class="fixed end-0 top-0 z-[70] flex h-dvh w-full max-w-[420px]
              flex-col bg-surface shadow-2xl transition-[translate] duration-300
-             inert:invisible inert:translate-x-full motion-reduce:transition-none">
+             inert:invisible inert:translate-x-full rtl:inert:-translate-x-full motion-reduce:transition-none">
 
       <div class="flex items-center justify-between border-b border-line-strong p-6">
         <h2 id="cart-drawer-title" class="text-2xl font-semibold">Shopping Cart</h2>

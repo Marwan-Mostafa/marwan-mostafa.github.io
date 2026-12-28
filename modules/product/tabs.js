@@ -1,4 +1,7 @@
-const KEY_STEPS = { ArrowRight: 1, ArrowLeft: -1 };
+import { isArabic } from "../../state/languageState.js";
+
+const FORWARD = isArabic() ? -1 : 1;
+const KEY_STEPS = { ArrowRight: FORWARD, ArrowLeft: -FORWARD };
 
 /** Clicks and the arrow keys both move between the product tabs. */
 export function setupTabs() {

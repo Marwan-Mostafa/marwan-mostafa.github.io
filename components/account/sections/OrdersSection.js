@@ -29,7 +29,7 @@ function renderRow(label, value, className = "text-muted") {
     return `
         <div class="flex justify-between gap-4 ${className}">
             <dt>${label}</dt>
-            <dd class="text-right">${value}</dd>
+            <dd class="text-end">${value}</dd>
         </div>
     `;
 }

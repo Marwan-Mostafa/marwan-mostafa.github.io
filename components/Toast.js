@@ -35,14 +35,14 @@ function getToast() {
     toast.className = `
         fixed
         top-6
-        right-6
+        end-6
         z-[9999]
 
         w-[380px]
         max-w-[calc(100vw-32px)]
 
         rounded-xl
-        border-l-4
+        border-s-4
         bg-surface
         shadow-xl
 
@@ -80,14 +80,14 @@ export function showToast({
     toast.className = `
         fixed
         top-6
-        right-6
+        end-6
         z-[9999]
 
         w-full
         max-w-[380px]
 
         rounded-xl
-        border-l-4
+        border-s-4
 
         ${style.border}
 

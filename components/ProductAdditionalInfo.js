@@ -1,3 +1,5 @@
+import { getLabel } from "./comparison/comparisonHelpers.js";
+
 export function ProductAdditionalInfo(product) {
 
     const specs = product.specs ?? {};
@@ -14,7 +16,7 @@ export function ProductAdditionalInfo(product) {
           <td
             class="py-3 px-4 font-medium capitalize text-ink">
 
-            ${key.replace(/([A-Z])/g, " $1")}
+            ${getLabel(key)}
 
           </td>
 
@@ -42,13 +44,13 @@ export function ProductAdditionalInfo(product) {
 
           <tr class="bg-sand">
 
-            <th class="text-left px-4 py-4">
+            <th class="text-start px-4 py-4">
 
               Attribute
 
             </th>
 
-            <th class="text-left px-4 py-4">
+            <th class="text-start px-4 py-4">
 
               Details
 

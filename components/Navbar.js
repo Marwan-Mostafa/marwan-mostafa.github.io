@@ -1,3 +1,5 @@
+import { isArabic } from "../state/languageState.js";
+
 const NAV_LINKS = Object.freeze([
   { id: "home", label: "Home", href: "../../pages/home/home.html" },
   { id: "shop", label: "Shop", href: "../../pages/shop/shop.html" },
@@ -101,8 +103,8 @@ ${TRANSITION_CLASS}
 ${FOCUS_RING_CLASS}
 `;
 
-const MENU_BUTTON_CLASS = `mt-6 flex min-h-12 w-full cursor-pointer items-center justify-center gap-3
-  rounded-xl border border-line-strong text-lg font-medium text-ink`;
+const MENU_BUTTON_CLASS = `flex min-h-12 cursor-pointer items-center justify-center gap-3
+  rounded-xl border border-line-strong font-medium text-ink`;
 
 function renderBadge(badgeId) {
   if (!badgeId) return "";
@@ -113,7 +115,7 @@ function renderBadge(badgeId) {
       class="${trimClassList(`
         absolute
         -top-1
-        -right-1
+        -end-1
         hidden
         min-w-5
         h-5
@@ -210,6 +212,20 @@ function renderThemeToggle(className, label = "") {
   `;
 }
 
+/** Each language is written in its own words, so it is never translated. */
+function renderLanguageToggle(className, short = false) {
+  const next = isArabic()
+    ? { lang: "en", name: "English", short: "EN" }
+    : { lang: "ar", name: "العربية", short: "ع" };
+
+  return `
+    <button type="button" data-language-toggle translate="no" lang="${next.lang}"
+      ${short ? `aria-label="${next.name}" title="${next.name}"` : ""} class="${className}">
+      ${short ? next.short : `<i class="fa-solid fa-globe" aria-hidden="true"></i> ${next.name}`}
+    </button>
+  `;
+}
+
 export function renderNavbar(activePage = "home") {
   function renderDesktopLinkItem({ id, label, href }) {
 
@@ -230,11 +246,12 @@ export function renderNavbar(activePage = "home") {
             aria-hidden="true"
             class="${trimClassList(`
               absolute
-              left-0
+              start-0
               bottom-0
               h-0.5
               w-full
               origin-left
+              rtl:origin-right
               bg-current
               transform
               ${TRANSITION_CLASS}
@@ -386,6 +403,7 @@ export function renderNavbar(activePage = "home") {
             ${ICON_LINKS.map(item => renderIconLink(item, activePage)).join("")}
           </ul>
 
+          ${renderLanguageToggle(trimClassList(`${iconLinkClasses} hidden cursor-pointer font-semibold lg:flex`), true)}
           ${renderThemeToggle(trimClassList(`${iconLinkClasses} hidden cursor-pointer lg:flex`))}
 
           <button
@@ -459,7 +477,10 @@ export function renderNavbar(activePage = "home") {
             ${[...NAV_LINKS, ACCOUNT_LINK].map(renderMobileLinkItem).join("")}
           </ul>
 
-          ${renderThemeToggle(MENU_BUTTON_CLASS, "Dark mode")}
+          <div class="mt-6 grid grid-cols-2 gap-3">
+            ${renderLanguageToggle(MENU_BUTTON_CLASS)}
+            ${renderThemeToggle(MENU_BUTTON_CLASS, "Dark mode")}
+          </div>
 
         </nav>
 

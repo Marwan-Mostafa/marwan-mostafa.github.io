@@ -29,7 +29,7 @@ function renderFooterLink({ label, href = "#" }) {
         <li>
             <a href="${href}" class="${FOOTER_LINK_CLASS}">
                 ${label}
-                <span class="absolute left-0 bottom-0 h-[1.5px] w-0 bg-ink-strong transition-all duration-300 group-hover:w-full"
+                <span class="absolute start-0 bottom-0 h-[1.5px] w-0 bg-ink-strong transition-all duration-300 group-hover:w-full"
                     aria-hidden="true"></span>
             </a>
         </li>
@@ -88,7 +88,7 @@ function renderNewsletter() {
                         aria-describedby="newsletter-msg"/>
 
                     <button type="submit"
-                        class="ml-4 shrink-0 min-h-9 text-xs font-bold
+                        class="ms-4 shrink-0 min-h-9 text-xs font-bold
                                tracking-[0.12em]
                                uppercase
                                text-ink-strong

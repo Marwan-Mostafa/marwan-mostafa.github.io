@@ -55,6 +55,7 @@ Furniro covers the whole shopping journey: browse, compare, add to cart, check o
 
 **On every page**
 - Light and dark themes. The choice is remembered and applied before the page is drawn
+- English and Arabic, with a right-to-left layout and search that understands Arabic words
 - Layouts for phone, tablet and desktop
 - Live cart and wishlist counters
 - Keyboard support in the menu and cart drawer, and support for reduced motion
@@ -160,6 +161,7 @@ flowchart LR
 | Shop filters | `state/shopState.js` | The page URL |
 | Recent searches | `state/searchHistory.js` | `furniro_searches` |
 | Theme | `state/themeState.js` | `furniro_theme` |
+| Language | `state/languageState.js` | `furniro_language` |
 
 Billing details are never saved.
 
