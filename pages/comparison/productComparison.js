@@ -3,7 +3,7 @@ import { products } from "../../data/products.js";
 import { renderNavbar } from "../../components/Navbar.js";
 import { renderFooter } from "../../components/Footer.js";
 import { renderFeaturesSection } from "../../components/FeaturesSection.js";
-import { setupWishlistBadge } from "../../modules/navbar/wishlistBadge.js";
+import { initPageShell } from "../../modules/shell/pageShell.js";
 import { ComparisonSection } from "../../components/comparison/ComparisonSection.js";
 import { ComparisonTable } from "../../components/comparison/ComparisonTable.js";
 
@@ -29,6 +29,8 @@ function renderLayout() {
     footerRoot.innerHTML = renderFooter();
 
     featuresRoot.innerHTML = renderFeaturesSection();
+
+    initPageShell();
 }
 
 
@@ -49,9 +51,15 @@ function renderEmptyState() {
         No products selected
       </h2>
 
-      <p class="mt-3 text-[#9F9F9F]">
+      <p class="mt-3 text-[#666666]">
         Add products from the Shop page to compare them.
       </p>
+
+      <a href="/pages/shop/shop.html"
+        class="mt-8 inline-flex rounded-[15px] border border-[#3A3A3A] px-8 py-4 font-medium transition-colors
+               hover:border-[#B88E2F] hover:bg-[#B88E2F] hover:text-white">
+        Go to shop
+      </a>
 
     </section>
   `;
@@ -77,7 +85,6 @@ function renderPage() {
     setupComparisonAddToCart();
 
     setupComparisonSelector({
-        products,
         rerender: renderPage,
     });
 }

@@ -1,21 +1,21 @@
 import { productState } from "../../state/productState.js";
 
-export function setupQuantity() {
-    const qtyInput = document.getElementById("qty-input")
-    const decreaseBtn = document.getElementById("decrease-qty")
-    const increaseBtn = document.getElementById("increase-qty")
+export function setupQuantity(stock = Infinity) {
+    const input = document.getElementById("qty-input");
+    const decrease = document.getElementById("decrease-qty");
+    const increase = document.getElementById("increase-qty");
 
-    increaseBtn.addEventListener("click", () => {
-        productState.quantity++;
+    if (!input || !decrease || !increase) return;
 
-        qtyInput.value = productState.quantity
-    })
+    function setQuantity(quantity) {
+        productState.quantity = Math.min(Math.max(1, quantity), Math.max(1, stock));
+        input.value = productState.quantity;
+        decrease.disabled = productState.quantity <= 1;
+        increase.disabled = productState.quantity >= stock;
+    }
 
-    decreaseBtn.addEventListener("click", () => {
+    increase.addEventListener("click", () => setQuantity(productState.quantity + 1));
+    decrease.addEventListener("click", () => setQuantity(productState.quantity - 1));
 
-        if (productState.quantity <= 1) return
-        productState.quantity--;
-
-        qtyInput.value = productState.quantity
-    })
+    setQuantity(1);
 }

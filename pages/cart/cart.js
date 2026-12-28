@@ -1,7 +1,9 @@
 import { renderNavbar } from "../../components/Navbar.js";
 import { renderFooter } from "../../components/Footer.js";
 import { renderFeaturesSection } from "../../components/FeaturesSection.js";
-import { setupWishlistBadge } from "../../modules/navbar/wishlistBadge.js";
+import { showToast } from "../../components/Toast.js";
+import { getStockLeft } from "../../modules/cart/stock.js";
+import { initPageShell } from "../../modules/shell/pageShell.js";
 import { CartRows } from "../../components/cart/CartRows.js";
 import { CartSummary } from "../../components/cart/CartSummary.js";
 import { EmptyCart } from "../../components/cart/EmptyCart.js";
@@ -9,6 +11,7 @@ import { EmptyCart } from "../../components/cart/EmptyCart.js";
 import {
     getCart,
     getSubtotal,
+    getTax,
     getTotal,
     updateQuantity,
     removeFromCart,
@@ -48,6 +51,8 @@ function renderSummary(items) {
     summaryRoot.innerHTML = CartSummary({
 
         subtotal: formatCurrency(getSubtotal()),
+
+        tax: formatCurrency(getTax()),
 
         total: formatCurrency(getTotal()),
 
@@ -94,20 +99,37 @@ function renderPage() {
 }
 
 
+// A cart line is one product in one size and one colour, not just an id.
+function findLine({ productId, size, color }) {
+    return getCart().find((item) =>
+        String(item.id) === productId &&
+        (item.size ?? "") === size &&
+        (item.color ?? "") === color
+    );
+}
+
+
 function handleQuantityChange(event) {
 
     const input = event.target.closest(".cart-quantity");
 
     if (!input) return;
 
-    const row = input.closest("[data-product-id]");
+    const item = findLine(input.dataset);
 
-    if (!row) return;
+    if (!item) return;
 
-    const item = getCart().find(item => item.id === Number(row.dataset.productId));
-    if (!item) return
+    const requested = Math.max(1, Math.floor(Number(input.value)) || 1);
+    const stock = Math.max(1, getStockLeft(item.id, { excluding: item }));
+    const quantity = Math.min(requested, stock);
 
-    const quantity = Math.max(1, Number(input.value) || 1)
+    if (requested > stock) {
+        showToast({
+            type: "warning",
+            title: "Not enough in stock",
+            message: `Only ${stock} of this ${item.name} can be in your cart.`,
+        });
+    }
 
     updateQuantity(item, quantity);
 
@@ -120,9 +142,11 @@ function handleRemove(event) {
 
     if (!button) return;
 
-    const productId = Number(button.dataset.productId);
+    const item = findLine(button.dataset);
 
-    removeFromCart(productId);
+    if (!item) return;
+
+    removeFromCart(item);
 
 }
 
@@ -163,6 +187,7 @@ function subscribeToCartUpdates() {
 function bootstrap() {
 
     renderLayout()
+    initPageShell()
     renderPage()
     bindEvents()
     subscribeToCartUpdates()

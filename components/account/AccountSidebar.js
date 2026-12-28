@@ -4,7 +4,8 @@ rounded-[20px]
 border
 border-[#F2F2F2]
 shadow-sm
-p-8
+p-6
+sm:p-8
 `
 
 const TITLE_CLASS = `
@@ -72,17 +73,6 @@ const MENU_ITEMS = [
         icon: "fa-regular fa-heart",
     },
 
-    {
-        id: "addresses",
-        label: "Addresses",
-        icon: "fa-solid fa-location-dot",
-    },
-
-    {
-        id: "logout",
-        label: "Logout",
-        icon: "fa-solid fa-arrow-right-from-bracket",
-    },
 
 ]
 
@@ -94,6 +84,7 @@ function renderItem(item, activeSection) {
     return `
 
         <button type="button"
+            ${isActive ? 'aria-current="page"' : ""}
             data-account-section="${item.id}"
             class="
                 ${ITEM_CLASS}

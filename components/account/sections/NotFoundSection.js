@@ -4,7 +4,8 @@ rounded-[20px]
 border
 border-[#F2F2F2]
 shadow-sm
-p-12
+p-6
+sm:p-10
 `;
 
 const CONTENT_CLASS = `
@@ -34,7 +35,7 @@ text-[#3A3A3A]
 const DESCRIPTION_CLASS = `
 text-[16px]
 leading-7
-text-[#9F9F9F]
+text-[#666666]
 `;
 
 const SECTION_NAME_CLASS = `

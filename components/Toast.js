@@ -1,3 +1,5 @@
+import { escapeHtml } from "../utils/escapeHtml.js";
+
 const TOAST_ID = "app-toast";
 
 const TOAST_TYPES = {
@@ -64,7 +66,8 @@ export function showToast({
     type = "success",
     title,
     message,
-    duration = 3000,
+    action = null,
+    duration = 4000,
 } = {}) {
 
     if (!title || !message) {
@@ -101,12 +104,18 @@ export function showToast({
         <div class="flex flex-col gap-2">
 
             <h3 class="text-lg font-semibold ${style.title}">
-                ${title}
+                ${escapeHtml(title)}
             </h3>
 
             <p class="text-[15px] text-[#666666] leading-6">
-                ${message}
+                ${escapeHtml(message)}
             </p>
+
+            ${action ? `
+                <a href="${escapeHtml(action.href)}" class="w-fit font-semibold underline">
+                    ${escapeHtml(action.label)}
+                </a>
+            ` : ""}
 
         </div>
     `;
@@ -128,23 +137,31 @@ export function showToast({
 
     clearTimeout(toast.hideTimeout);
 
+    toast.hideTimeout = setTimeout(hideToast, duration);
+
+}
+
+export function hideToast() {
+
+    const toast = document.getElementById(TOAST_ID);
+
+    if (!toast) return;
+
+    clearTimeout(toast.hideTimeout);
+
+    toast.classList.remove(
+        "opacity-100",
+        "translate-y-0"
+    );
+
+    toast.classList.add(
+        "opacity-0",
+        "-translate-y-5",
+        "pointer-events-none"
+    );
+
     toast.hideTimeout = setTimeout(() => {
-
-        toast.classList.remove(
-            "opacity-100",
-            "translate-y-0"
-        );
-
-        toast.classList.add(
-            "opacity-0",
-            "-translate-y-5",
-            "pointer-events-none"
-        );
-
-        setTimeout(() => {
-            toast.innerHTML = "";
-        }, 300);
-
-    }, duration);
+        toast.innerHTML = "";
+    }, 300);
 
 }

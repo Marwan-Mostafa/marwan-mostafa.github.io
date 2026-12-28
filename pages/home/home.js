@@ -7,11 +7,9 @@ import { renderFooter } from "../../components/Footer.js";
 import { INSPIRATION_CAROUSEL_ID } from "../../components/Inspiration/InspirationSlider.js";
 import { products } from "../../data/products.js";
 import { categories } from "../../data/categories.js";
-import { initMobileMenu } from "../../modules/navbar/mobileMenu.js";
-import { setupWishlistBadge } from "../../modules/navbar/wishlistBadge.js";
+import { initPageShell } from "../../modules/shell/pageShell.js";
 
 import { initCarousel } from "../../modules/carousel/carouselController.js";
-import { initNewsletterForm } from "../../modules/home/newsletterForm.js";
 import { initProductGrid } from "../../modules/product/productGridController.js";
 
 function setHtml(rootId, html) {
@@ -55,15 +53,11 @@ function renderHomePage() {
 }
 
 function initHomePage() {
-  safeInit("mobileMenu", initMobileMenu);
-
-  safeInit("wishlistBadge", setupWishlistBadge);
+  initPageShell();
 
   safeInit("carousel", () => initCarousel(INSPIRATION_CAROUSEL_ID));
 
   safeInit("productGrid", initProductGrid);
-
-  safeInit("newsletterForm", initNewsletterForm);
 }
 
 renderHomePage();

@@ -1,10 +1,15 @@
+import { getWishlist } from "../../../state/wishlistState.js";
+import { escapeHtml } from "../../../utils/escapeHtml.js";
+import { formatPrice } from "../../../utils/formatPrice.js";
+
 const WRAPPER_CLASS = `
 bg-white
 rounded-[20px]
 border
 border-[#F2F2F2]
 shadow-sm
-p-10
+p-6
+sm:p-10
 `;
 
 const HEADER_CLASS = `
@@ -23,7 +28,7 @@ text-[#3A3A3A]
 const DESCRIPTION_CLASS = `
 text-[16px]
 leading-7
-text-[#9F9F9F]
+text-[#666666]
 `;
 
 const EMPTY_STATE_CLASS = `
@@ -56,7 +61,7 @@ const EMPTY_DESCRIPTION_CLASS = `
 max-w-[460px]
 text-[16px]
 leading-7
-text-[#9F9F9F]
+text-[#666666]
 mb-8
 `;
 
@@ -88,34 +93,8 @@ function trimClassList(classList) {
         .join(" ");
 }
 
-export function WishlistSection() {
-
+function renderEmptyState() {
     return `
-
-        <section
-            class="${trimClassList(WRAPPER_CLASS)}"
-            aria-labelledby="wishlist-title">
-
-            <header
-                class="${trimClassList(HEADER_CLASS)}">
-
-                <h2
-                    id="wishlist-title"
-                    class="${trimClassList(TITLE_CLASS)}">
-
-                    My Wishlist
-
-                </h2>
-
-                <p
-                    class="${trimClassList(DESCRIPTION_CLASS)}">
-
-                    Save your favorite products here and quickly access them whenever you're ready to purchase.
-
-                </p>
-
-            </header>
-
             <div
                 class="${trimClassList(EMPTY_STATE_CLASS)}">
 
@@ -148,6 +127,57 @@ export function WishlistSection() {
                 </a>
 
             </div>
+    `;
+}
+
+function renderProduct({ id, name, image, price }) {
+    return `
+        <li class="border-b border-[#F0F0F0]">
+            <a href="/pages/singleProduct/singleProduct.html?id=${encodeURIComponent(id)}"
+                class="flex items-center gap-5 py-4 hover:text-[#8A6A1F]">
+                <img src="${escapeHtml(image)}" alt="" class="size-20 rounded-lg object-cover">
+                <span class="flex-1 font-medium">${escapeHtml(name)}</span>
+                <span class="whitespace-nowrap">${formatPrice(price)}</span>
+            </a>
+        </li>
+    `;
+}
+
+function renderProducts(products) {
+    return `<ul>${products.map(renderProduct).join("")}</ul>`;
+}
+
+export function WishlistSection() {
+    const products = getWishlist();
+
+
+    return `
+
+        <section
+            class="${trimClassList(WRAPPER_CLASS)}"
+            aria-labelledby="wishlist-title">
+
+            <header
+                class="${trimClassList(HEADER_CLASS)}">
+
+                <h2
+                    id="wishlist-title"
+                    class="${trimClassList(TITLE_CLASS)}">
+
+                    My Wishlist
+
+                </h2>
+
+                <p
+                    class="${trimClassList(DESCRIPTION_CLASS)}">
+
+                    Save your favorite products here and quickly access them whenever you're ready to purchase.
+
+                </p>
+
+            </header>
+
+            ${products.length ? renderProducts(products) : renderEmptyState()}
 
         </section>
 

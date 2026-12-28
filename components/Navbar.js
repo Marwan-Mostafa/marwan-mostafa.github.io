@@ -315,7 +315,8 @@ export function renderNavbar(activePage = "home") {
 
           <span
             class="
-              text-[32px]
+              text-2xl
+              sm:text-[32px]
               font-bold
               tracking-tight
             "
@@ -340,12 +341,13 @@ export function renderNavbar(activePage = "home") {
           class="
             flex
             items-center
-            gap-3
+            gap-1
             md:gap-5">
 
           <ul class="flex
               items-center
-              gap-2
+              gap-0
+              sm:gap-2
               md:gap-4">
             ${ICON_LINKS.map(item => renderIconLink(item, activePage)).join("")}
           </ul>
@@ -371,7 +373,7 @@ export function renderNavbar(activePage = "home") {
               focus-visible:outline-none
               focus-visible:ring-2
               focus-visible:ring-(--primary)
-              md:hidden">
+              lg:hidden">
             <i class="fa-solid fa-bars"
               aria-hidden="true"></i>
           </button>
@@ -384,24 +386,21 @@ export function renderNavbar(activePage = "home") {
 
       <div
         id="mobile-menu-panel"
-        role="dialog"
-        aria-modal="true"
-        aria-label="Mobile navigation menu"
-        tabindex="-1"
         inert
         class="
-          fixed
-          inset-0
-          top-[100px]
+          absolute
+          inset-x-0
+          top-full
           z-40
+          h-[calc(100dvh-100px)]
           bg-white
-          opacity-0
-          pointer-events-none
-          translate-y-4
-          transition-all
+          transition-opacity
+          inert:invisible
+          inert:opacity-0
           duration-300
           ease-out
-          md:hidden
+          motion-reduce:transition-none
+          lg:hidden
         "
       >
 

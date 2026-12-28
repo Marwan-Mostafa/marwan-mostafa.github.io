@@ -32,7 +32,7 @@ hover:text-[#B88E2F]
 `;
 
 const COUNT_CLASS = `
-text-[#9F9F9F]
+text-[#666666]
 `;
 
 function CategoryItem(category) {
@@ -43,7 +43,7 @@ function CategoryItem(category) {
             class="${ITEM_CLASS}">
 
             <a
-                href="#"
+                href="?category=${encodeURIComponent(category.name)}"
                 class="${NAME_CLASS}"
                 aria-label="${category.name} category">
 

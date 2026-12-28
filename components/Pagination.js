@@ -1,59 +1,61 @@
-function createButton({
-    label,
-    page,
-    active = false,
-    disabled = false,
-}) {
-
+function createButton({ label, page, active = false, disabled = false, ariaLabel }) {
     return `
         <button
-            class="page-btn
-                   w-12 h-12
-                   rounded-lg
-                   transition
-                   ${active ? "bg-(--primary) text-white" : "bg-[#F9F1E7]"}
-                   ${disabled ? "opacity-50 cursor-not-allowed" : "cursor-pointer"}"
+            type="button"
+            class="page-btn h-12 min-w-12 rounded-lg px-3 transition
+                   ${active ? "bg-[#8A6A1F] font-semibold text-white" : "bg-[#F9F1E7] hover:bg-[#F0E2CC]"}
+                   ${disabled ? "cursor-not-allowed opacity-50" : "cursor-pointer"}"
             data-page="${page}"
-            ${disabled ? "disabled" : ""}
-        >
+            aria-label="${ariaLabel}"
+            ${active ? 'aria-current="page"' : ""}
+            ${disabled ? "disabled" : ""}>
             ${label}
         </button>
     `;
 }
 
-export function renderPagination(currentPage, totalPages) {
+/** First page, last page and the neighbours of the current one, with gaps as null. */
+function getPageItems(currentPage, totalPages) {
+    const pages = [...new Set([1, currentPage - 1, currentPage, currentPage + 1, totalPages])]
+        .filter((page) => page >= 1 && page <= totalPages)
+        .sort((a, b) => a - b);
 
+    return pages.flatMap((page, index) =>
+        index > 0 && page - pages[index - 1] > 1 ? [null, page] : [page]
+    );
+}
+
+export function renderPagination(currentPage, totalPages) {
     if (totalPages <= 1) return "";
 
-    let html = `
-        <nav
-            class="flex justify-center gap-4 mt-12"
-            aria-label="Pagination">
-    `;
+    const pages = getPageItems(currentPage, totalPages)
+        .map((page) =>
+            page === null
+                ? `<span aria-hidden="true">…</span>`
+                : createButton({
+                    label: page,
+                    page,
+                    active: page === currentPage,
+                    ariaLabel: `Page ${page}`,
+                })
+        )
+        .join("");
 
-    html += createButton({
+    return `
+        <nav class="mt-12 flex flex-wrap items-center justify-center gap-2 sm:gap-4" aria-label="Pagination">
+            ${createButton({
         label: "Prev",
         page: currentPage - 1,
         disabled: currentPage === 1,
-    });
-
-    for (let page = 1; page <= totalPages; page++) {
-
-        html += createButton({
-            label: page,
-            page,
-            active: page === currentPage,
-        });
-
-    }
-
-    html += createButton({
+        ariaLabel: "Previous page",
+    })}
+            ${pages}
+            ${createButton({
         label: "Next",
         page: currentPage + 1,
         disabled: currentPage === totalPages,
-    });
-
-    html += "</nav>";
-
-    return html;
+        ariaLabel: "Next page",
+    })}
+        </nav>
+    `;
 }

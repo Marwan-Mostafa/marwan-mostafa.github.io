@@ -14,14 +14,14 @@ gap-2
 `;
 
 const TITLE_CLASS = `
-text-[40px]
+text-[32px]
 font-semibold
 text-[#3A3A3A]
 leading-none
 `;
 
 const DESCRIPTION_CLASS = `
-text-[#9F9F9F]
+text-[#666666]
 text-[16px]
 leading-7
 `;
@@ -71,9 +71,9 @@ export function WishlistHeader({ totalItems = 0 } = {}) {
     return `
         <section aria-labelledby="wishlist-title" class="${trimClassList(WRAPPER_CLASS)}">
             <div class="${trimClassList(TITLE_WRAPPER_CLASS)}">
-                <h1 id="wishlist-title" class="${trimClassList(TITLE_CLASS)}">
-                    Wishlist
-                </h1>
+                <h2 id="wishlist-title" class="${trimClassList(TITLE_CLASS)}">
+                    Saved products
+                </h2>
                 <p class="${trimClassList(DESCRIPTION_CLASS)}">
                     Save your favorite products and move them to your cart anytime.
                 </p>

@@ -16,7 +16,7 @@ const BLOG_POSTS = [
         image: "/assets/images/blog-1.svg",
 
         excerpt:
-            "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Mus mauris vitae ultricies leo integer malesuada nunc. In nulla posuere sollicitudin aliquam ultrices.",
+            "Younger homes mix old and new. Start with one solid wooden piece, keep the colours calm, and let a single bold item stand out in each room.",
 
         featured: true,
     },
@@ -37,7 +37,7 @@ const BLOG_POSTS = [
         image: "/assets/images/blog-2.svg",
 
         excerpt:
-            "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Mus mauris vitae ultricies leo integer malesuada nunc. In nulla posuere sollicitudin aliquam ultrices.",
+            "You do not need new furniture to change a room. Move the seating towards the light, layer two textiles, and give every shelf some empty space.",
 
         featured: false,
     },
@@ -51,7 +51,7 @@ const BLOG_POSTS = [
         category: "Wood",
         image: "/assets/images/blog-3.svg",
         excerpt:
-            "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Mus mauris vitae ultricies leo integer malesuada nunc. In nulla posuere sollicitudin aliquam ultrices.",
+            "A handmade chair takes days, not minutes. Here is what to look for in the joints, the finish and the grain before you choose one.",
 
         featured: false,
     },

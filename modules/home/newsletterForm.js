@@ -19,7 +19,7 @@ export function initNewsletterForm() {
             return;
         }
 
-        messageEl.textContent = 'Thanks for subscribing!';
+        messageEl.textContent = 'Thanks! This is a demo store, so your email was not saved.';
         messageEl.classList.add('text-green-600');
         messageEl.classList.remove('text-red-600');
         form.reset();

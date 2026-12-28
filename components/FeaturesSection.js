@@ -13,7 +13,7 @@ const features = [
     },
     {
         title: "Free Shipping",
-        description: "Order over $150",
+        description: "On selected items",
         icon: "/assets/images/thirdIcon.svg",
         alt: "Free shipping icon",
     },

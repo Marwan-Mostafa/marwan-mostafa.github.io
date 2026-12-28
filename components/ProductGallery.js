@@ -1,4 +1,4 @@
-const FALLBACK_IMAGE = "/assets/images/placeholder.png";
+const FALLBACK_IMAGE = "/assets/images/logo.svg";
 
 const THUMBNAIL_CLASS = `
   thumb
@@ -6,7 +6,6 @@ const THUMBNAIL_CLASS = `
   rounded-xl
   overflow-hidden
   border
-  border-transparent
   transition-all
   duration-300
   hover:border-[#B88E2F]
@@ -19,10 +18,9 @@ export function ProductGallery(product) {
 
   if (!product) return "";
 
-  const images =
-    Array.isArray(product.images) && product.images.length
-      ? product.images
-      : [product.image || FALLBACK_IMAGE];
+  // The data repeats one photo, and a row of identical thumbnails helps nobody.
+  const images = [...new Set(product.images?.length ? product.images : [product.image || FALLBACK_IMAGE])];
+  const hasThumbnails = images.length > 1;
 
   const mainImage = images[0];
 
@@ -31,7 +29,7 @@ export function ProductGallery(product) {
       (image, index) => `
         <button
           type="button"
-          class="${THUMBNAIL_CLASS} ${index === 0 ? "active" : ""}"
+          class="${THUMBNAIL_CLASS} ${index === 0 ? "border-[#B88E2F]" : "border-transparent"}"
           data-image="${image}"
           aria-label="View ${product.name} image ${index + 1}"
           ${index === 0 ? 'aria-current="true"' : ""}>
@@ -60,15 +58,15 @@ export function ProductGallery(product) {
 
   return `
     <section
-      class="grid grid-cols-[90px_1fr] gap-6 items-start">
+      class="grid gap-6 items-start ${hasThumbnails ? "grid-cols-[72px_minmax(0,1fr)] sm:grid-cols-[90px_minmax(0,1fr)]" : ""}">
 
-      <div
+      ${hasThumbnails ? `      <div
         id="thumbnails"
         class="flex flex-col gap-4">
 
         ${thumbnails}
 
-      </div>
+      </div>` : ""}
 
       <figure
         class="
@@ -78,8 +76,9 @@ export function ProductGallery(product) {
           flex
           items-center
           justify-center
-          p-8
-          min-h-[500px]">
+          p-4
+          sm:p-8
+          sm:min-h-[500px]">
 
         <img
           id="main-image"

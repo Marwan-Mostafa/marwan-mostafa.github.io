@@ -1,5 +1,6 @@
-export function renderCompareButton(product) {
+import { compareProduct } from "../modules/comparison/compareActions.js";
 
+export function renderCompareButton(product) {
   const button = document.getElementById("compare-btn");
 
   if (!button) return;
@@ -7,16 +8,11 @@ export function renderCompareButton(product) {
   updateButton(button);
 
   button.addEventListener("click", () => {
-
-    window.location.href =
-      `../comparison/comparison.html?first=${product.id}`;
-
+    compareProduct(product, { openWhenAdded: true });
   });
-
 }
 
 function updateButton(button) {
-
   button.textContent = "+ Compare";
 
   button.classList.remove(
@@ -27,5 +23,4 @@ function updateButton(button) {
   button.classList.add(
     "border-gray-300"
   );
-
 }

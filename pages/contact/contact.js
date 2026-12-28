@@ -2,7 +2,8 @@ import { renderNavbar } from "../../components/Navbar.js";
 import { renderFooter } from "../../components/Footer.js";
 import { renderFeaturesSection } from "../../components/FeaturesSection.js";
 import { ContactSection } from "../../components/contact/ContactSection.js";
-import { setupWishlistBadge } from "../../modules/navbar/wishlistBadge.js";
+import { initPageShell } from "../../modules/shell/pageShell.js";
+import { showToast } from "../../components/Toast.js";
 import {
     bindContactForm,
 } from "../../utils/contact/contactEvents.js";
@@ -35,6 +36,7 @@ function renderPage() {
     renderContactSection();
     renderFeatures();
     renderFooterSection();
+    initPageShell();
 }
 
 function initializeContactForm() {
@@ -50,13 +52,15 @@ function initializeContactForm() {
 
 }
 
-function handleSuccessfulSubmit(formData, form) {
+function handleSuccessfulSubmit(_formData, form) {
 
-    console.group("📨 Contact Form");
-    console.table(formData);
-    console.groupEnd();
-    alert("Your message has been sent successfully.");
     form.reset();
+
+    showToast({
+        title: "Thanks for your message",
+        message: "This is a demo store, so it was not sent to anyone.",
+        duration: 6000,
+    });
 
 }
 

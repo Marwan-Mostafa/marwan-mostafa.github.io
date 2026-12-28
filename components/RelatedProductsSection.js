@@ -1,31 +1,26 @@
 import { renderProductGrid } from "./ProductGrid.js";
 const MAX_RELATED_PRODUCTS = 4;
 
-export function RelatedProducts(currentProduct, products) {
+/** Different designs only, with the same room first. */
+function getRelatedProducts(currentProduct, products) {
+  const byName = new Map();
 
-  let relatedProducts = products.filter((product) => {
-    return (
-      product.category === currentProduct.category &&
-      product.id !== currentProduct.id
-    );
+  products.forEach((product) => {
+    if (product.name !== currentProduct.name && !byName.has(product.name)) {
+      byName.set(product.name, product);
+    }
   });
 
-  if (relatedProducts.length < MAX_RELATED_PRODUCTS) {
+  const isSameRoom = (product) => Number(product.room === currentProduct.room);
 
-    const remainingProducts = products.filter((product) => {
-      return (
-        product.id !== currentProduct.id &&
-        !relatedProducts.some((item) => item.id === product.id)
-      );
-    });
+  return [...byName.values()]
+    .sort((a, b) => isSameRoom(b) - isSameRoom(a))
+    .slice(0, MAX_RELATED_PRODUCTS);
+}
 
-    relatedProducts = [
-      ...relatedProducts,
-      ...remainingProducts,
-    ];
-  }
+export function RelatedProducts(currentProduct, products) {
 
-  relatedProducts = relatedProducts.slice(0, MAX_RELATED_PRODUCTS);
+  const relatedProducts = getRelatedProducts(currentProduct, products);
 
   return `
     <section class="w-full flex justify-center py-16 px-4">
@@ -43,8 +38,8 @@ export function RelatedProducts(currentProduct, products) {
 
         <div class="flex justify-center mt-10">
 
-          <button
-            id="show-more-btn"
+          <a
+            href="/pages/shop/shop.html"
             class="
               border
               border-yellow-700
@@ -61,7 +56,7 @@ export function RelatedProducts(currentProduct, products) {
 
             Show More
 
-          </button>
+          </a>
 
         </div>
 

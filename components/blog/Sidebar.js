@@ -13,6 +13,7 @@ export function Sidebar({
     categories = [],
 
     recentPosts = [],
+    search = "",
 
 } = {}) {
 
@@ -22,7 +23,7 @@ export function Sidebar({
             class="${SIDEBAR_CLASS}"
             aria-label="Blog Sidebar">
 
-            ${SearchBox()}
+            ${SearchBox(search)}
 
             ${Categories(categories)}
 

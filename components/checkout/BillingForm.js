@@ -39,6 +39,9 @@ function trimClassList(classList) {
 }
 
 
+// Letters of any alphabet, plus the marks real names use: O'Neil, Al-Sayed, St. Louis.
+const NAME_PATTERN = "^[\\p{L}\\p{M}][\\p{L}\\p{M} '’.\\-]*$";
+
 const COUNTRY_OPTIONS = [
     { value: "Sri Lanka", label: "Sri Lanka" },
     { value: "Egypt", label: "Egypt" },
@@ -55,7 +58,7 @@ const BILLING_FIELDS = [
                 label: "First Name",
                 required: true,
                 autocomplete: "given-name",
-                pattern: "^[A-Za-z ]+$",
+                pattern: NAME_PATTERN,
                 minLength: 2,
                 maxLength: 40,
                 placeholder: "Enter your first name",
@@ -66,7 +69,7 @@ const BILLING_FIELDS = [
                 label: "Last Name",
                 required: true,
                 autocomplete: "family-name",
-                pattern: "^[A-Za-z ]+$",
+                pattern: NAME_PATTERN,
                 minLength: 2,
                 maxLength: 40,
                 placeholder: "Enter your last name",
@@ -116,7 +119,7 @@ const BILLING_FIELDS = [
                 autocomplete: "address-level2",
                 minLength: 2,
                 maxLength: 40,
-                pattern: "^[A-Za-z ]+$",
+                pattern: NAME_PATTERN,
                 placeholder: "Town / City",
             },
             {
@@ -127,7 +130,7 @@ const BILLING_FIELDS = [
                 autocomplete: "address-level1",
                 minLength: 2,
                 maxLength: 40,
-                pattern: "^[A-Za-z ]+$",
+                pattern: NAME_PATTERN,
                 placeholder: "Province",
             },
         ],

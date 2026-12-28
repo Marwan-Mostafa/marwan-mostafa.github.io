@@ -21,6 +21,7 @@ function trimClassList(classList) {
 export function CheckoutSidebar({
     items = [],
     subtotal = "",
+    tax = "",
     total = "",
     checkoutDisabled = false,
 } = {}) {
@@ -28,6 +29,7 @@ export function CheckoutSidebar({
     const orderSummary = OrderSummary({
         items,
         subtotal,
+        tax,
         total,
     });
 

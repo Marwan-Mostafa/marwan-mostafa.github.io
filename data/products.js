@@ -3,6 +3,7 @@ const baseProducts = [
     id: 1,
     name: "Syltherine",
     category: "Stylish Cafe Chair",
+    room: "dining",
 
     price: 2500000,
     oldPrice: 3500000,
@@ -34,7 +35,6 @@ const baseProducts = [
     shipping: "Free Shipping",
     material: "Solid Wood",
     weight: "18 KG",
-    discount: "-30%",
 
     tags: ["Chair", "Cafe", "Home", "Shop"],
 
@@ -92,6 +92,7 @@ const baseProducts = [
     id: 2,
     name: "Lolito",
     category: "Luxury Sofa",
+    room: "living",
     price: 4200000,
     oldPrice: 5200000,
     rating: 4.6,
@@ -115,7 +116,6 @@ const baseProducts = [
     shipping: "Free Shipping",
     material: "Velvet & Engineered Wood",
     weight: "52 KG",
-    discount: "-20%",
     tags: ["Sofa", "Living Room", "Home", "Shop"],
     specs: {
       general: {
@@ -168,6 +168,7 @@ const baseProducts = [
     id: 3,
     name: "Leviosa",
     category: "Luxury Bed",
+    room: "bedroom",
     price: 7000000,
     oldPrice: 8500000,
     rating: 4.9,
@@ -191,7 +192,6 @@ const baseProducts = [
     shipping: "Free Shipping",
     material: "Oak Wood & Leather",
     weight: "85 KG",
-    discount: "-18%",
     tags: ["Bed", "Bedroom", "Home", "Shop"],
     specs: {
       general: {
@@ -250,8 +250,9 @@ const baseProducts = [
     id: 4,
     name: "Respira",
     category: "Outdoor Table",
+    room: "dining",
     price: 850000,
-    oldPrice: 8400000,
+    oldPrice: null,
     rating: 4.4,
     reviews: 96,
     quantity: 7,
@@ -273,7 +274,6 @@ const baseProducts = [
     shipping: "Standard Shipping",
     material: "Aluminum",
     weight: "22 KG",
-    discount: null,
     tags: ["Table", "Outdoor", "Home", "Shop"],
     specs: {
       general: {
@@ -326,6 +326,7 @@ const baseProducts = [
     id: 5,
     name: "Grifo",
     category: "Night Lamp",
+    room: "bedroom",
     price: 1500000,
     oldPrice: 1800000,
     rating: 4.7,
@@ -349,7 +350,6 @@ const baseProducts = [
     shipping: "Standard Shipping",
     material: "Metal",
     weight: "3 KG",
-    discount: null,
     tags: ["Lamp", "Lighting", "Home", "Shop"],
     specs: {
       general: {
@@ -402,8 +402,9 @@ const baseProducts = [
     id: 6,
     name: "Muggo",
     category: "Ceramic Mug",
+    room: "dining",
     price: 150000,
-    oldPrice: 1800000,
+    oldPrice: null,
     rating: 4.5,
     reviews: 87,
     quantity: 15,
@@ -425,7 +426,6 @@ const baseProducts = [
     shipping: "Standard Shipping",
     material: "Ceramic",
     weight: "0.5 KG",
-    discount: null,
     tags: ["Mug", "Kitchen", "Home", "Shop"],
     specs: {
       general: {
@@ -478,6 +478,7 @@ const baseProducts = [
     id: 7,
     name: "Pingky",
     category: "Modern Bed Set",
+    room: "bedroom",
     price: 7800000,
     oldPrice: 9000000,
     rating: 4.9,
@@ -501,7 +502,6 @@ const baseProducts = [
     shipping: "Free Shipping",
     material: "Pine Wood",
     weight: "72 KG",
-    discount: "-15%",
     tags: ["Bed", "Bedroom", "Home", "Shop"],
     specs: {
       general: {
@@ -554,6 +554,7 @@ const baseProducts = [
     id: 8,
     name: "Potty",
     category: "Flower Pot",
+    room: "living",
     price: 500000,
     oldPrice: 600000,
     rating: 4.3,
@@ -577,7 +578,6 @@ const baseProducts = [
     shipping: "Standard Shipping",
     material: "Clay",
     weight: "4 KG",
-    discount: null,
     tags: ["Pot", "Garden", "Home", "Shop"],
     specs: {
       general: {
@@ -628,6 +628,13 @@ const baseProducts = [
   },
 ];
 
+// The badge is worked out from the two prices, so it can never disagree with them.
+function getDiscount({ price, oldPrice }) {
+  if (!oldPrice || oldPrice <= price) return null;
+
+  return `-${Math.round((1 - price / oldPrice) * 100)}%`;
+}
+
 export const products = Array.from({ length: 100 }, (_, index) => {
   const baseProduct = baseProducts[index % baseProducts.length];
   const id = index + 1;
@@ -635,9 +642,7 @@ export const products = Array.from({ length: 100 }, (_, index) => {
   return {
     ...baseProduct,
     id,
-    rating: +(4 + Math.random()).toFixed(1),
-    reviews: Math.floor(Math.random() * 400) + 20,
-    quantity: Math.floor(Math.random() * 10) + 1,
+    discount: getDiscount(baseProduct),
 
     colors: baseProduct.colors.map((c) => ({ ...c })),
     images: [...baseProduct.images],

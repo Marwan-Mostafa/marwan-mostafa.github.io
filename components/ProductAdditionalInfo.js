@@ -19,7 +19,7 @@ export function ProductAdditionalInfo(product) {
           </td>
 
           <td
-            class="py-3 px-4 text-[#9F9F9F]">
+            class="py-3 px-4 text-[#666666]">
 
             ${value}
 

@@ -49,7 +49,7 @@ export function EmptyCart() {
                 Your Cart is Empty
             </h2>
 
-            <p class="mt-3 max-w-md text-[#9F9F9F] leading-7">
+            <p class="mt-3 max-w-md text-[#666666] leading-7">
                 Looks like you haven't added any products to your shopping cart yet.
             </p>
 

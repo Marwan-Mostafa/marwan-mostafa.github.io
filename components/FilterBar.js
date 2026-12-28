@@ -1,163 +1,52 @@
-const DEFAULT_PER_PAGE = 16;
+import { state } from "../state/shopState.js";
 
-const FILTER_ELEMENT_IDS = {
-    filterBtn: "filterBtn",
-    showItems: "showItems",
-    sortItems: "sortItems",
-    gridView: "gridView",
-    listView: "listView",
-};
+const byId = (id) => document.getElementById(id);
 
-const BOUND_DATASET_KEY = "filtersBound";
+/** Makes the controls show the current state, for example after pressing Back. */
+export function syncFilters() {
+    byId("shopSearch").value = state.search;
+    byId("categoryFilter").value = state.category;
+    byId("sortItems").value = state.sortBy;
+    byId("showItems").value = state.perPage === Infinity ? "all" : String(state.perPage);
 
-export function setupFilters({
-    onPerPageChange,
-    onSortChange,
-    onViewChange,
-    onFilterToggle,
-} = {}) {
-
-    bindFilterToggle(
-        FILTER_ELEMENT_IDS.filterBtn,
-        onFilterToggle
-    );
-
-    bindShowItems(
-        FILTER_ELEMENT_IDS.showItems,
-        onPerPageChange
-    );
-
-    bindSortItems(
-        FILTER_ELEMENT_IDS.sortItems,
-        onSortChange
-    );
-
-    bindViewMode(
-        FILTER_ELEMENT_IDS.gridView,
-        "grid",
-        onViewChange
-    );
-
-    bindViewMode(
-        FILTER_ELEMENT_IDS.listView,
-        "list",
-        onViewChange
-    );
-
+    byId("gridView").setAttribute("aria-pressed", String(state.viewMode === "grid"));
+    byId("listView").setAttribute("aria-pressed", String(state.viewMode === "list"));
 }
 
-function bindFilterToggle(id, callback) {
+export function setFilterPanelOpen(open) {
+    byId("filterPanel").classList.toggle("hidden", !open);
+    byId("filterBtn").setAttribute("aria-expanded", String(open));
+}
 
-    const button = getElement(id);
+/** Calls `onChange` with only the part of the state that changed. */
+export function setupFilters({ onChange, onClear }) {
+    byId("filterBtn").addEventListener("click", () => {
+        const open = byId("filterBtn").getAttribute("aria-expanded") !== "true";
 
-    if (!button) return;
+        setFilterPanelOpen(open);
 
-    button.addEventListener("click", () => {
-
-        const expanded =
-            button.getAttribute("aria-expanded") === "true";
-
-        const nextState = !expanded;
-
-        button.setAttribute(
-            "aria-expanded",
-            String(nextState)
-        );
-
-        callback?.(nextState);
-
+        if (open) byId("shopSearch").focus();
     });
 
-}
+    byId("filterPanel").addEventListener("submit", (event) => event.preventDefault());
 
-function bindShowItems(id, callback) {
-
-    const select = getElement(id);
-
-    if (!select) return;
-
-    select.addEventListener("change", ({ target }) => {
-
-        const value = target.value;
-
-        const perPage =
-
-            value === "All"
-                ? Infinity
-                : Number(value) || DEFAULT_PER_PAGE;
-
-        callback?.(perPage);
-
-    });
-
-}
-
-function bindSortItems(id, callback) {
-
-    const select = getElement(id);
-
-    if (!select) return;
-
-    select.addEventListener("change", ({ target }) => {
-
-        callback?.(
-
-            target.value.toLowerCase()
-
-        );
-
-    });
-
-}
-
-function bindViewMode(id, mode, callback) {
-
-    const button = getElement(id);
-
-    if (!button) return;
-
-    button.addEventListener("click", () => {
-
-        callback?.(mode);
-
-    });
-
-}
-
-function getElement(id) {
-
-    const element = document.getElementById(id);
-
-    if (!element) {
-
-        return null;
-
-    }
-
-    if (isAlreadyBound(element)) {
-
-        return null;
-
-    }
-
-    markBound(element);
-
-    return element;
-
-}
-
-function isAlreadyBound(element) {
-
-    return (
-
-        element.dataset[BOUND_DATASET_KEY] === "true"
-
+    byId("shopSearch").addEventListener("input", ({ target }) =>
+        onChange({ search: target.value.trim() })
     );
 
-}
+    byId("categoryFilter").addEventListener("change", ({ target }) =>
+        onChange({ category: target.value })
+    );
 
-function markBound(element) {
+    byId("sortItems").addEventListener("change", ({ target }) =>
+        onChange({ sortBy: target.value })
+    );
 
-    element.dataset[BOUND_DATASET_KEY] = "true";
+    byId("showItems").addEventListener("change", ({ target }) =>
+        onChange({ perPage: target.value === "all" ? Infinity : Number(target.value) })
+    );
 
+    byId("gridView").addEventListener("click", () => onChange({ viewMode: "grid" }));
+    byId("listView").addEventListener("click", () => onChange({ viewMode: "list" }));
+    byId("clearFilters").addEventListener("click", onClear);
 }

@@ -1,3 +1,4 @@
+import { formatPrice as formatCurrency } from "../utils/formatPrice.js";
 import { loadCart, saveCart } from "./cartStorage.js";
 
 import {
@@ -16,8 +17,9 @@ import {
 import {
     getItemCount as calculateItemCount,
     getSubtotal as calculateSubtotal,
+    getTax as calculateTax,
     getTotal as calculateTotal,
-    formatCurrency,
+    TAX_RATE,
 } from "./cartCalculations.js";
 
 let cart = loadCart();
@@ -93,6 +95,16 @@ export function removeFromCart(target) {
     persist(previousCart);
 }
 
+export function clearCart() {
+    if (cart.length === 0) {
+        return;
+    }
+
+    const previousCart = cloneCart(cart);
+    cart = [];
+    persist(previousCart);
+}
+
 export function updateQuantity(target, quantity) {
     const item = findCartItem(cart, target);
 
@@ -137,6 +149,10 @@ export function getSubtotal() {
     return calculateSubtotal(cart);
 }
 
+export function getTax() {
+    return calculateTax(cart);
+}
+
 export function getTotal() {
     return calculateTotal(cart);
 }
@@ -152,5 +168,8 @@ export function subscribe(listener) {
         subscribers.delete(listener);
     };
 }
+
+/** Label for the tax line, so the rate shown always matches the rate used. */
+export const TAX_LABEL = `Tax (${Math.round(TAX_RATE * 100)}%)`;
 
 export { formatCurrency };

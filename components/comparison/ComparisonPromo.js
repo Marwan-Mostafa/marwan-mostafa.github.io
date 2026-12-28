@@ -1,12 +1,10 @@
 export function ComparisonPromo() {
     return `
-    <section class="flex flex-col justify-center h-full min-h-[240px]">
+    <section class="flex flex-col justify-center h-full lg:min-h-[240px]">
 
       <h2 class=" text-[28px] font-semibold leading-tight text-[#000]">
 
-        Go to Product page
-        <br>
-        for more Products
+        Find more products to compare
 
       </h2>
 
@@ -19,7 +17,7 @@ export function ComparisonPromo() {
           hover:border-[#B88E2F]
           transition-all
           duration-300">
-        View More
+        Go to shop
       </a>
 
     </section>`

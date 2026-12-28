@@ -1,4 +1,17 @@
+function getShareLinks(product) {
+  const url = encodeURIComponent(window.location.href);
+  const text = encodeURIComponent(`${product.name} | Furniro`);
+
+  return {
+    facebook: `https://www.facebook.com/sharer/sharer.php?u=${url}`,
+    linkedin: `https://www.linkedin.com/sharing/share-offsite/?url=${url}`,
+    x: `https://twitter.com/intent/tweet?url=${url}&text=${text}`,
+  };
+}
+
 export function ProductMeta(product) {
+  const shareLinks = getShareLinks(product);
+
   const tags = Array.isArray(product.tags)
     ? product.tags.join(", ")
     : product.tags || product.category;
@@ -10,11 +23,11 @@ export function ProductMeta(product) {
 
         <div class="grid grid-cols-[90px_20px_1fr] items-center">
 
-          <span class="text-[#9F9F9F]">
+          <span class="text-[#666666]">
             SKU
           </span>
 
-          <span class="text-[#9F9F9F]">
+          <span class="text-[#666666]">
             :
           </span>
 
@@ -26,11 +39,11 @@ export function ProductMeta(product) {
 
         <div class="grid grid-cols-[90px_20px_1fr] items-center">
 
-          <span class="text-[#9F9F9F]">
+          <span class="text-[#666666]">
             Category
           </span>
 
-          <span class="text-[#9F9F9F]">
+          <span class="text-[#666666]">
             :
           </span>
 
@@ -42,11 +55,11 @@ export function ProductMeta(product) {
 
         <div class="grid grid-cols-[90px_20px_1fr] items-center">
 
-          <span class="text-[#9F9F9F]">
+          <span class="text-[#666666]">
             Tags
           </span>
 
-          <span class="text-[#9F9F9F]">
+          <span class="text-[#666666]">
             :
           </span>
 
@@ -58,45 +71,48 @@ export function ProductMeta(product) {
 
         <div class="grid grid-cols-[90px_20px_1fr] items-center">
 
-          <span class="text-[#9F9F9F]">
+          <span class="text-[#666666]">
             Share
           </span>
 
-          <span class="text-[#9F9F9F]">
+          <span class="text-[#666666]">
             :
           </span>
 
           <div class="flex items-center gap-5 text-lg text-[#666666]">
 
-            <button
-              id="share-facebook"
-              type="button"
+            <a
+              href="${shareLinks.facebook}"
+              target="_blank"
+              rel="noopener noreferrer"
               aria-label="Share on Facebook"
               class="transition hover:text-[#B88E2F] cursor-pointer">
 
               <i class="fa-brands fa-facebook-f"></i>
 
-            </button>
+            </a>
 
-            <button
-              id="share-linkedin"
-              type="button"
+            <a
+              href="${shareLinks.linkedin}"
+              target="_blank"
+              rel="noopener noreferrer"
               aria-label="Share on LinkedIn"
               class="transition hover:text-[#B88E2F] cursor-pointer">
 
               <i class="fa-brands fa-linkedin-in"></i>
 
-            </button>
+            </a>
 
-            <button
-              id="share-twitter"
-              type="button"
+            <a
+              href="${shareLinks.x}"
+              target="_blank"
+              rel="noopener noreferrer"
               aria-label="Share on X"
               class="transition hover:text-[#B88E2F] cursor-pointer">
 
               <i class="fa-brands fa-x-twitter"></i>
 
-            </button>
+            </a>
 
           </div>
 

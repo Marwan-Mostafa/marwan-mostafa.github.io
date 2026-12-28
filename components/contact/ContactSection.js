@@ -34,7 +34,7 @@ mt-3
 text-[16px]
 leading-7
 
-text-[#9F9F9F]
+text-[#666666]
 `;
 
 const CONTENT_CLASS = `

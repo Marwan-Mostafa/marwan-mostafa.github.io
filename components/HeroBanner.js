@@ -14,7 +14,7 @@ export function renderHeroBanner() {
               Discover Our New Collection
             </h1>
             <p class="text-sm md:text-lg font-medium leading-6 text-black/80">
-              Lorem ipsum dolor sit amet, consectetur adipiscing elit. Ut elit tellus, luctus nec ullamcorper mattis.
+              Simple, comfortable furniture for every room, with clean lines and natural materials.
             </p>
             
               <a href="../../pages/shop/shop.html"

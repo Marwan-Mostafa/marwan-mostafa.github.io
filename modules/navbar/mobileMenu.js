@@ -1,90 +1,48 @@
-const DESKTOP_BREAKPOINT_QUERY = "(min-width: 768px)";
-const OPEN_CLASSES = ["translate-y-0", "opacity-100"];
-const CLOSED_CLASSES = ["-translate-y-full", "opacity-0"];
+// Must match the `lg:` classes in components/Navbar.js.
+const DESKTOP_QUERY = "(min-width: 1024px)";
 
-export function initMobileMenu(root = document) {
-    const toggleButton = root.querySelector("#mobile-menu-toggle");
-    const panel = root.querySelector("#mobile-menu-panel");
+export function initMobileMenu() {
+    const toggle = document.getElementById("mobile-menu-toggle");
+    const panel = document.getElementById("mobile-menu-panel");
 
-    if (!toggleButton || !panel) {
-        return;
+    if (!toggle || !panel) return;
+
+    const icon = toggle.querySelector("i");
+    const isOpen = () => toggle.getAttribute("aria-expanded") === "true";
+
+    function setOpen(open) {
+        // The `inert:` classes in Navbar.js hide the panel while it is closed.
+        panel.toggleAttribute("inert", !open);
+
+        toggle.setAttribute("aria-expanded", String(open));
+        toggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+
+        icon?.classList.toggle("fa-bars", !open);
+        icon?.classList.toggle("fa-xmark", open);
+
+        document.body.classList.toggle("overflow-hidden", open);
     }
 
-    if (toggleButton.dataset.mobileMenuBound === "true") {
-        return;
-    }
+    toggle.addEventListener("click", () => {
+        const open = !isOpen();
 
-    toggleButton.dataset.mobileMenuBound = "true";
+        setOpen(open);
 
-    const icon = toggleButton.querySelector("i");
-    const desktopBreakpoint = window.matchMedia(DESKTOP_BREAKPOINT_QUERY);
-    function isOpen() {
-        return toggleButton.getAttribute("aria-expanded") === "true";
-    }
-    function openMenu() {
-        panel.classList.remove(...CLOSED_CLASSES);
-        panel.classList.add(...OPEN_CLASSES);
-        panel.removeAttribute("inert");
-
-        toggleButton.setAttribute("aria-expanded", "true");
-        toggleButton.setAttribute("aria-label", "Close menu");
-
-        if (icon) {
-            icon.classList.remove("fa-bars");
-            icon.classList.add("fa-xmark");
-        }
-
-        document.body.classList.add("overflow-hidden");
-
-        const firstLink = panel.querySelector("a");
-        (firstLink || panel).focus();
-    }
-
-    function closeMenu({ returnFocus = true } = {}) {
-        panel.classList.remove(...OPEN_CLASSES);
-        panel.classList.add(...CLOSED_CLASSES);
-        panel.setAttribute("inert", "");
-
-        toggleButton.setAttribute("aria-expanded", "false");
-        toggleButton.setAttribute("aria-label", "Open menu");
-
-        if (icon) {
-            icon.classList.remove("fa-xmark");
-            icon.classList.add("fa-bars");
-        }
-
-        document.body.classList.remove("overflow-hidden");
-
-        if (returnFocus) {
-            toggleButton.focus();
-        }
-    }
-
-    function toggleMenu() {
-        if (isOpen()) {
-            closeMenu();
-        } else {
-            openMenu();
-        }
-    }
-
-    toggleButton.addEventListener("click", toggleMenu);
+        if (open) panel.querySelector("a")?.focus();
+    });
 
     panel.addEventListener("click", (event) => {
-        if (event.target.closest("a")) {
-            closeMenu({ returnFocus: false });
-        }
+        if (event.target.closest("a")) setOpen(false);
     });
 
     document.addEventListener("keydown", (event) => {
         if (event.key === "Escape" && isOpen()) {
-            closeMenu();
+            setOpen(false);
+            toggle.focus();
         }
     });
 
-    desktopBreakpoint.addEventListener("change", (event) => {
-        if (event.matches && isOpen()) {
-            closeMenu({ returnFocus: false });
-        }
+    window.matchMedia(DESKTOP_QUERY).addEventListener("change", (event) => {
+        if (event.matches && isOpen()) setOpen(false);
     });
 }

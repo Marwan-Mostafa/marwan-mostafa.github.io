@@ -4,7 +4,7 @@ flex-wrap
 items-center
 gap-6
 text-[14px]
-text-[#9F9F9F]
+text-[#666666]
 `;
 
 const ITEM_CLASS = `
@@ -15,7 +15,7 @@ gap-2
 
 const ICON_CLASS = `
 text-[13px]
-text-[#9F9F9F]
+text-[#666666]
 `;
 
 function MetaItem({

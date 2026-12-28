@@ -6,14 +6,14 @@ export function ComparisonTable(products = []) {
   if (!products.length) return ""
 
   const gridColumns = `
-    260px repeat(${products.length}, minmax(260px, 1fr))
+    minmax(96px, 260px) repeat(${products.length}, minmax(116px, 1fr))
   `;
 
   return `
     <section class="w-full mt-16 overflow-x-auto">
 
       <div
-        class="grid min-w-fit"
+        class="grid"
         style="grid-template-columns:${gridColumns};">
 
         ${SPEC_GROUPS
@@ -41,7 +41,7 @@ function renderActionsRow(products) {
     ${products
       .map(
         (product) => `
-          <div class="flex justify-center py-8">
+          <div class="flex justify-center px-2 py-8">
 
             <button
               type="button"
