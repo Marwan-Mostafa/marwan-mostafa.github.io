@@ -28,7 +28,9 @@ focus:ring-[#B88E2F]/10
 const BUTTON_CLASS = `
 absolute
 top-1/2
-right-5
+right-2
+size-11
+cursor-pointer
 -translate-y-1/2
 
 text-[18px]

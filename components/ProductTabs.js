@@ -25,10 +25,17 @@ export function ProductTabs(product) {
 
       <div
         id="tabs"
+        role="tablist"
+        aria-label="Product details"
         class="flex items-stretch justify-center gap-3 sm:gap-12 mb-8 lg:mb-12">
 
         <button
           class="${TAB_CLASS} active cursor-pointer"
+          id="tab-button-description"
+          type="button"
+          role="tab"
+          aria-controls="tab-description"
+          aria-selected="true"
           data-tab="description">
 
           Description
@@ -37,6 +44,12 @@ export function ProductTabs(product) {
 
         <button
           class="${TAB_CLASS} cursor-pointer"
+          id="tab-button-additional"
+          type="button"
+          role="tab"
+          aria-controls="tab-additional"
+          aria-selected="false"
+          tabindex="-1"
           data-tab="additional">
 
           Additional Information
@@ -45,6 +58,12 @@ export function ProductTabs(product) {
 
         <button
           class="${TAB_CLASS} cursor-pointer"
+          id="tab-button-reviews"
+          type="button"
+          role="tab"
+          aria-controls="tab-reviews"
+          aria-selected="false"
+          tabindex="-1"
           data-tab="reviews">
 
           Reviews (${product.reviews ?? 0})
@@ -55,6 +74,8 @@ export function ProductTabs(product) {
 
       <div
         id="tab-description"
+        role="tabpanel"
+        aria-labelledby="tab-button-description"
         class="tab-content">
 
         ${ProductDescription(product)}
@@ -63,6 +84,8 @@ export function ProductTabs(product) {
 
       <div
         id="tab-additional"
+        role="tabpanel"
+        aria-labelledby="tab-button-additional"
         class="tab-content hidden">
 
         ${ProductAdditionalInfo(product)}
@@ -71,6 +94,8 @@ export function ProductTabs(product) {
 
       <div
         id="tab-reviews"
+        role="tabpanel"
+        aria-labelledby="tab-button-reviews"
         class="tab-content hidden">
 
         ${ProductReviews(product)}

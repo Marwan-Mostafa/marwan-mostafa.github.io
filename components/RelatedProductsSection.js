@@ -28,7 +28,7 @@ export function RelatedProducts(currentProduct, products) {
       <div class="w-full max-w-[1236px]">
 
         <h2
-          class="text-center text-3xl font-bold mb-10">
+          class="text-center text-3xl md:text-[40px] font-bold text-[#3A3A3A] mb-10">
 
           Related Products
 

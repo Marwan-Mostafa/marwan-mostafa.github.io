@@ -22,14 +22,14 @@ const SECTION_TITLE_CLASS =
     "text-sm font-semibold tracking-wide text-gray-500 mb-7";
 
 const FOOTER_LINK_CLASS =
-    "group relative inline-block text-[15px] text-gray-700 hover:text-gray-900 transition-colors duration-300";
+    "group relative inline-block py-1 text-[15px] text-gray-700 hover:text-gray-900 transition-colors duration-300";
 
 function renderFooterLink({ label, href = "#" }) {
     return `
         <li>
             <a href="${href}" class="${FOOTER_LINK_CLASS}">
                 ${label}
-                <span class="absolute left-0 -bottom-1 h-[1.5px] w-0 bg-gray-900 transition-all duration-300 group-hover:w-full"
+                <span class="absolute left-0 bottom-0 h-[1.5px] w-0 bg-gray-900 transition-all duration-300 group-hover:w-full"
                     aria-hidden="true"></span>
             </a>
         </li>
@@ -43,7 +43,7 @@ function renderLinksSection(title, links, ariaLabel) {
                 ${title}
             </h3>
 
-            <ul class="flex flex-col gap-5 list-none p-0 m-0">
+            <ul class="flex flex-col gap-3 list-none p-0 m-0">
                 ${links.map(renderFooterLink).join("")}
             </ul>
         </nav>
@@ -88,7 +88,7 @@ function renderNewsletter() {
                         aria-describedby="newsletter-msg"/>
 
                     <button type="submit"
-                        class="ml-4 shrink-0 text-xs font-bold
+                        class="ml-4 shrink-0 min-h-9 text-xs font-bold
                                tracking-[0.12em]
                                uppercase
                                text-gray-900
@@ -118,7 +118,7 @@ function renderSocialLinks() {
             ({ label, href, ariaLabel }) => `
                 <a href="${href}"
                     aria-label="${ariaLabel}"
-                    class="text-sm text-gray-500 hover:text-gray-900 transition-colors">
+                    class="inline-block py-1 text-sm text-gray-500 hover:text-gray-900 transition-colors">
                     ${label}
                 </a>`).join("")
 }

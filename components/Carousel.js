@@ -23,7 +23,7 @@ export function renderCarousel({ id, slides, ariaLabel }) {
       (_, index) => `
         <button
           type="button"
-          class="carousel-dot w-2.5 h-2.5 rounded-full transition-colors duration-300
+          class="carousel-dot size-6 p-[7px] bg-clip-content rounded-full cursor-pointer transition-colors duration-300
                  ${index === 0 ? 'bg-(--primary)' : 'bg-gray-300 hover:bg-gray-400'}
                  focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--primary) focus-visible:ring-offset-2"
           aria-label="Go to slide ${index + 1}"
@@ -71,7 +71,7 @@ export function renderCarousel({ id, slides, ariaLabel }) {
         </button>
       </div>
 
-      <div class="carousel-dots flex justify-center gap-2 mt-4 shrink-0" role="group" aria-label="Slide navigation">
+      <div class="carousel-dots flex justify-center mt-2 shrink-0" role="group" aria-label="Slide navigation">
         ${dotsHtml}
       </div>
 

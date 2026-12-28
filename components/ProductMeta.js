@@ -79,14 +79,14 @@ export function ProductMeta(product) {
             :
           </span>
 
-          <div class="flex items-center gap-5 text-lg text-[#666666]">
+          <div class="flex items-center gap-2 -ml-2 text-lg text-[#666666]">
 
             <a
               href="${shareLinks.facebook}"
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Share on Facebook"
-              class="transition hover:text-[#B88E2F] cursor-pointer">
+              class="grid size-9 place-items-center transition hover:text-[#B88E2F]">
 
               <i class="fa-brands fa-facebook-f"></i>
 
@@ -97,7 +97,7 @@ export function ProductMeta(product) {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Share on LinkedIn"
-              class="transition hover:text-[#B88E2F] cursor-pointer">
+              class="grid size-9 place-items-center transition hover:text-[#B88E2F]">
 
               <i class="fa-brands fa-linkedin-in"></i>
 
@@ -108,7 +108,7 @@ export function ProductMeta(product) {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Share on X"
-              class="transition hover:text-[#B88E2F] cursor-pointer">
+              class="grid size-9 place-items-center transition hover:text-[#B88E2F]">
 
               <i class="fa-brands fa-x-twitter"></i>
 

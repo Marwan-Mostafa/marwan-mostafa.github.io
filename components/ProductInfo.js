@@ -40,7 +40,7 @@ export function ProductInfo(product) {
 
           ${hasDiscount
       ? `
-            <span class="text-lg text-gray-400 line-through">
+            <span class="text-base sm:text-lg text-gray-400 line-through">
 
               ${formatPrice(product.oldPrice)}
 
@@ -52,7 +52,7 @@ export function ProductInfo(product) {
           ${product.discount
       ? `
             <span
-              class="bg-red-500 text-white text-xs px-3 py-1 rounded-full">
+              class="bg-[#E97171] text-white text-xs font-medium px-3 py-1 rounded-full">
 
               ${product.discount}
 
@@ -161,12 +161,14 @@ export function ProductInfo(product) {
           <button
             id="decrease-qty"
             type="button"
+            aria-label="Decrease quantity"
             class="w-12 h-12 hover:bg-gray-100 transition cursor-pointer">
             −
           </button>
 
           <input
             id="qty-input"
+            aria-label="Quantity"
             value="1"
             readonly
             class="w-14 text-center outline-none font-medium" />
@@ -174,6 +176,7 @@ export function ProductInfo(product) {
           <button
             id="increase-qty"
             type="button"
+            aria-label="Increase quantity"
             class="w-12 h-12 hover:bg-gray-100 transition cursor-pointer">
             +
           </button>

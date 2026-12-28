@@ -68,7 +68,16 @@ body {
     display: none;
 }
 
-.product-card:is(:hover, :focus-within) .quick-actions button {
+.product-card:has(.product-link:focus-visible) {
+    outline: 2px solid var(--primary-dark);
+    outline-offset: 2px;
+}
+
+.product-card .product-link:focus-visible {
+    outline: none;
+}
+
+.product-card:is(:hover, :has(:focus-visible)) .quick-actions button {
     pointer-events: auto;
 }
 

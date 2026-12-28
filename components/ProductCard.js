@@ -106,6 +106,7 @@ function renderProductMedia({ safeName, safeImage, discount, isNew }) {
 
 function renderQuickActions({
   id,
+  name,
   safeId,
   safeName,
   wishlistIcon,
@@ -113,7 +114,7 @@ function renderQuickActions({
   wishlistActive,
 }) {
   return `
-      <div class="quick-actions absolute inset-0 z-10 flex flex-col items-center justify-center gap-3 bg-[#3A3A3A]/72 opacity-0 pointer-events-none group-hover:opacity-100 group-focus-within:opacity-100 transition-opacity duration-300">
+      <div class="quick-actions absolute inset-0 z-10 flex flex-col items-center justify-center gap-3 bg-[#3A3A3A]/72 opacity-0 pointer-events-none group-hover:opacity-100 group-has-[:focus-visible]:opacity-100 transition-opacity duration-300">
 
       <button
       type="button"
@@ -132,14 +133,14 @@ function renderQuickActions({
       ${renderActionButton({
     action: "share",
     icon: "fa-solid fa-share-nodes",
-    label: `Share ${safeName}`,
+    label: `Share ${name}`,
     productId: id,
   })}
 
       ${renderActionButton({
     action: "compare",
     icon: "fa-solid fa-arrow-right-arrow-left",
-    label: `Compare ${safeName}`,
+    label: `Compare ${name}`,
     productId: id,
   })}
 
@@ -173,7 +174,7 @@ function renderProductInfo({
         <h3 class="font-semibold text-base sm:text-xl xl:text-2xl leading-tight text-[#3A3A3A]">
         <a
             href="${productUrl}"
-            class="after:absolute after:inset-0"
+            class="product-link after:absolute after:inset-0"
             data-action="${PRODUCT_ACTIONS.viewProduct}"
             data-id="${safeId}">
         ${safeName}
@@ -217,8 +218,8 @@ export function renderProductCard(product) {
     : "fa-regular fa-heart";
 
   const wishlistLabel = wishlistActive
-    ? `Remove ${safeName} from wishlist`
-    : `Add ${safeName} to wishlist`;
+    ? `Remove ${name} from wishlist`
+    : `Add ${name} to wishlist`;
 
   return `
       <article
@@ -231,6 +232,7 @@ export function renderProductCard(product) {
 
       ${renderQuickActions({
     id,
+    name,
     safeId,
     safeName,
     wishlistIcon,
