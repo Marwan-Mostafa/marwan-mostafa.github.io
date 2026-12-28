@@ -2,7 +2,7 @@
 
 # Furniro
 
-A furniture store front end built with HTML, Tailwind CSS and vanilla JavaScript. No framework and no build step.
+A furniture store front end built with HTML, Tailwind CSS and vanilla JavaScript. No framework. The compiled CSS is in the repository, so the site runs without a build step.
 
 [![Live demo](https://img.shields.io/badge/Live_demo-B88E2F?style=for-the-badge)](https://marwan-mostafa.github.io/)
 
@@ -82,7 +82,20 @@ or with Python:
 python -m http.server 3000
 ```
 
-Open `http://localhost:3000`. You need an internet connection, because Tailwind CSS, Font Awesome and the fonts load from a CDN.
+Open `http://localhost:3000`. You need an internet connection, because Font Awesome and the fonts load from a CDN.
+
+### Change the styles
+
+`styles/tailwind.css` is generated, so do not edit it by hand. After you use a new Tailwind class in the HTML or JavaScript, rebuild it with [Node.js](https://nodejs.org) 20 or later:
+
+```bash
+npm install
+npm run build:css
+```
+
+`npm run watch:css` rebuilds on every save. Run `npm run build:css` once more before you commit, because a check on GitHub fails when the committed file does not match the source.
+
+Write class names in full. Tailwind reads the files as text, so it cannot find a name that is put together at run time, such as `bg-${color}`.
 
 ## Project structure
 
@@ -97,7 +110,7 @@ Open `http://localhost:3000`. You need an internet connection, because Tailwind 
 ├── state/          Cart, wishlist, comparison, orders and shop state
 ├── data/           Products, categories and inspiration slides
 ├── utils/          Small helpers: prices, escaping, validation
-├── styles/         Shared CSS
+├── styles/         Shared CSS and the compiled Tailwind CSS
 ├── assets/         Images and icons
 └── docs/           README screenshots
 ```
